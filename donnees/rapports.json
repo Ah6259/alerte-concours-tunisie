@@ -203,24 +203,24 @@
   },
   "2026-11": {
    "premier_jour": "2026-11-01",
-   "dernier_jour": "2026-11-27",
+   "dernier_jour": "2026-11-28",
    "fini": false,
    "chiffres": {
-    "au": "2026-11-27",
+    "au": "2026-11-28",
     "debut": "2026-11-01",
     "ouverts": {
-     "n": 70,
-     "postes": 177,
+     "n": 67,
+     "postes": 169,
      "sans_postes": 0
     },
     "national": {
-     "n": 26,
-     "postes": 45,
+     "n": 24,
+     "postes": 40,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 44,
-     "postes": 132,
+     "n": 43,
+     "postes": 129,
      "sans_postes": 0
     },
     "finances": 0,
@@ -236,9 +236,9 @@
       27
      ],
      [
-      "bizerte",
+      "sousse",
       4,
-      61
+      8
      ],
      [
       "monastir",
@@ -246,9 +246,9 @@
       6
      ],
      [
-      "sousse",
+      "bizerte",
       3,
-      7
+      59
      ],
      [
       "ariana",
@@ -269,23 +269,18 @@
       "gafsa",
       1,
       2
-     ],
-     [
-      "manouba",
-      1,
-      2
      ]
     ],
     "metiers": [
      [
       "administratif",
-      35,
-      65
+      32,
+      58
      ],
      [
       "ouvrier",
-      15,
-      26
+      14,
+      24
      ],
      [
       "ingenieur",
@@ -316,6 +311,11 @@
       "finance",
       1,
       2
+     ],
+     [
+      "sante",
+      1,
+      1
      ]
     ],
     "organismes": [
@@ -375,14 +375,14 @@
      ]
     ],
     "semaine": {
-     "n": 28,
-     "postes": 101,
+     "n": 33,
+     "postes": 107,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-03"
+     "jusqu_au": "2026-12-04"
     },
     "nouveaux": {
-     "n": 66,
-     "postes": 187,
+     "n": 67,
+     "postes": 188,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
@@ -417,11 +417,15 @@
      [
       "finance",
       1
+     ],
+     [
+      "sante",
+      1
      ]
     ],
     "clos": {
-     "n": 54,
-     "postes": 124,
+     "n": 58,
+     "postes": 133,
      "sans_postes": 0
     },
     "resultats": {
@@ -2287,6 +2291,14 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2026-12-30",
      "vu_le": "2026-11-27",
+     "publies": []
+    },
+    "3387": {
+     "postes": 1,
+     "metier": "sante",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2026-12-28",
+     "vu_le": "2026-11-28",
      "publies": []
     }
    }
