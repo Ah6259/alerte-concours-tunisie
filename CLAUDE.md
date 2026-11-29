@@ -284,3 +284,17 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   alertes/) porte data-clic ; page.js (haut + pied) ; endroit du bouton doré par page ; clic avec faux GoatCounter = 1 événement, rien sans lui.
   Sabotages attrapés (data-clic retiré du guide, du pied de page.js, d'une ancienne fiche ; la construction suivante remet celui de l'ancienne fiche).
   226 vérifications, test_robot 89, visiteur simulé ANOMALIES 0.
+
+## 29/11/2026 — une page = une seule langue, y compris les textes CACHÉS (règle commune § 73, « corrige maintenant » d'Ahmed ; modèle : Immobilier)
+- Défauts vus par `controle_seo.mjs` : carte SVG des pages FRANÇAISES avec `<title>Tunis : 3 + 24 nationaux · تونس: 3 + 24 وطنية</title>` ;
+  descriptions françaises finissant par un mot-clé arabe (« … مناظرات تونس. », « … مناظرة. ») ; pages `ar/` avec des textes cachés français
+  (aria-label de la carte « Carte de la Tunisie… », « Voir comment faire » et alt D17 / IZI du paiement d'`alertes/`, placeholder de la recherche, « Résumé »).
+- Mécanisme (robot/construire_site.py) : `ATTR(nom, fr, ar)` -> `nom="FR" data-ar-nom="AR"` (aria-label, title, alt, placeholder ; nommé
+  ATTR car `A` est déjà le module lire_actualites) ; `TITRE_SVG(fr, ar)` = un `<title data-l>` par langue ; `robot/langues.py`
+  `attributs_langue()` (appelée par `versions()`) met la valeur arabe dans la page arabe et retire `data-ar-…` des deux pages.
+  `sans_arabe_final()` (dans `page()`) retire les mots-clés arabes en FIN de description française ; les noms écrits en arabe par la source
+  au milieu (grade, organisme d'une fiche), affichés sur la page, restent (exception voulue, aussi dans le contrôle commun).
+  Anciennes fiches jamais refaites : `caches_anciennes()` (appelée après `ajouter_encadre_anciennes()`) corrige leur description et og:description.
+- **Tout nouvel attribut caché avec du texte = ATTR() (ou TITRE_SVG dans un SVG), jamais « FR · AR ».**
+- Test « une seule langue aussi dans les textes CACHÉS » de tools/test_site.mjs (les 462 pages construites, FR + ar/, anciennes fiches comprises),
+  vérifié par 4 sabotages (titre SVG bilingue, aria-label français sur ar/, mot-clé arabe final d'une ancienne fiche, data-ar-… laissé).

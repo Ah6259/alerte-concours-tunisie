@@ -27,6 +27,33 @@ CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self
        f"form-action 'self' {FORMSPREE}; frame-src 'none'; object-src 'none'; base-uri 'self'")
 E = lambda t: html.escape(str(t or ""), quote=True)
 ISO = lambda t: "⁦" + str(t) + "⁩"
+
+
+def _brut(t):
+    """Texte sans balises ni marques d'isolement (ISO) : pour un attribut."""
+    return html.unescape(re.sub(r"<[^>]+>", "", str(t))).replace("\u2066", "").replace("\u2069", "")
+
+
+def ATTR(nom, fr, ar):
+    """Attribut caché (aria-label, title, alt, placeholder) dans LA langue de la page (28/11/2026, règle commune § 73 : « une page =
+    une seule langue, y compris les textes cachés ») : valeur française + data-ar-<nom> ; robot/langues.py met la valeur arabe dans la
+    page arabe et retire data-ar-<nom> des deux pages. Jamais « texte français · texte arabe » dans un même attribut."""
+    return f'{nom}="{E(fr)}" data-ar-{nom}="{E(_brut(ar))}"'
+
+
+def TITRE_SVG(fr, ar):
+    """<title> d'un dessin SVG (ne peut pas contenir de <span>) : un <title> par langue, l'autre retiré par robot/langues.py."""
+    return f'<title data-l="fr">{E(fr)}</title><title data-l="ar">{E(_brut(ar))}</title>'
+
+
+def sans_arabe_final(d):
+    """Description FRANÇAISE (§ 73, 28/11/2026) : les mots-clés arabes ajoutés en fin de phrase (« … مناظرات تونس. ») sont retirés ;
+    la page arabe a sa propre description. Les noms écrits en arabe par la source au milieu (grade, organisme), affichés sur la
+    page, restent."""
+    morceaux = re.split(r"(?<=[.!?])\s+", d.strip())
+    while len(morceaux) > 1 and re.search(r"[\u0600-\u06FF]", morceaux[-1]) and not re.search(r"[A-Za-zÀ-ÿ]", morceaux[-1]):
+        morceaux.pop()
+    return " ".join(morceaux)
 METIERS = [(s, fr, ar) for s, fr, ar, _ in R.METIERS] + [R.AUTRE]
 M_PAR = {m[0]: m for m in METIERS}
 GOUVS = [(s, fr, ar) for s, fr, ar, _ in G.GOUVERNORATS]
@@ -99,9 +126,9 @@ def carte_tunisie(locaux, racine, actif=""):
         if slug == actif:
             r = max(r, 12)
         bulles.append(f'<a href="{racine}gouvernorat/{slug}/" class="tn-b{" vide" if not n else ""}{" actif" if slug == actif else ""}" data-gouv="{slug}">'
-                      f'<title>{E(fr)} : {n} + {nat} nationaux · {ar}: {n} + {nat} وطنية</title><circle cx="{x}" cy="{y}" r="{r}"/>'
+                      + TITRE_SVG(f"{fr} : {n} + {nat} nationaux", f"{ar}: {n} + {nat} وطنية") + f'<circle cx="{x}" cy="{y}" r="{r}"/>'
                       f'<text x="{x}" y="{y}">{n + nat}</text></a>')
-    return (f'<svg class="carte-tn" viewBox="0 0 232 462" role="img" aria-label="Carte de la Tunisie : concours ouverts par gouvernorat, nationaux compris">'
+    return (f'<svg class="carte-tn" viewBox="0 0 232 462" role="img" ' + ATTR("aria-label", "Carte de la Tunisie : concours ouverts par gouvernorat, nationaux compris", "خريطة تونس: المناظرات المفتوحة حسب الولاية، مع المناظرات الوطنية") + '>'
             f'<path class="tn-terre" d="{contour}"/><ellipse class="tn-terre" cx="{dj[0]}" cy="{dj[1]}" rx="9" ry="6.5"/>' + "".join(bulles) + "</svg>")
 
 
@@ -255,7 +282,7 @@ def comptes(cs):
 def filtres(cs, avec_metier=True, avec_gouv=True):
     cm, cg = comptes(cs)
     blocs = [f'<div class="f-q"><label for="f-q">{L("Rechercher", "بحث")}</label>'
-             '<input id="f-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Grade, organisme, ville…" '
+             '<input id="f-q" type="search" enterkeyhint="search" autocomplete="off" ' + ATTR("placeholder", "Grade, organisme, ville…", "الخطة، الهيكل، المدينة…") + ' '
              'data-fr="Grade, organisme, ville…" data-ar="الخطة، الهيكل، المدينة…"></div>']
     if avec_metier:
         blocs.append(f'<div><label for="f-metier">{L("Métier", "الاختصاص")}</label><select id="f-metier">'
@@ -371,7 +398,7 @@ DESC_AR = {}      # description arabe propre à une page (chemin -> texte), lue 
 
 
 def page(chemin, racine, titre, description, hero, contenu, v, maj, jsonld="", scripts=(), og_image="assets/og-image-v2.jpg", og_type="website", indexer=True):
-    titre, description = titre_seo(titre), desc_seo(description)
+    titre, description = titre_seo(titre), desc_seo(sans_arabe_final(description))
     canon = URL_SITE + chemin
     desc_ar = DESC_AR.get(chemin)
     meta_ar = f'\n<meta name="description-ar" content="{E(desc_ar)}">' if desc_ar else ""
@@ -475,7 +502,7 @@ APPLIS = {
     "D17": ("https://play.google.com/store/apps/details?id=tn.mobipost", "https://apps.apple.com/tn/app/digipostbank-d17/id1475640303"),
     "IZI": ("https://play.google.com/store/apps/details?id=tn.izi.consumer", "https://apps.apple.com/tn/app/izi/id1603653941"),
 }
-AIDE_TRANSFERT = '<details class="aide-transfert"><summary title="Voir comment faire" aria-label="Voir comment faire">?</summary><div class="aide-images"><figure><img src="RACINEassets/paiement/transfert-d17.svg" alt="Exemple D17 : Transfert rapide, numéro 24 321 390, montant, Envoyer" width="240" height="300" loading="lazy"><figcaption>D17</figcaption></figure><figure><img src="RACINEassets/paiement/transfert-izi.svg" alt="Exemple IZI : Transfert, montant, numéro 24 321 390, Suivant" width="240" height="300" loading="lazy"><figcaption>IZI</figcaption></figure></div></details>'
+AIDE_TRANSFERT = '<details class="aide-transfert"><summary ' + ATTR("title", "Voir comment faire", "شاهد كيف تفعل") + ' ' + ATTR("aria-label", "Voir comment faire", "شاهد كيف تفعل") + '>?</summary><div class="aide-images"><figure><img src="RACINEassets/paiement/transfert-d17.svg" ' + ATTR("alt", "Exemple D17 : Transfert rapide, numéro 24 321 390, montant, Envoyer", "مثال D17: تحويل سريع، الرقم 24321390، المبلغ، إرسال") + ' width="240" height="300" loading="lazy"><figcaption>D17</figcaption></figure><figure><img src="RACINEassets/paiement/transfert-izi.svg" ' + ATTR("alt", "Exemple IZI : Transfert, montant, numéro 24 321 390, Suivant", "مثال IZI: تحويل، المبلغ، الرقم 24321390، التالي") + ' width="240" height="300" loading="lazy"><figcaption>IZI</figcaption></figure></div></details>'
 
 
 def prix_abo():
@@ -673,6 +700,25 @@ def noindex_si_perimee(h, jour):
     if lim is None or not fiche_perimee(lim, fin, jour):
         return h
     return h.replace('<meta name="robots" content="noai, noimageai">', '<meta name="robots" content="noindex, follow, noai, noimageai">', 1)
+
+
+def caches_anciennes(ids_du_jour):
+    """§ 73 (28/11/2026) : anciennes fiches de concours (jamais refaites) dont la description française finissait par un mot-clé arabe
+    (« … مناظرة. ») : description et og:description passées par sans_arabe_final(), comme les pages du jour."""
+    n = 0
+    dossier = os.path.join(RACINE, "concours")
+    for num in (os.listdir(dossier) if os.path.isdir(dossier) else []):
+        f = os.path.join(dossier, num, "index.html")
+        if num in ids_du_jour or not os.path.exists(f):
+            continue
+        h0 = open(f, encoding="utf-8").read()
+        def meta(m):
+            return m.group(1) + E(sans_arabe_final(html.unescape(m.group(2)))) + '"'
+        h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")([^"]*)"', meta, h0)
+        if h != h0:
+            open(f, "w", encoding="utf-8", newline="\n").write(h)
+            n += 1
+    return n
 
 
 def ajouter_encadre_anciennes(ids_du_jour, jour, v):
@@ -1049,7 +1095,7 @@ def construire(jour):
     jsonld = ('<script type="application/ld+json">\n' + json.dumps(site_ld, ensure_ascii=False) + "\n</script>\n"
               + '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]}, ensure_ascii=False) + "\n</script>\n")
-    contenu = f"""<section class="carte resume" aria-label="Résumé">
+    contenu = f"""<section class="carte resume" {ATTR("aria-label", "Résumé", "ملخص")}>
   <div class="r-nouveaux" id="r-nouveaux"><b>0</b><span>{L("nouveaux", "جديدة")}</span></div>
   <div class="r-ouverts" id="r-ouverts"><b>{len(ouverts)}</b><span>{L("concours ouverts", "مناظرة مفتوحة")}</span></div>
   <div class="r-urgent" id="r-urgent"><b>{urgents}</b><span>{L("clôturent sous 7 jours", "تنتهي خلال 7 أيام")}</span></div>
@@ -1259,6 +1305,7 @@ def construire(jour):
     print(f"fiches de concours terminées retirées (§ 72) : {retirer_fiches_terminees(FICHES)}")
     print(f"pages sans lien vers une fiche retirée (§ 72) : {delier_fiches_retirees(FICHES)} corrigée(s)")
     ajouter_encadre_anciennes({str(c["id"]) for c in d["concours"]}, jour, v)   # 25/11/2026 : encadré des alertes aussi sur les anciennes fiches
+    caches_anciennes({str(c["id"]) for c in d["concours"]})   # 28/11/2026 (§ 73) : description française sans mot-clé arabe final
     # plan du site (25/11/2026, plan Google B.2) : date = dernier VRAI changement de chaque page (robot/lastmod.py, mémoire
     # donnees/lastmod.json : empreinte sans dates ni ?v=), jamais « aujourd'hui » pour tout ; un rapport du mois garde la date de ses chiffres
     import lastmod as LM

@@ -98,6 +98,27 @@ def retirer_langue(page, autre):
     return "".join(sortie)
 
 
+ATTRS_CACHES = ("aria-label", "title", "alt", "placeholder")
+_BALISE_AR = re.compile(r"<[a-zA-Z][^<>]*\bdata-ar-(?:aria-label|title|alt|placeholder)=\"[^<>]*>")
+
+
+def attributs_langue(page, langue):
+    """Textes CACHÉS dans la langue de la page (28/11/2026, règle commune § 73, même mécanisme que l'Immobilier) : un attribut écrit
+    en français suivi de data-ar-<nom>="…" (ATTR() de construire_site.py) prend la valeur arabe dans la page arabe ; data-ar-<nom> est
+    retiré des deux pages."""
+    def balise(m):
+        b = m.group(0)
+        for nom in ATTRS_CACHES:
+            v = re.search(rf'\sdata-ar-{nom}="([^"]*)"', b)
+            if not v:
+                continue
+            b = b.replace(v.group(0), "", 1)
+            if langue == "ar":
+                b = re.sub(rf'(\s{nom}=")[^"]*"', lambda x: x.group(1) + v.group(1) + '"', b, count=1)
+        return b
+    return _BALISE_AR.sub(balise, page)
+
+
 def _texte(fragment):
     t = re.sub(r"<[^>]+>", " ", fragment)
     return re.sub(r"\s+", " ", H.unescape(t)).replace("⁦", "").replace("⁩", "").strip()
@@ -190,11 +211,11 @@ def versions(page, chemin):
     racine = m.group(1)
 
     page = re.sub(r'\n?<meta name="description-ar" content="[^"]*">', "", page)
-    fr = retirer_langue(page, "ar")
+    fr = attributs_langue(retirer_langue(page, "ar"), "fr")
     fr = fr.replace('<link rel="canonical"', tete + '\n<link rel="canonical"', 1)
     fr = fr.replace(m.group(0), f'<html lang="fr" dir="ltr" translate="no" data-racine="{racine}" data-langue-fixe="fr" data-autre-langue="{vers_ar}">', 1)
 
-    ar = retirer_langue(page, "fr")
+    ar = attributs_langue(retirer_langue(page, "fr"), "ar")
     ar = _reecrire_liens(ar, chemin)
     ar = ar.replace(m.group(0), f'<html lang="ar" dir="rtl" translate="no" data-racine="../{racine}" data-site="{racine}" data-langue-fixe="ar" data-autre-langue="{vers_fr}">', 1)
     url_ar = URL_SITE + "ar/" + chemin

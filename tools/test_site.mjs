@@ -94,7 +94,7 @@ check("carte de la Tunisie EN HAUT (bandeau) de l'accueil et des pages de gouver
 check("carte de la Tunisie : 24 gouvernorats sur l'accueil, chaque bulle mène à sa page", bullesAcc.length === 24 && bullesAcc.every(m => m[1] === m[2] && GOUVS.includes(m[1])));
 check("carte de la Tunisie : nombres recalculés par le navigateur seulement sur l'accueil (sinon 0 partout sur une page de gouvernorat)", /if \(document\.getElementById\("f-gouv"\)\) document\.querySelectorAll\("\.tn-b\[data-gouv\] text"\)/.test(lire("assets/app.js")));
 { const ouv = D.concours.filter(c => !c.cloture_candidatures || c.cloture_candidatures >= D.lu_le), nNat = ouv.filter(c => c.gouvernorat === "national").length;
-  const chiffre = g => +((acc.match(new RegExp(`data-gouv="${g}"><title>[^<]*</title><circle[^>]*/><text[^>]*>(\\d+)</text>`)) || [])[1] ?? -1);
+  const chiffre = g => +((acc.match(new RegExp(`data-gouv="${g}"><title[^>]*>[^<]*</title>\\s*<circle[^>]*/><text[^>]*>(\\d+)</text>`)) || [])[1] ?? -1);
   check("carte de la Tunisie : chaque bulle = concours du gouvernorat + nationaux (aucun gouvernorat à 0 s'il y a des nationaux), légende claire",
     GOUVS.every(g => chiffre(g) === ouv.filter(c => c.gouvernorat === g).length + nNat) && acc.includes("concours nationaux, ouverts partout")
     && /c\.dataset\.gouv === t\.parentNode\.dataset\.gouv \|\| c\.dataset\.gouv === "national"/.test(lire("assets/app.js"))); }
@@ -804,6 +804,37 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   }
   check(`fiches de concours (§ 72, 27/11/2026) : aucune fiche terminée depuis plus de 60 jours en ligne, aucune fiche en noindex (${readdirSync(join(root, "concours")).length} fiches)`
     + (malRangees.length ? " — " + malRangees.slice(0, 3).join(", ") : ""), !malRangees.length);
+  // § 73 (28/11/2026, Ahmed : « une page = une seule langue, y compris les textes CACHÉS ») : sur TOUTES les pages construites (anciennes
+  // fiches comprises, FR + ar/) : <title> de la page et des dessins SVG, alt, aria-label, title, placeholder, meta description / og.
+  // Page française : aucune lettre arabe (sauf élément lang="ar", bouton de langue, et nom écrit en arabe par la source dans le <title> /
+  // la description de la page qui est AFFICHÉ dans la page : grade, organisme d'une fiche) ; page arabe : aucune phrase française ;
+  // aucun data-ar-… laissé (robot/langues.py attributs_langue()).
+  { const ARABE = /[؀-ۿ]/, PETITS = /^(le|la|les|des|du|de|une|un|pour|avec|sur|dans|ou|et|au|aux|vos|votre|voir|par|est|en)$/i;
+    const phraseFr = v => { const t = v.replace(/&[a-z#0-9]+;/gi, " "); if (ARABE.test(t)) return false;
+      const m = t.match(/[A-Za-zÀ-ÿ’']{2,}/g) || []; return m.length >= 3 && m.some(w => PETITS.test(w)) && /[a-zàâçéèêëîïôûù]{3}/.test(t); };
+    const tout = [], marcher = d => { for (const f of readdirSync(join(root, d), { withFileTypes: true })) {
+      if (f.isDirectory()) { if (!/^(node_modules|\.git|assets|donnees|tools|robot|journaux)$/.test(f.name)) marcher(d + f.name + "/"); }
+      else if (f.name === "index.html") tout.push(d + f.name); } };
+    marcher("");
+    const pb = [];
+    for (const p of tout) { const h = lire(p); if (/http-equiv="refresh"/.test(h)) continue;
+      const ar = /<html lang="ar"/.test(h), sans = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
+      const tete = (sans.match(/<head\b[\s\S]*?<\/head>/) || [""])[0];
+      const visible = (sans.match(/<body\b[\s\S]*$/) || [""])[0].replace(/<title\b[\s\S]*?<\/title>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const caches = [];
+      for (const m of sans.matchAll(/<title\b([^>]*)>([^<]*)<\/title>/g)) if (!/\blang="/.test(m[1])) caches.push([tete.includes(m[0]) ? "titre" : "titre SVG", m[2]]);
+      for (const m of sans.matchAll(/<[a-zA-Z][^<>]*>/g)) { const b = m[0];
+        if (/\sdata-ar-[a-z-]+=/.test(b)) pb.push(`${p} : data-ar-… laissé`);
+        if (/\slang="/.test(b) && !/^<html\b/i.test(b)) continue;
+        if (/class="[^"]*\b(?:langue|langue-btn)\b|\shreflang=|data-autre-langue/.test(b)) continue;
+        for (const a of b.matchAll(/\s(alt|aria-label|title|placeholder)="([^"]*)"/g)) caches.push([a[1], a[2]]);
+        if (/^<meta\b/.test(b) && /(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description)"/.test(b)) {
+          const c = b.match(/\scontent="([^"]*)"/); if (c) caches.push(["meta", c[1]]); } }
+      for (const [k, v0] of caches) { const v = v0.replace(/“[^”]*”|«[^»]*»/g, " ");
+        if (ar ? !phraseFr(v) : !ARABE.test(v)) continue;
+        if (!ar && (k === "titre" || k === "meta") && (v.match(/[؀-ۿ][؀-ۿ\s]*[؀-ۿ]/g) || []).every(x => visible.includes(x.trim()))) continue;
+        pb.push(`${p} : ${k} « ${v0.slice(0, 50)} »`); break; } }
+    check(`une seule langue aussi dans les textes CACHÉS, sur les ${tout.length} pages construites (§ 73)` + (pb.length ? ` — ${pb.length} : ` + pb.slice(0, 5).join(" ; ") : ""), pb.length === 0); }
   // § 72 : aucun lien de nos pages vers une fiche de concours qui n'existe pas (actualités, accueil, organismes)
   const mortes = [];
   const toutes = [...pages, ...["", "ar/"].flatMap(pr => readdirSync(join(root, pr + "concours")).map(n => `${pr}concours/${n}/index.html`).filter(f => existsSync(join(root, f))))];
