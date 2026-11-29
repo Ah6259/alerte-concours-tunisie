@@ -495,7 +495,11 @@ ABO = {
 # 25/11/2026 (parcours commun des Pass, règle commune § 70) : message « Voici ma preuve de paiement — <site> — code <CODE> — <nom> — <formule> » ;
 # après l'inscription, assets/pass-reglages.js (module commun assets/pass-commun.js) le refait avec le code, le NOM (lu dans le formulaire, jamais gardé par le téléphone)
 # et la formule (le client n'a rien à recopier) ; au retour sur la page (nom inconnu) : code + formule seulement
-TEXTE_PREUVE = "Voici ma preuve de paiement — Alerte Concours Tunisie — code "
+# 29/11/2026 (décision d'Ahmed) : bouton « J'ai payé : envoyer la capture du reçu », message « J'ai payé <prix> DT, je joins la capture
+# du paiement pour Alerte Concours Tunisie — code <CODE> — <formule> — <nom>. » (prix de la formule : `prix` dans assets/pass-reglages.js)
+TEXTE_PREUVE = "J'ai payé, je joins la capture du paiement pour Alerte Concours Tunisie — code "
+BOUTON_PREUVE = L("J'ai payé : envoyer la capture du reçu", "دفعت: أرسل صورة الوصل")
+SANS_CAPTURE = L("Sans capture et sans paiement reçu, les alertes ne sont pas activées.", "بدون صورة الوصل وبدون وصول الدفع، لا تُفعَّل التنبيهات.")
 ICONE_CLOCHE = '<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>'
 ICONE_WA = '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.4-2-1-1 .9c-1-.4-2.1-1.5-2.5-2.5l.9-1-1-2z"/></svg>'
 APPLIS = {
@@ -515,7 +519,7 @@ def lien_preuve(ident="abo-preuve"):
     import urllib.parse
     url = f"https://wa.me/{ABO['whatsapp']}?text={urllib.parse.quote(TEXTE_PREUVE)}"
     return (f'<a class="btn-wa" id="{ident}" href="{E(url)}" data-texte="{E(TEXTE_PREUVE)}" target="_blank" rel="noopener">{ICONE_WA}'
-            + L("Envoyer la preuve de paiement par WhatsApp", "أرسل إثبات الدفع عبر واتساب") + "</a>")
+            + BOUTON_PREUVE + '</a><p class="petit sans-capture">' + SANS_CAPTURE + "</p>")
 
 
 def liste_paiements(racine, avec_code=False):
@@ -848,8 +852,8 @@ def page_a_propos(v, maj):
        f"<b>بمقابل: التنبيهات + المتابعة على تيليغرام</b> ({ISO(p3)} دينار لـ" + ISO(3) + f" أشهر أو {ISO(pa)} دينار للسنة). كل صباح، المناظرات الجديدة في اختصاصاتك وولاياتك (مع المناظرات الوطنية)، تذكير قبل آخر أجل بـ" + ISO(3) + " أيام، ومتابعة المناظرات التي تختارها (قبول الترشحات، الاستدعاءات، التأجيل، النتائج).")}</p>
 <p>{L(f"Paiement par D17 ou IZI, avec pour motif votre <b>code personnel</b> donné sur la page Alertes. Pas de renouvellement automatique : rappel {rj}" + NB + "jours avant la fin, puis l'alerte s'arrête simplement.",
        f"الدفع عبر ⁨D17⁩ أو ⁨IZI⁩ مع ذكر <b>رمزك الشخصي</b> المعطى في صفحة التنبيهات. لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة.")}</p>
-<p>{L("<b>Commande en attente</b> : après l'inscription, la page « Dernière étape » montre votre code en gros (c'est votre numéro de commande, à écrire dans le motif du paiement), les 3" + NB + "étapes du paiement et un bouton WhatsApp où le code et votre nom sont déjà écrits. Votre téléphone se souvient de la commande pendant 60" + NB + "jours (seulement le code, la formule et la date, jamais votre nom, téléphone ou e-mail) : en revenant sur la page Alertes, vous retrouvez le code, le paiement, WhatsApp et « Ouvrir Telegram » ; « Nouvelle commande » l'efface. Code oublié dans le motif ? Envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande. <b>E-mail de confirmation</b> : dans la minute qui suit l'inscription, vous recevez aussi tout cela par e-mail (code, prix, paiement, boutons WhatsApp et Telegram), dans la langue de la page.",
-       "<b>طلب في الانتظار</b>: بعد التسجيل، تعرض صفحة «الخطوة الأخيرة» رمزك بخط كبير (هو رقم طلبك، اكتبه في خانة سبب الدفع)، وخطوات الدفع الثلاث وزر واتساب مكتوب فيه الرمز واسمك. يتذكر هاتفك الطلب مدة " + ISO(60) + " يومًا (الرمز والصيغة والتاريخ فقط، لا اسمك ولا هاتفك ولا بريدك أبدًا): عند العودة إلى صفحة التنبيهات تجد الرمز والدفع وواتساب و«افتح تيليغرام»؛ و«طلب جديد» يمحوه. نسيت الرمز في سبب الدفع؟ أرسل الوصل على واتساب وسنجد طلبك. <b>بريد التأكيد</b>: خلال دقيقة من التسجيل يصلك كل هذا أيضًا عبر البريد الإلكتروني (الرمز، الثمن، الدفع، زرّا واتساب وتيليغرام) بلغة الصفحة.")}</p>
+<p>{L("<b>Commande en attente</b> : après l'inscription, la page « Dernière étape » montre votre code en gros (c'est votre numéro de commande, à écrire dans le motif du paiement), les 3" + NB + "étapes du paiement et un bouton WhatsApp « J'ai payé : envoyer la capture du reçu » où le prix, le code et votre nom sont déjà écrits (sans capture et sans paiement reçu, les alertes ne sont pas activées). Votre téléphone se souvient de la commande pendant 60" + NB + "jours (seulement le code, la formule et la date, jamais votre nom, téléphone ou e-mail) : en revenant sur la page Alertes, vous retrouvez le code, le paiement, WhatsApp et « Ouvrir Telegram » ; « Nouvelle commande » l'efface. Code oublié dans le motif ? Envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande. <b>E-mail de confirmation</b> : dans la minute qui suit l'inscription, vous recevez aussi tout cela par e-mail (code, prix, paiement, boutons WhatsApp et Telegram), dans la langue de la page.",
+       "<b>طلب في الانتظار</b>: بعد التسجيل، تعرض صفحة «الخطوة الأخيرة» رمزك بخط كبير (هو رقم طلبك، اكتبه في خانة سبب الدفع)، وخطوات الدفع الثلاث وزر واتساب «دفعت: أرسل صورة الوصل» مكتوب فيه المبلغ والرمز واسمك (بدون صورة الوصل وبدون وصول الدفع لا تُفعَّل التنبيهات). يتذكر هاتفك الطلب مدة " + ISO(60) + " يومًا (الرمز والصيغة والتاريخ فقط، لا اسمك ولا هاتفك ولا بريدك أبدًا): عند العودة إلى صفحة التنبيهات تجد الرمز والدفع وواتساب و«افتح تيليغرام»؛ و«طلب جديد» يمحوه. نسيت الرمز في سبب الدفع؟ أرسل الوصل على واتساب وسنجد طلبك. <b>بريد التأكيد</b>: خلال دقيقة من التسجيل يصلك كل هذا أيضًا عبر البريد الإلكتروني (الرمز، الثمن، الدفع، زرّا واتساب وتيليغرام) بلغة الصفحة.")}</p>
 <a class="btn" href="../alertes/" data-clic="alertes-a-propos">{L("Voir les alertes", "اطّلع على التنبيهات")}</a></section>
 <section class="carte"><h2>{L("Vos données", "بياناتك")}</h2>
 <ul>

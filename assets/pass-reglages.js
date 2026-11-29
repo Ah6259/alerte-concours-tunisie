@@ -15,7 +15,7 @@
     emailAuto: true,
     ids: { form: "abo-form", statut: "abo-status", apres: "apres-abo", attente: "abo-attente", nouvelle: "abo-nouvelle" },
     code: { alphabet: "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", longueur: 6 },
-    formules: { "3 mois": { ar: "3 أشهر" }, "1 an": { ar: "سنة" } },
+    formules: { "3 mois": { ar: "3 أشهر", prix: 15 }, "1 an": { ar: "سنة", prix: 39 } },   // prix : message WhatsApp « J'ai payé 15 DT… » (29/11/2026)
     formuleDefaut: "3 mois",
     etapes: ["nom", "telephone", "email",
       function (c) { return c.extra.metiers.length ? null : { fr: "Cochez au moins un métier.", ar: "اختر اختصاصًا واحدًا على الأقل." }; },

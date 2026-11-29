@@ -356,8 +356,10 @@ if (JSDOM) {
       !!(VERIFIER_EMAIL(j, "https://concours.clicvia.com") || {}).d); }
   check("CSP de la page alertes/ : connect-src autorise https://api-email.clicvia.com (sinon le navigateur bloque l'e-mail automatique)",
     /connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(al) && /connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(lire("ar/alertes/index.html")));
-  check("dernière étape (FR) : bouton WhatsApp pré-rempli « Voici ma preuve de paiement — Alerte Concours Tunisie — code <CODE> — <nom> — 3 mois » (code ET nom, 25/11/2026), sans téléphone",
-    decodeURIComponent(d.getElementById("abo-preuve-apres").getAttribute("href")) === `https://wa.me/21624321390?text=Voici ma preuve de paiement — Alerte Concours Tunisie — code ${code} — Test Candidat — 3 mois`
+  check("dernière étape (FR) : bouton « J'ai payé : envoyer la capture du reçu » pré-rempli « J'ai payé 15 DT, je joins la capture du paiement pour Alerte Concours Tunisie — code <CODE> — 3 mois — <nom>. » (29/11/2026) + phrase « Sans capture… », sans téléphone",
+    decodeURIComponent(d.getElementById("abo-preuve-apres").getAttribute("href")) === `https://wa.me/21624321390?text=J'ai payé 15 DT, je joins la capture du paiement pour Alerte Concours Tunisie — code ${code} — 3 mois — Test Candidat.`
+      && d.getElementById("abo-preuve-apres").textContent.includes("J'ai payé : envoyer la capture du reçu")
+      && d.getElementById("abo-preuve-apres").nextElementSibling.textContent.includes("Sans capture et sans paiement reçu, les alertes ne sont pas activées.")
     && [...d.querySelectorAll("a.btn-wa")].every(a => !/24321390|24 321 390/.test(decodeURIComponent(a.getAttribute("href")).split("text=")[1])));
   const memo = w.localStorage.getItem("pass-commande"), m = JSON.parse(memo || "{}");
   check("mémoire pass-commande : code, formule, date, lien Telegram — rien de personnel (ni nom, ni téléphone, ni e-mail)",
@@ -370,7 +372,7 @@ if (JSDOM) {
   { const w2 = revenir(al, "https://concours.clicvia.com/alertes/", memo), d2 = w2.document, at = d2.getElementById("abo-attente");
     check("retour sur la page (FR) : bandeau « Votre commande en attente : code … — 3 mois » + 3 étapes du paiement (motif = code) + WhatsApp avec le code + « Ouvrir Telegram » (même lien), formulaire caché",
       !at.hidden && d2.getElementById("abo-form").hidden && /Votre commande en attente :/.test(at.textContent) && at.querySelector("[data-code]").textContent === code
-      && decodeURIComponent(at.querySelector("a.btn-wa").getAttribute("href")) === `https://wa.me/21624321390?text=Voici ma preuve de paiement — Alerte Concours Tunisie — code ${code} — 3 mois`
+      && decodeURIComponent(at.querySelector("a.btn-wa").getAttribute("href")) === `https://wa.me/21624321390?text=J'ai payé 15 DT, je joins la capture du paiement pour Alerte Concours Tunisie — code ${code} — 3 mois.`
       && at.querySelector("[data-formule]").textContent === "3 mois" && at.querySelectorAll(".paie-etapes li").length === 3 && at.querySelector(".code-motif").textContent === code
       && decodeURIComponent(at.querySelector("a.btn-wa").getAttribute("href")).includes("code " + code) && d2.getElementById("abo-attente-tg").getAttribute("href") === lienTg
       && /oublié le code/.test(at.textContent));
@@ -399,9 +401,10 @@ if (JSDOM) {
     fA.querySelector('input[name="formule"][value="1 an"]').checked = true; D2.getElementById("abo-conditions").checked = true;
     fA.dispatchEvent(new wA.Event("submit", { cancelable: true })); await new Promise(r => setTimeout(r, 20));
     const cA = D2.getElementById("abo-code").textContent, tA = D2.getElementById("apres-abo").textContent;
-    check("dernière étape (AR) : code en gros, « هذا رقم طلبك… » + « يصلك أيضًا… » affiché + filet, WhatsApp « هذا وصل الدفع — … — الرمز <CODE> — <الاسم> — سنة » (code ET nom), code envoyé à Formspree",
+    check("dernière étape (AR) : code en gros, « هذا رقم طلبك… » + « يصلك أيضًا… » affiché + filet, WhatsApp « دفعت 39 دينارًا، وأرفق صورة الوصل لـ… — الرمز <CODE> — سنة — <الاسم>. » + «دفعت: أرسل صورة الوصل» + «بدون صورة الوصل…», code envoyé à Formspree",
       /^[A-HJ-NP-Z2-9]{6}$/.test(cA) && tA.includes("هذا رقم طلبك: اكتبه في خانة سبب الدفع، يساعدنا على التعرّف على دفعتك.") && !D2.querySelector("#apres-abo [data-email-auto]").hidden
-      && tA.includes("نسيت الرمز في سبب الدفع؟") && decodeURIComponent(D2.getElementById("abo-preuve-apres").getAttribute("href")) === `https://wa.me/21624321390?text=هذا وصل الدفع — تنبيه المناظرات تونس — الرمز ${cA} — اختبار — سنة`
+      && tA.includes("نسيت الرمز في سبب الدفع؟") && decodeURIComponent(D2.getElementById("abo-preuve-apres").getAttribute("href")) === `https://wa.me/21624321390?text=دفعت 39 دينارًا، وأرفق صورة الوصل لـتنبيه المناظرات تونس — الرمز ${cA} — سنة — اختبار.`
+      && D2.getElementById("abo-preuve-apres").textContent.includes("دفعت: أرسل صورة الوصل") && tA.includes("بدون صورة الوصل وبدون وصول الدفع، لا تُفعَّل التنبيهات.")
       && envAr.length === 1 && envAr[0].get("code") === cA && envAr[0].get("pour_activer").endsWith("code: " + cA));
     check("e-mail automatique (AR) : demande au service en langue ar, avec CE code, le nom arabe, la formule « 1 an »",
       emAr.length === 1 && emAr[0].langue === "ar" && emAr[0].code === cA && emAr[0].nom === "اختبار" && emAr[0].formule === "1 an" && emAr[0].site === "concours");
