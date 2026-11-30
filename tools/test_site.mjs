@@ -277,9 +277,11 @@ check("alertes : prix 15 DT / 3 mois ou 39 DT / an, pas de renouvellement automa
   check(`aucune page ne parle d'essai gratuit / free trial / تجربة مجانية (${fichiers.length} fichiers lus)` + (fautifs.length ? " : " + fautifs.slice(0, 5).join(", ") : ""),
     fichiers.length > 100 && !fautifs.length);
   check("formulaire : plus de formule « essai » (3 mois cochés par défaut)", !/value="essai/.test(al) && /name="formule" value="3 mois" checked/.test(al)); }
-check("alertes : paiement en 3 étapes D17 / IZI au 24 321 390 (logos, écrans d'exemple), phrase de confiance, preuve WhatsApp",
+check("alertes : étape de paiement COMMUNE (30/11/2026, § 74) : D17, izi, Flouci, Wafacash (« Ouvrir › »), « ? » sur D17 et izi, 24 321 390 en case jaune, phrase de confiance, preuve WhatsApp",
   /<ol class="paie-etapes">/.test(al) && /class="paie-confiance"/.test(al) && al.includes("24 321 390") && /href="https:\/\/wa\.me\/21624321390"/.test(al)
-  && ["d17.png", "izi.png", "transfert-d17.svg", "transfert-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /src="\.\.\/assets\/paiement\/d17\.png"/.test(al));
+  && (al.match(/class="btn-appli" data-app="(d17|izi|flouci|wafacash)"/g) || []).length % 4 === 0 && /data-aide="d17"/.test(al) && /data-aide="izi"/.test(al) && !/data-aide="flouci"/.test(al)
+  && ["d17.webp", "izi.webp", "flouci.webp", "wafacash.webp", "transfert2-d17.svg", "transfert2-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /src="\.\.\/assets\/paiement\/d17\.webp"/.test(al)
+  && !/appli-btn|aide-transfert|Transfert rapide/.test(al));
 check("alertes : formulaire Formspree (mwlpakqj) : nom, téléphone ET e-mail obligatoires (règle d'Ahmed du 24/11/2026), métiers, gouvernorats (+ « Toute la Tunisie »), concours à suivre, formule, conditions",
   /<form id="abo-form" action="https:\/\/formspree\.io\/f\/mwlpakqj"/.test(al) && /name="nom" required/.test(al) && /name="telephone" required/.test(al)
   && /name="email" required/.test(al) && !/E-mail \(facultatif\)/.test(al)
@@ -350,7 +352,7 @@ if (JSDOM) {
   const ap = d.getElementById("apres-abo"), txt = ap.textContent;
   check("dernière étape (FR) : code en gros + « numéro de commande … motif du paiement » + « Vous le recevez aussi par e-mail » AFFICHÉ (e-mail automatique en service, EMAIL_AUTO = true) + motif = le code + filet « oublié le code ? »",
     ap.querySelector(".code-commande #abo-code").textContent === code && /C'est votre numéro de commande : écrivez-le dans le motif du paiement, il nous sert à reconnaître votre paiement\./.test(txt)
-    && ap.querySelectorAll("[data-email-auto]").length === 1 && !ap.querySelector("[data-email-auto]").hidden && /Vous le recevez aussi par e-mail/.test(ap.querySelector("[data-email-auto]").textContent) && [...ap.querySelectorAll(".paie-etapes .code-motif")].length === 1 && ap.querySelector(".paie-etapes .code-motif").textContent === code
+    && ap.querySelectorAll("[data-email-auto]").length === 1 && !ap.querySelector("[data-email-auto]").hidden && /Vous le recevez aussi par e-mail/.test(ap.querySelector("[data-email-auto]").textContent) && [...ap.querySelectorAll(".paie-etapes .paie-code")].length === 1 && ap.querySelector(".paie-etapes .paie-code").textContent === code
     && /Vous avez oublié le code dans le motif \? Ce n'est pas grave/.test(txt) && corps.get("pour_activer").endsWith("code: " + code));
   { const e = emails[0], j = e ? JSON.parse(e[1].body) : {};
     check("e-mail automatique (FR) : UNE demande à https://api-email.clicvia.com/inscription (JSON) avec site concours, langue fr, nom, e-mail, CE code, métiers, gouvernorats, formule et lien Telegram",
@@ -378,7 +380,7 @@ if (JSDOM) {
     check("retour sur la page (FR) : bandeau « Votre commande en attente : code … — 3 mois » + 3 étapes du paiement (motif = code) + WhatsApp avec le code + « Ouvrir Telegram » (même lien), formulaire caché",
       !at.hidden && d2.getElementById("abo-form").hidden && /Votre commande en attente :/.test(at.textContent) && at.querySelector("[data-code]").textContent === code
       && decodeURIComponent(at.querySelector("a.btn-wa").getAttribute("href")) === `https://wa.me/21624321390?text=J'ai payé 15 DT, je joins la capture du paiement pour Alerte Concours Tunisie — code ${code} — 3 mois.`
-      && at.querySelector("[data-formule]").textContent === "3 mois" && at.querySelectorAll(".paie-etapes li").length === 3 && at.querySelector(".code-motif").textContent === code
+      && at.querySelector("[data-formule]").textContent === "3 mois" && at.querySelectorAll(".paie-etapes li").length === 3 && at.querySelector(".paie-code").textContent === code
       && decodeURIComponent(at.querySelector("a.btn-wa").getAttribute("href")).includes("code " + code) && d2.getElementById("abo-attente-tg").getAttribute("href") === lienTg
       && /oublié le code/.test(at.textContent));
     d2.getElementById("abo-nouvelle").dispatchEvent(new w2.Event("click"));
