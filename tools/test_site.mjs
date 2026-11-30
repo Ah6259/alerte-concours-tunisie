@@ -262,6 +262,11 @@ const EMAIL_AUTO_OK = /emailAuto: true,/.test(lire("assets/pass-reglages.js"));
   if (original && existsSync(original))   // dépôt voisin présent (PC, cloud) : la copie doit être celle du module ; absent (GitHub) : contrôle sauté
     check("module commun du Pass : copie identique au module de projets-ahmed (sinon : python3 synchroniser.py)", readFileSync(original).equals(copie)); }
 const al = lire("alertes/index.html");
+{ // 30/11/2026 (Ahmed : « tous les sites ont la même chose ») : textes communs du parcours d'achat = ceux du module (bloc PARCOURS de
+  // assets/pass-commun.js), écrits dans des éléments data-pc ; aucun message WhatsApp ni texte commun écrit à la main (pages et scripts)
+  const { verifierSite } = await import((await import("node:url")).pathToFileURL(join(root, "tools/pass_commun_textes.mjs")).href);
+  const pb = verifierSite(root);
+  check("textes communs du parcours d'achat = module commun (data-pc), aucun écrit à la main" + (pb.length ? " : " + pb.slice(0, 3).join(" | ") : ""), !pb.length); }
 check("alertes : prix 15 DT / 3 mois ou 39 DT / an, pas de renouvellement automatique, alertes dès réception du paiement",
   /15 DT \/ 3 mois/.test(al) && /39 DT \/ an/.test(al) && /Pas de renouvellement automatique/.test(al) && /dès réception du paiement/.test(al));
 { // 20/10/2026 (décision d'Ahmed : « Enlève tous les essais gratuits ») : aucune page, aucun script ni le manifeste ne parle d'essai gratuit
@@ -273,7 +278,7 @@ check("alertes : prix 15 DT / 3 mois ou 39 DT / an, pas de renouvellement automa
     fichiers.length > 100 && !fautifs.length);
   check("formulaire : plus de formule « essai » (3 mois cochés par défaut)", !/value="essai/.test(al) && /name="formule" value="3 mois" checked/.test(al)); }
 check("alertes : paiement en 3 étapes D17 / IZI au 24 321 390 (logos, écrans d'exemple), phrase de confiance, preuve WhatsApp",
-  /<ol class="paie-etapes">/.test(al) && /class="paie-confiance"/.test(al) && al.includes("24 321 390") && /href="https:\/\/wa\.me\/21624321390\?text=/.test(al)
+  /<ol class="paie-etapes">/.test(al) && /class="paie-confiance"/.test(al) && al.includes("24 321 390") && /href="https:\/\/wa\.me\/21624321390"/.test(al)
   && ["d17.png", "izi.png", "transfert-d17.svg", "transfert-izi.svg"].every(f => existsSync(join(root, "assets/paiement", f))) && /src="\.\.\/assets\/paiement\/d17\.png"/.test(al));
 check("alertes : formulaire Formspree (mwlpakqj) : nom, téléphone ET e-mail obligatoires (règle d'Ahmed du 24/11/2026), métiers, gouvernorats (+ « Toute la Tunisie »), concours à suivre, formule, conditions",
   /<form id="abo-form" action="https:\/\/formspree\.io\/f\/mwlpakqj"/.test(al) && /name="nom" required/.test(al) && /name="telephone" required/.test(al)

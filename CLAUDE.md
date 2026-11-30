@@ -298,3 +298,11 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
 - **Tout nouvel attribut caché avec du texte = ATTR() (ou TITRE_SVG dans un SVG), jamais « FR · AR ».**
 - Test « une seule langue aussi dans les textes CACHÉS » de tools/test_site.mjs (les 462 pages construites, FR + ar/, anciennes fiches comprises),
   vérifié par 4 sabotages (titre SVG bilingue, aria-label français sur ar/, mot-clé arabe final d'une ancienne fiche, data-ar-… laissé).
+
+## 30/11/2026 — textes COMMUNS du parcours d'achat (Ahmed : « tous les sites ont la même chose ; on modifie à UN endroit »)
+- Bouton « J'ai payé : envoyer la capture du reçu », phrase « Sans capture… », numéro de commande, « Vous le recevez aussi par e-mail », filet « code oublié »,
+  « Nouvelle commande », étapes du paiement D17 / IZI et message WhatsApp : écrits UNE fois dans le bloc `PARCOURS` du module commun
+  (`outils communs/pass-commun/pass-commun.js` de projets-ahmed, copie `assets/pass-commun.js`). Ici : seulement des éléments `data-pc="<clé>"` dont le
+  texte est écrit à la construction (`tools/pass_commun_textes.py|.mjs`, COPIES du module : ne pas les modifier ici) et réécrit par le module ; bouton de
+  preuve `href="https://wa.me/21624321390"` sans message (le module l'écrit). **Modifier un de ces textes = le module, puis `synchroniser.py`,
+  reconstruire, tests, envoyer** (robot `pass-commun.yml`). Le test du site (`verifierSite`) refuse un texte commun écrit à la main ou différent du module.
