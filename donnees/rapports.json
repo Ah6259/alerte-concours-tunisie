@@ -204,7 +204,7 @@
   "2026-11": {
    "premier_jour": "2026-11-01",
    "dernier_jour": "2026-11-30",
-   "fini": false,
+   "fini": true,
    "chiffres": {
     "au": "2026-11-30",
     "debut": "2026-11-01",
@@ -460,46 +460,209 @@
       "report": 2
      }
     }
+   }
+  },
+  "2026-12": {
+   "premier_jour": "2026-12-01",
+   "dernier_jour": "2026-12-01",
+   "fini": false,
+   "chiffres": {
+    "au": "2026-12-01",
+    "debut": "2026-12-01",
+    "ouverts": {
+     "n": 59,
+     "postes": 198,
+     "sans_postes": 0
+    },
+    "national": {
+     "n": 19,
+     "postes": 28,
+     "sans_postes": 0
+    },
+    "locaux": {
+     "n": 40,
+     "postes": 170,
+     "sans_postes": 0
+    },
+    "finances": 0,
+    "gouvernorats": [
+     [
+      "ben-arous",
+      11,
+      27
+     ],
+     [
+      "nabeul",
+      9,
+      11
+     ],
+     [
+      "sfax",
+      8,
+      57
+     ],
+     [
+      "sousse",
+      4,
+      8
+     ],
+     [
+      "ariana",
+      3,
+      6
+     ],
+     [
+      "tunis",
+      2,
+      2
+     ],
+     [
+      "bizerte",
+      1,
+      55
+     ],
+     [
+      "gabes",
+      1,
+      2
+     ],
+     [
+      "gafsa",
+      1,
+      2
+     ]
+    ],
+    "metiers": [
+     [
+      "administratif",
+      25,
+      84
+     ],
+     [
+      "ouvrier",
+      14,
+      32
+     ],
+     [
+      "ingenieur",
+      10,
+      12
+     ],
+     [
+      "technicien",
+      4,
+      8
+     ],
+     [
+      "chauffeur",
+      2,
+      56
+     ],
+     [
+      "sante",
+      2,
+      2
+     ],
+     [
+      "finance",
+      1,
+      2
+     ],
+     [
+      "informatique",
+      1,
+      2
+     ]
+    ],
+    "organismes": [
+     [
+      "بلدية بن عروس",
+      10,
+      26,
+      "ben-arous"
+     ],
+     [
+      "مسرح الأوبرا",
+      9,
+      15,
+      "national"
+     ],
+     [
+      "بلدية صفاقس",
+      8,
+      57,
+      "sfax"
+     ],
+     [
+      "وكالة النهوض بالاستثمار الخارجي",
+      6,
+      8,
+      "national"
+     ],
+     [
+      "بلدية الشريفات بوشراي",
+      6,
+      7,
+      "nabeul"
+     ],
+     [
+      "بلدية سوسة",
+      3,
+      7,
+      "sousse"
+     ],
+     [
+      "بلدية سكرة",
+      3,
+      6,
+      "ariana"
+     ],
+     [
+      "المركز الوطني لسجل المؤسسات",
+      3,
+      4,
+      "national"
+     ],
+     [
+      "بلدية قليبية",
+      3,
+      4,
+      "nabeul"
+     ]
+    ],
+    "semaine": {
+     "n": 20,
+     "postes": 84,
+     "sans_postes": 0,
+     "jusqu_au": "2026-12-07"
+    },
+    "nouveaux": {
+     "n": 0,
+     "postes": 0,
+     "sans_postes": 0
+    },
+    "nouveaux_metiers": [],
+    "clos": {
+     "n": 0,
+     "postes": 0,
+     "sans_postes": 0
+    },
+    "resultats": {
+     "initial": 0,
+     "final": 0
+    },
+    "avis": {
+     "n": 0,
+     "types": {}
+    }
    },
    "vus": {
-    "29": {
-     "postes": 37,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-05-29",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
-    "60": {
-     "postes": 3,
-     "metier": "informatique",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-07-21",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
-    "61": {
-     "postes": 3,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-07-21",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
-    "62": {
-     "postes": 5,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-07-21",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
     "2390": {
      "postes": 1,
      "metier": "technicien",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2025-10-03",
-     "vu_le": "2026-10-29",
+     "vu_le": "2026-11-16",
      "publies": []
     },
     "2391": {
@@ -507,7 +670,7 @@
      "metier": "technicien",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2025-10-03",
-     "vu_le": "2026-10-29",
+     "vu_le": "2026-11-16",
      "publies": []
     },
     "2392": {
@@ -515,15 +678,23 @@
      "metier": "informatique",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2025-10-10",
-     "vu_le": "2026-10-29",
+     "vu_le": "2026-11-21",
      "publies": []
     },
-    "2548": {
+    "2412": {
      "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2025-11-25",
-     "vu_le": "2026-10-29",
+     "metier": "autre",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2025-10-17",
+     "vu_le": "2026-11-21",
+     "publies": []
+    },
+    "2543": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2025-11-07",
+     "vu_le": "2026-11-21",
      "publies": []
     },
     "2749": {
@@ -531,7 +702,7 @@
      "metier": "ouvrier",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2026-03-23",
-     "vu_le": "2026-10-29",
+     "vu_le": "2026-11-16",
      "publies": []
     },
     "900800": {
@@ -555,231 +726,7 @@
      "metier": "administratif",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2026-10-02",
-     "vu_le": "2026-10-21",
-     "publies": []
-    },
-    "3271": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "kebili",
-     "cloture_candidatures": "2026-10-30",
      "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "3260": {
-     "postes": 8,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-02",
-     "vu_le": "",
-     "publies": []
-    },
-    "3277": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-04",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3261": {
-     "postes": 3,
-     "metier": "ingenieur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-05",
-     "vu_le": "",
-     "publies": []
-    },
-    "3262": {
-     "postes": 3,
-     "metier": "informatique",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-05",
-     "vu_le": "",
-     "publies": []
-    },
-    "3263": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-05",
-     "vu_le": "",
-     "publies": []
-    },
-    "3269": {
-     "postes": 5,
-     "metier": "ingenieur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3270": {
-     "postes": 2,
-     "metier": "ingenieur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3273": {
-     "postes": 2,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3274": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3275": {
-     "postes": 1,
-     "metier": "informatique",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3276": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-06",
-     "vu_le": "",
-     "publies": []
-    },
-    "3278": {
-     "postes": 6,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3279": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3280": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3281": {
-     "postes": 2,
-     "metier": "chauffeur",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3282": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3283": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3284": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "",
-     "publies": []
-    },
-    "3285": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3286": {
-     "postes": 2,
-     "metier": "chauffeur",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3287": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-08",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3288": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-09",
-     "vu_le": "2026-10-09",
-     "publies": []
-    },
-    "3289": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-09",
-     "vu_le": "2026-10-09",
-     "publies": []
-    },
-    "3291": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "sfax",
-     "cloture_candidatures": "2026-11-09",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3292": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "sfax",
-     "cloture_candidatures": "2026-11-09",
-     "vu_le": "2026-10-15",
-     "publies": []
-    },
-    "3272": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-10",
-     "vu_le": "",
-     "publies": []
-    },
-    "3266": {
-     "postes": 4,
-     "metier": "ouvrier",
-     "gouvernorat": "sousse",
-     "cloture_candidatures": "2026-11-11",
-     "vu_le": "",
      "publies": []
     },
     "3290": {
@@ -787,191 +734,31 @@
      "metier": "ouvrier",
      "gouvernorat": "sidi-bouzid",
      "cloture_candidatures": "2026-11-13",
-     "vu_le": "2026-10-14",
+     "vu_le": "2026-11-16",
      "publies": []
     },
-    "3293": {
+    "3340": {
      "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "medenine",
-     "cloture_candidatures": "2026-11-15",
-     "vu_le": "2026-10-15",
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-11-25",
+     "vu_le": "2026-11-04",
      "publies": []
     },
-    "3294": {
+    "3341": {
      "postes": 1,
      "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-16",
-     "vu_le": "2026-10-16",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-11-25",
+     "vu_le": "2026-11-04",
      "publies": []
     },
-    "3295": {
+    "3342": {
      "postes": 1,
      "metier": "chauffeur",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-16",
-     "vu_le": "2026-10-16",
-     "publies": []
-    },
-    "3296": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-16",
-     "vu_le": "2026-10-16",
-     "publies": []
-    },
-    "3297": {
-     "postes": 3,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-16",
-     "vu_le": "2026-10-16",
-     "publies": []
-    },
-    "3298": {
-     "postes": 5,
-     "metier": "ouvrier",
-     "gouvernorat": "sousse",
-     "cloture_candidatures": "2026-11-20",
-     "vu_le": "2026-10-16",
-     "publies": []
-    },
-    "3305": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "sfax",
-     "cloture_candidatures": "2026-11-22",
-     "vu_le": "2026-10-22",
-     "publies": []
-    },
-    "3299": {
-     "postes": 2,
-     "metier": "ingenieur",
      "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3300": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3301": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3302": {
-     "postes": 2,
-     "metier": "ingenieur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3303": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3304": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-20",
-     "publies": []
-    },
-    "3306": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-23",
-     "publies": []
-    },
-    "3307": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-23",
-     "publies": []
-    },
-    "3308": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "sidi-bouzid",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-24",
-     "publies": []
-    },
-    "3309": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "sidi-bouzid",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-24",
-     "publies": []
-    },
-    "3310": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "sidi-bouzid",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-24",
-     "publies": []
-    },
-    "3311": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "sidi-bouzid",
-     "cloture_candidatures": "2026-11-23",
-     "vu_le": "2026-10-24",
-     "publies": []
-    },
-    "3312": {
-     "postes": 4,
-     "metier": "administratif",
-     "gouvernorat": "gabes",
      "cloture_candidatures": "2026-11-25",
-     "vu_le": "2026-10-26",
-     "publies": []
-    },
-    "3313": {
-     "postes": 3,
-     "metier": "ouvrier",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-25",
-     "vu_le": "2026-10-27",
-     "publies": []
-    },
-    "3267": {
-     "postes": 3,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-27",
-     "vu_le": "",
-     "publies": []
-    },
-    "3268": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-27",
-     "vu_le": "",
+     "vu_le": "2026-11-04",
      "publies": []
     },
     "3315": {
@@ -982,14 +769,6 @@
      "vu_le": "2026-10-29",
      "publies": []
     },
-    "3314": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-10-28",
-     "publies": []
-    },
     "3316": {
      "postes": 2,
      "metier": "ouvrier",
@@ -998,68 +777,12 @@
      "vu_le": "2026-10-29",
      "publies": []
     },
-    "3317": {
-     "postes": 1,
+    "3353": {
+     "postes": 2,
      "metier": "administratif",
-     "gouvernorat": "nabeul",
+     "gouvernorat": "national",
      "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-10-30",
-     "publies": []
-    },
-    "3318": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-10-30",
-     "publies": []
-    },
-    "3319": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-10-31",
-     "publies": []
-    },
-    "3320": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-10-31",
-     "publies": []
-    },
-    "2412": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2025-10-17",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
-    "2543": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2025-11-07",
-     "vu_le": "2026-11-01",
-     "publies": []
-    },
-    "3321": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-09",
-     "vu_le": "2026-11-02",
-     "publies": []
-    },
-    "3327": {
-     "postes": 1,
-     "metier": "informatique",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-02",
+     "vu_le": "2026-11-09",
      "publies": []
     },
     "3322": {
@@ -1108,6 +831,14 @@
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2026-12-03",
      "vu_le": "2026-11-02",
+     "publies": []
+    },
+    "3356": {
+     "postes": 55,
+     "metier": "chauffeur",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2026-12-03",
+     "vu_le": "2026-11-11",
      "publies": []
     },
     "3329": {
@@ -1182,62 +913,6 @@
      "vu_le": "2026-11-02",
      "publies": []
     },
-    "3338": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-04",
-     "publies": []
-    },
-    "3339": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-04",
-     "publies": []
-    },
-    "3340": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-25",
-     "vu_le": "2026-11-04",
-     "publies": []
-    },
-    "3341": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-25",
-     "vu_le": "2026-11-04",
-     "publies": []
-    },
-    "3342": {
-     "postes": 1,
-     "metier": "chauffeur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-25",
-     "vu_le": "2026-11-04",
-     "publies": []
-    },
-    "3343": {
-     "postes": 3,
-     "metier": "administratif",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-05",
-     "publies": []
-    },
-    "3346": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "sousse",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-05",
-     "publies": []
-    },
     "3344": {
      "postes": 3,
      "metier": "technicien",
@@ -1252,382 +927,6 @@
      "gouvernorat": "sousse",
      "cloture_candidatures": "2026-12-07",
      "vu_le": "2026-11-05",
-     "publies": []
-    },
-    "3347": {
-     "postes": 20,
-     "metier": "ouvrier",
-     "gouvernorat": "monastir",
-     "cloture_candidatures": "2026-11-16",
-     "vu_le": "2026-11-05",
-     "publies": []
-    },
-    "3348": {
-     "postes": 2,
-     "metier": "ingenieur",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2026-12-31",
-     "vu_le": "2026-11-05",
-     "publies": []
-    },
-    "1938": {
-     "postes": 13,
-     "metier": "ouvrier",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2024-11-11",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "1939": {
-     "postes": 1,
-     "metier": "chauffeur",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2024-11-11",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "1991": {
-     "postes": 3,
-     "metier": "administratif",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2024-11-25",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "1992": {
-     "postes": 3,
-     "metier": "administratif",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2024-11-25",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "1993": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2024-11-25",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "553": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "sousse",
-     "cloture_candidatures": "2019-11-29",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "554": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "nabeul",
-     "cloture_candidatures": "2019-11-29",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "586": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "siliana",
-     "cloture_candidatures": "2019-11-29",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "587": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2019-12-02",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "595": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "kairouan",
-     "cloture_candidatures": "2019-12-30",
-     "vu_le": "2026-11-07",
-     "publies": []
-    },
-    "2700": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-01-27",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2701": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-01-27",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2832": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2833": {
-     "postes": 4,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2834": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2835": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2836": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2837": {
-     "postes": 3,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2838": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "2839": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-08",
-     "publies": []
-    },
-    "3349": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-09",
-     "publies": []
-    },
-    "3350": {
-     "postes": 4,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-09",
-     "publies": []
-    },
-    "3351": {
-     "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-09",
-     "publies": []
-    },
-    "3352": {
-     "postes": 3,
-     "metier": "autre",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-09",
-     "publies": []
-    },
-    "3353": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-09",
-     "publies": []
-    },
-    "927": {
-     "postes": 18,
-     "metier": "chauffeur",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "928": {
-     "postes": 7,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "929": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "930": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "931": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "932": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "933": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "934": {
-     "postes": 5,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "935": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "936": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "1645": {
-     "postes": 20,
-     "metier": "chauffeur",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2023-02-27",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "1678": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2023-06-02",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "1679": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2023-06-02",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "1680": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2023-06-02",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "1681": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2023-06-02",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "369": {
-     "postes": 6,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2019-08-15",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "370": {
-     "postes": 4,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2019-08-15",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "371": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2019-08-15",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "372": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2019-08-15",
-     "vu_le": "2026-11-10",
-     "publies": []
-    },
-    "373": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2019-08-15",
-     "vu_le": "2026-11-10",
      "publies": []
     },
     "3354": {
@@ -1646,84 +945,28 @@
      "vu_le": "2026-11-11",
      "publies": []
     },
-    "24": {
+    "3379": {
      "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-05-13",
-     "vu_le": "2026-11-11",
+     "metier": "administratif",
+     "gouvernorat": "ariana",
+     "cloture_candidatures": "2026-12-10",
+     "vu_le": "2026-11-26",
      "publies": []
     },
-    "25": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-05-13",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "26": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-05-13",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "27": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-05-13",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "156": {
+    "3380": {
      "postes": 2,
-     "metier": "autre",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-11-30",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "187": {
-     "postes": 1,
      "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-12-15",
-     "vu_le": "2026-11-11",
+     "gouvernorat": "ariana",
+     "cloture_candidatures": "2026-12-10",
+     "vu_le": "2026-11-26",
      "publies": []
     },
-    "203": {
-     "postes": 1,
+    "3381": {
+     "postes": 3,
      "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2018-03-20",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "219": {
-     "postes": 1,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2018-06-11",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "265": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "siliana",
-     "cloture_candidatures": "2018-10-19",
-     "vu_le": "2026-11-11",
-     "publies": []
-    },
-    "3356": {
-     "postes": 55,
-     "metier": "chauffeur",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2026-12-03",
-     "vu_le": "2026-11-11",
+     "gouvernorat": "ariana",
+     "cloture_candidatures": "2026-12-10",
+     "vu_le": "2026-11-26",
      "publies": []
     },
     "3357": {
@@ -1748,134 +991,6 @@
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2026-12-14",
      "vu_le": "2026-11-12",
-     "publies": []
-    },
-    "153": {
-     "postes": 4,
-     "metier": "chauffeur",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-10-27",
-     "vu_le": "2026-11-13",
-     "publies": []
-    },
-    "154": {
-     "postes": 2,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-10-27",
-     "vu_le": "2026-11-13",
-     "publies": []
-    },
-    "155": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2017-10-27",
-     "vu_le": "2026-11-13",
-     "publies": []
-    },
-    "214": {
-     "postes": 2,
-     "metier": "sante",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2018-05-17",
-     "vu_le": "2026-11-13",
-     "publies": []
-    },
-    "985": {
-     "postes": 4,
-     "metier": "sante",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2021-02-02",
-     "vu_le": "2026-11-13",
-     "publies": []
-    },
-    "2717": {
-     "postes": 1,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-01-20",
-     "vu_le": "2026-11-15",
-     "publies": []
-    },
-    "2778": {
-     "postes": 4,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-11",
-     "vu_le": "2026-11-15",
-     "publies": []
-    },
-    "2854": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-04-29",
-     "vu_le": "2026-11-15",
-     "publies": []
-    },
-    "2940": {
-     "postes": 1,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-06-01",
-     "vu_le": "2026-11-15",
-     "publies": []
-    },
-    "2989": {
-     "postes": 1,
-     "metier": "finance",
-     "gouvernorat": "national",
-     "cloture_candidatures": "2026-07-02",
-     "vu_le": "2026-11-15",
-     "publies": []
-    },
-    "897": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2020-11-30",
-     "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "915": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2020-12-31",
-     "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "1001": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2021-03-19",
-     "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "2522": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2025-11-14",
-     "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "2523": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "gafsa",
-     "cloture_candidatures": "2025-11-14",
-     "vu_le": "2026-11-16",
-     "publies": []
-    },
-    "3368": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "tunis",
-     "cloture_candidatures": "2026-11-30",
-     "vu_le": "2026-11-16",
      "publies": []
     },
     "3360": {
@@ -1950,30 +1065,6 @@
      "vu_le": "2026-11-16",
      "publies": []
     },
-    "607": {
-     "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "ben-arous",
-     "cloture_candidatures": "2020-01-10",
-     "vu_le": "2026-11-19",
-     "publies": []
-    },
-    "1038": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "ben-arous",
-     "cloture_candidatures": "2021-04-19",
-     "vu_le": "2026-11-19",
-     "publies": []
-    },
-    "1039": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "ben-arous",
-     "cloture_candidatures": "2021-04-19",
-     "vu_le": "2026-11-19",
-     "publies": []
-    },
     "3370": {
      "postes": 1,
      "metier": "administratif",
@@ -1988,134 +1079,6 @@
      "gouvernorat": "ben-arous",
      "cloture_candidatures": "2026-12-21",
      "vu_le": "2026-11-20",
-     "publies": []
-    },
-    "624": {
-     "postes": 51,
-     "metier": "autre",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "625": {
-     "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "626": {
-     "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "627": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "628": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "629": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "630": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2020-02-11",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1686": {
-     "postes": 34,
-     "metier": "chauffeur",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1687": {
-     "postes": 1,
-     "metier": "ingenieur",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1688": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1689": {
-     "postes": 1,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1690": {
-     "postes": 2,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1691": {
-     "postes": 3,
-     "metier": "technicien",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "1692": {
-     "postes": 4,
-     "metier": "ouvrier",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2023-06-21",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "2133": {
-     "postes": 12,
-     "metier": "chauffeur",
-     "gouvernorat": "bizerte",
-     "cloture_candidatures": "2025-01-31",
-     "vu_le": "2026-11-21",
-     "publies": []
-    },
-    "3372": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "gabes",
-     "cloture_candidatures": "2026-12-29",
-     "vu_le": "2026-11-23",
      "publies": []
     },
     "3373": {
@@ -2142,83 +1105,11 @@
      "vu_le": "2026-11-24",
      "publies": []
     },
-    "2398": {
-     "postes": 5,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2399": {
-     "postes": 10,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2400": {
-     "postes": 4,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2401": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2402": {
+    "3377": {
      "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2403": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "2404": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2025-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "3202": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2026-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "3203": {
-     "postes": 1,
-     "metier": "autre",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2026-10-13",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "3204": {
-     "postes": 1,
-     "metier": "ouvrier",
-     "gouvernorat": "jendouba",
-     "cloture_candidatures": "2026-10-13",
+     "metier": "administratif",
+     "gouvernorat": "ben-arous",
+     "cloture_candidatures": "2026-12-25",
      "vu_le": "2026-11-25",
      "publies": []
     },
@@ -2228,46 +1119,6 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2026-12-28",
      "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "3377": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "ben-arous",
-     "cloture_candidatures": "2026-12-25",
-     "vu_le": "2026-11-25",
-     "publies": []
-    },
-    "3378": {
-     "postes": 2,
-     "metier": "ouvrier",
-     "gouvernorat": "manouba",
-     "cloture_candidatures": "2026-11-27",
-     "vu_le": "2026-11-26",
-     "publies": []
-    },
-    "3379": {
-     "postes": 1,
-     "metier": "administratif",
-     "gouvernorat": "ariana",
-     "cloture_candidatures": "2026-12-10",
-     "vu_le": "2026-11-26",
-     "publies": []
-    },
-    "3380": {
-     "postes": 2,
-     "metier": "administratif",
-     "gouvernorat": "ariana",
-     "cloture_candidatures": "2026-12-10",
-     "vu_le": "2026-11-26",
-     "publies": []
-    },
-    "3381": {
-     "postes": 3,
-     "metier": "administratif",
-     "gouvernorat": "ariana",
-     "cloture_candidatures": "2026-12-10",
-     "vu_le": "2026-11-26",
      "publies": []
     },
     "3385": {
@@ -2284,6 +1135,22 @@
      "gouvernorat": "ben-arous",
      "cloture_candidatures": "2026-12-28",
      "vu_le": "2026-11-27",
+     "publies": []
+    },
+    "3387": {
+     "postes": 1,
+     "metier": "sante",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2026-12-28",
+     "vu_le": "2026-11-28",
+     "publies": []
+    },
+    "3372": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "gabes",
+     "cloture_candidatures": "2026-12-29",
+     "vu_le": "2026-11-23",
      "publies": []
     },
     "3382": {
@@ -2310,20 +1177,20 @@
      "vu_le": "2026-11-27",
      "publies": []
     },
-    "3387": {
-     "postes": 1,
-     "metier": "sante",
-     "gouvernorat": "sousse",
-     "cloture_candidatures": "2026-12-28",
-     "vu_le": "2026-11-28",
-     "publies": []
-    },
     "3394": {
      "postes": 2,
      "metier": "technicien",
      "gouvernorat": "sousse",
      "cloture_candidatures": "2026-12-30",
      "vu_le": "2026-11-30",
+     "publies": []
+    },
+    "3348": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "gafsa",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-11-05",
      "publies": []
     },
     "3388": {
