@@ -464,14 +464,14 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-01",
+   "dernier_jour": "2026-12-02",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-01",
+    "au": "2026-12-02",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 59,
-     "postes": 198,
+     "n": 62,
+     "postes": 202,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 40,
-     "postes": 170,
+     "n": 43,
+     "postes": 174,
      "sans_postes": 0
     },
     "finances": 0,
@@ -493,8 +493,8 @@
      ],
      [
       "nabeul",
-      9,
-      11
+      10,
+      12
      ],
      [
       "sfax",
@@ -507,6 +507,11 @@
       8
      ],
      [
+      "bizerte",
+      3,
+      58
+     ],
+     [
       "ariana",
       3,
       6
@@ -515,11 +520,6 @@
       "tunis",
       2,
       2
-     ],
-     [
-      "bizerte",
-      1,
-      55
      ],
      [
       "gabes",
@@ -540,8 +540,8 @@
      ],
      [
       "ouvrier",
-      14,
-      32
+      15,
+      33
      ],
      [
       "ingenieur",
@@ -555,8 +555,8 @@
      ],
      [
       "chauffeur",
-      2,
-      56
+      3,
+      58
      ],
      [
       "sante",
@@ -572,6 +572,11 @@
       "informatique",
       1,
       2
+     ],
+     [
+      "autre",
+      1,
+      1
      ]
     ],
     "organismes": [
@@ -634,14 +639,27 @@
      "n": 20,
      "postes": 84,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-07"
+     "jusqu_au": "2026-12-08"
     },
     "nouveaux": {
-     "n": 0,
-     "postes": 0,
+     "n": 3,
+     "postes": 4,
      "sans_postes": 0
     },
-    "nouveaux_metiers": [],
+    "nouveaux_metiers": [
+     [
+      "autre",
+      1
+     ],
+     [
+      "chauffeur",
+      1
+     ],
+     [
+      "ouvrier",
+      1
+     ]
+    ],
     "clos": {
      "n": 0,
      "postes": 0,
@@ -652,8 +670,12 @@
      "final": 0
     },
     "avis": {
-     "n": 0,
-     "types": {}
+     "n": 3,
+     "types": {
+      "nouveau": 1,
+      "candidatures": 1,
+      "autre": 1
+     }
     }
    },
    "vus": {
@@ -1255,6 +1277,30 @@
      "gouvernorat": "sfax",
      "cloture_candidatures": "2026-12-31",
      "vu_le": "2026-11-30",
+     "publies": []
+    },
+    "3399": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2026-12-29",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3397": {
+     "postes": 2,
+     "metier": "chauffeur",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2026-12-30",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3398": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2026-12-30",
+     "vu_le": "2026-12-02",
      "publies": []
     }
    }
