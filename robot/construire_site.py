@@ -1312,6 +1312,11 @@ def construire(jour):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{URL_SITE}{a}</loc><lastmod>{rap_dates.get(a[3:] if a.startswith('ar/') else a) or DATES.get(a + 'index.html') or jour}</lastmod></url>\n" for a in adresses)
         + "</urlset>\n")
+    # page vidéo de présentation (02/12/2026) : video/ tirée de la page À propos (mêmes en-tête, pied, CSP, ?v=), hors du plan du site
+    # réduit (tools/page_video.json « plan »: false) ; vidéo fabriquée par l'outil vidéos d'Ahmed (assets/video/)
+    sys.path.insert(0, os.path.join(RACINE, "tools"))
+    from page_video import pages_video
+    pages_video(RACINE)
     open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
         "# Assistants IA qui répondent à une question en citant leur source : bienvenus (référencement sur les IA, 13/10/2026)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: MistralAI-User\nUser-agent: DuckAssistBot\nAllow: /\n\n"
         + "# Moteurs de recherche : bienvenus\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("Googlebot", "Bingbot", "DuckDuckBot", "YandexBot", "Applebot"))

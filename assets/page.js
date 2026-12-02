@@ -193,9 +193,8 @@ document.addEventListener("click", function (e) {
 var BASE_SITE = /\.github\.io$/.test(location.hostname) ? "/alerte-concours-tunisie/" : "/";
 window.goatcounter = window.goatcounter || {};
 window.goatcounter.path = function (p) { return BASE_SITE === "/" ? "/alerte-concours-tunisie" + p : p; };
-window.VIDEO_SITE = {"base": BASE_SITE, "defaut": "fr", "video": false, "nom": {"fr": "Alerte Concours Tunisie", "ar": "تنبيه المناظرات تونس"}};
-/* « video": false » (25/10/2026) : la page video/ n'existe pas encore -> aucun lien « Vidéo de présentation » et le bouton
-   « Partager » partage la page en cours. Le jour où la vidéo est faite : retirer « "video": false » (pas de vidéo = pas de lien). */
+window.VIDEO_SITE = {"base": BASE_SITE, "defaut": "fr", "nom": {"fr": "Alerte Concours Tunisie", "ar": "تنبيه المناظرات تونس"}};
+/* 02/12/2026 : la vidéo de présentation existe (assets/video/presentation.mp4, page video/) : réglage « vidéo absente » retiré. */
 /* Bouton « Partager » (demande d'Ahmed, octobre 2026) : partage un LIEN vers la page vidéo du site (qui montre la vidéo
    de présentation, avec un gros bouton « Ouvrir le site ») + l'adresse du site dans le texte. WhatsApp et Facebook
    affichent l'aperçu de la page vidéo (grande image, vidéo lisible sur Facebook). Menu de partage du téléphone, sinon WhatsApp.
@@ -208,8 +207,10 @@ window.VIDEO_SITE = {"base": BASE_SITE, "defaut": "fr", "video": false, "nom": {
   window.pageVideo = function () {
     var chemin = location.pathname, pro = false;
     for (var i = 0; i < (S.pro || []).length; i++) if (chemin.indexOf(S.base + S.pro[i]) === 0) pro = true;
-    var l = langue(), q = l !== S.defaut ? "?lang=" + l : "";
-    return { page: ORIGINE + S.base + (pro ? "video-pro/" : "video/") + q, site: ORIGINE + S.base + (pro ? S.site_pro : "") + q + (pro ? (S.ancre_pro || "") : ""),
+    // 02/12/2026 : page à adresse fixe par langue (data-langue-fixe, ar/, en/) -> page vidéo de la MÊME adresse (ar/video/), sinon ?lang=
+    var l = langue(), fixe = document.documentElement.hasAttribute("data-langue-fixe") && l !== S.defaut;
+    var q = !fixe && l !== S.defaut ? "?lang=" + l : "", pre = fixe ? l + "/" : "";
+    return { page: ORIGINE + S.base + pre + (pro ? "video-pro/" : "video/") + q, site: ORIGINE + S.base + pre + (pro ? S.site_pro : "") + q + (pro ? (S.ancre_pro || "") : ""),
              titre: M(pro ? S.titre_pro : S.nom) };
   };
   window.partagerLien = function (titre, site) {
@@ -253,7 +254,7 @@ window.VIDEO_SITE = {"base": BASE_SITE, "defaut": "fr", "video": false, "nom": {
         b = document.createElement("p"); b.id = "lien-video"; b.className = "lien-video"; b.appendChild(document.createElement("a"));
         var m = document.querySelector("main"); if (m) m.insertAdjacentElement("afterend", b); else document.body.appendChild(b);
       }
-      b.firstChild.href = S.base + "video/" + (l !== S.defaut ? "?lang=" + l : "");
+      b.firstChild.href = S.base + (document.documentElement.hasAttribute("data-langue-fixe") && l !== S.defaut ? l + "/video/" : "video/" + (l !== S.defaut ? "?lang=" + l : ""));
       b.firstChild.textContent = M({ fr: "Vidéo de présentation", ar: "الفيديو التقديمي", en: "Presentation video" });
     }
   }

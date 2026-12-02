@@ -1,0 +1,39 @@
+{
+ "site": "https://concours.clicvia.com/",
+ "logo": "assets/logo.svg",
+ "defaut": "fr",
+ "modele": "a-propos/index.html",
+ "plan": false,
+ "nom": {
+  "fr": "Alerte Concours Tunisie",
+  "ar": "تنبيه المناظرات تونس"
+ },
+ "partager": {
+  "fr": "Partager la vidéo",
+  "ar": "شارك الفيديو"
+ },
+ "pages": [
+  {
+   "chemin": "video/",
+   "video": "presentation",
+   "couverture": "couverture.jpg",
+   "apercu": "apercu-video.jpg",
+   "site": "",
+   "titre": {
+    "fr": "Vidéo de présentation",
+    "ar": "الفيديو التقديمي"
+   },
+   "description": {
+    "fr": "Vidéo de présentation : les concours publics ouverts en Tunisie, avec la date limite et le lien officiel, par métier et gouvernorat, et les alertes chaque matin sur Telegram.",
+    "ar": "فيديو تقديمي: المناظرات العمومية المفتوحة في تونس، بآخر أجل والرابط الرسمي، حسب الاختصاص والولاية، والتنبيهات كل صباح على تيليغرام."
+   },
+   "bouton": {
+    "fr": "Ouvrir le site",
+    "ar": "افتح الموقع"
+   }
+  }
+ ],
+ "adresses": {
+  "ar": "ar/"
+ }
+}
