@@ -470,8 +470,8 @@
     "au": "2026-12-02",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 62,
-     "postes": 202,
+     "n": 66,
+     "postes": 206,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 43,
-     "postes": 174,
+     "n": 47,
+     "postes": 178,
      "sans_postes": 0
     },
     "finances": 0,
@@ -503,8 +503,13 @@
      ],
      [
       "sousse",
+      6,
+      10
+     ],
+     [
+      "tunis",
       4,
-      8
+      4
      ],
      [
       "bizerte",
@@ -515,11 +520,6 @@
       "ariana",
       3,
       6
-     ],
-     [
-      "tunis",
-      2,
-      2
      ],
      [
       "gabes",
@@ -535,8 +535,8 @@
     "metiers": [
      [
       "administratif",
-      25,
-      84
+      29,
+      88
      ],
      [
       "ouvrier",
@@ -611,6 +611,12 @@
       "nabeul"
      ],
      [
+      "معهد تونس للترجمة",
+      4,
+      4,
+      "tunis"
+     ],
+     [
       "بلدية سوسة",
       3,
       7,
@@ -642,11 +648,15 @@
      "jusqu_au": "2026-12-08"
     },
     "nouveaux": {
-     "n": 3,
-     "postes": 4,
+     "n": 7,
+     "postes": 8,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
+     [
+      "administratif",
+      4
+     ],
      [
       "autre",
       1
@@ -1300,6 +1310,38 @@
      "metier": "ouvrier",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2026-12-30",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3400": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2026-12-25",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3401": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2026-12-25",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3402": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2026-12-25",
+     "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3403": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2026-12-25",
      "vu_le": "2026-12-02",
      "publies": []
     }
