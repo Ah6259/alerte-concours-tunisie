@@ -464,19 +464,19 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-02",
+   "dernier_jour": "2026-12-03",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-02",
+    "au": "2026-12-03",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 66,
-     "postes": 206,
+     "n": 71,
+     "postes": 213,
      "sans_postes": 0
     },
     "national": {
-     "n": 19,
-     "postes": 28,
+     "n": 24,
+     "postes": 35,
      "sans_postes": 0
     },
     "locaux": {
@@ -535,28 +535,28 @@
     "metiers": [
      [
       "administratif",
-      29,
-      88
+      30,
+      90
      ],
      [
       "ouvrier",
-      15,
-      33
+      17,
+      36
      ],
      [
       "ingenieur",
-      10,
-      12
+      11,
+      13
+     ],
+     [
+      "chauffeur",
+      4,
+      59
      ],
      [
       "technicien",
       4,
       8
-     ],
-     [
-      "chauffeur",
-      3,
-      58
      ],
      [
       "sante",
@@ -611,6 +611,12 @@
       "nabeul"
      ],
      [
+      "ديوان تنمية الجنوب",
+      5,
+      7,
+      "national"
+     ],
+     [
       "معهد تونس للترجمة",
       4,
       4,
@@ -645,28 +651,32 @@
      "n": 20,
      "postes": 84,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-08"
+     "jusqu_au": "2026-12-09"
     },
     "nouveaux": {
-     "n": 7,
-     "postes": 8,
+     "n": 12,
+     "postes": 15,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "administratif",
-      4
+      5
+     ],
+     [
+      "ouvrier",
+      3
+     ],
+     [
+      "chauffeur",
+      2
      ],
      [
       "autre",
       1
      ],
      [
-      "chauffeur",
-      1
-     ],
-     [
-      "ouvrier",
+      "ingenieur",
       1
      ]
     ],
@@ -1343,6 +1353,46 @@
      "gouvernorat": "tunis",
      "cloture_candidatures": "2026-12-25",
      "vu_le": "2026-12-02",
+     "publies": []
+    },
+    "3404": {
+     "postes": 2,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-12-23",
+     "vu_le": "2026-12-03",
+     "publies": []
+    },
+    "3405": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-12-23",
+     "vu_le": "2026-12-03",
+     "publies": []
+    },
+    "3406": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-12-23",
+     "vu_le": "2026-12-03",
+     "publies": []
+    },
+    "3407": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-12-23",
+     "vu_le": "2026-12-03",
+     "publies": []
+    },
+    "3408": {
+     "postes": 1,
+     "metier": "chauffeur",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-12-23",
+     "vu_le": "2026-12-03",
      "publies": []
     }
    }
