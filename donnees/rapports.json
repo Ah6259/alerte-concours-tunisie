@@ -470,8 +470,8 @@
     "au": "2026-12-04",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 64,
-     "postes": 151,
+     "n": 69,
+     "postes": 162,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 40,
-     "postes": 116,
+     "n": 45,
+     "postes": 127,
      "sans_postes": 0
     },
     "finances": 0,
@@ -503,8 +503,13 @@
      ],
      [
       "nabeul",
+      5,
+      6
+     ],
+     [
+      "mahdia",
       4,
-      5
+      10
      ],
      [
       "tunis",
@@ -535,13 +540,13 @@
     "metiers": [
      [
       "administratif",
-      30,
-      90
+      31,
+      91
      ],
      [
       "ouvrier",
-      12,
-      30
+      16,
+      40
      ],
      [
       "ingenieur",
@@ -611,6 +616,12 @@
       "national"
      ],
      [
+      "بلدية الجم",
+      4,
+      10,
+      "mahdia"
+     ],
+     [
       "معهد تونس للترجمة",
       4,
       4,
@@ -648,18 +659,18 @@
      "jusqu_au": "2026-12-10"
     },
     "nouveaux": {
-     "n": 12,
-     "postes": 15,
+     "n": 17,
+     "postes": 26,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
-      "administratif",
-      5
+      "ouvrier",
+      7
      ],
      [
-      "ouvrier",
-      3
+      "administratif",
+      6
      ],
      [
       "chauffeur",
@@ -684,8 +695,9 @@
      "final": 0
     },
     "avis": {
-     "n": 4,
+     "n": 5,
      "types": {
+      "resultats": 1,
       "nouveau": 2,
       "candidatures": 1,
       "autre": 1
@@ -1387,6 +1399,46 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2026-12-23",
      "vu_le": "2026-12-03",
+     "publies": []
+    },
+    "3409": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-04",
+     "publies": []
+    },
+    "3410": {
+     "postes": 4,
+     "metier": "ouvrier",
+     "gouvernorat": "mahdia",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-04",
+     "publies": []
+    },
+    "3411": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "mahdia",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-04",
+     "publies": []
+    },
+    "3412": {
+     "postes": 4,
+     "metier": "ouvrier",
+     "gouvernorat": "mahdia",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-04",
+     "publies": []
+    },
+    "3413": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "mahdia",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-04",
      "publies": []
     }
    }
