@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-03",
+ "maj": "2026-12-04",
  "explication": "Éléments lus par le robot mais rangés dans aucune catégorie (gardés 120 jours) : une routine y cherche les thèmes qui reviennent (règle commune § 40).",
  "nombre": 38,
  "elements": [
@@ -8,21 +8,21 @@
    "texte": "واضع برامج",
    "organisme": "بلدية المعمورة",
    "premier_vu": "2026-12-02",
-   "dernier_vu": "2026-12-03"
+   "dernier_vu": "2026-12-04"
   },
   {
    "cle": "portail-2543",
    "texte": "معماري أول متعاقد",
    "organisme": "بلدية ماطر",
    "premier_vu": "2026-10-21",
-   "dernier_vu": "2026-12-03"
+   "dernier_vu": "2026-12-04"
   },
   {
    "cle": "portail-2412",
    "texte": "معماري أول",
    "organisme": "بلدية ماطر",
    "premier_vu": "2026-10-21",
-   "dernier_vu": "2026-12-03"
+   "dernier_vu": "2026-12-04"
   },
   {
    "cle": "portail-3352",
