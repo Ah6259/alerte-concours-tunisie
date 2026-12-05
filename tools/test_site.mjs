@@ -873,5 +873,11 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   } catch (e) { check("robot/lastmod.py (données inventées) : " + e.message, false); }
   finally { rmSync(tmp, { recursive: true, force: true }); }
 }
+// DESIGN.1 (§ 77, 05/12/2026) : cibles à toucher de 44 px (pied, liens des actualités), noms de la grille jamais coupés par « … »
+{ const st = lire("assets/style.css");
+  check("DESIGN.1 : liens du pied de page à 44 px à toucher", /footer nav a\{min-height:44px/.test(st));
+  check("DESIGN.1 : « Lire l'avis sur le portail officiel » à 44 px à toucher", /\.actu-lien\{min-height:44px/.test(st));
+  check("DESIGN.1 : nom de la grille des gouvernorats / métiers sur 2 lignes, jamais coupé par « … »", /\.grille a > span:not\(\.n\):not\(\.ic-p\)\{white-space:normal;text-overflow:clip[^}]*-webkit-line-clamp:2/.test(st));
+}
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);
