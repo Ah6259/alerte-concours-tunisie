@@ -464,19 +464,19 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-04",
+   "dernier_jour": "2026-12-05",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-04",
+    "au": "2026-12-05",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 69,
-     "postes": 162,
+     "n": 60,
+     "postes": 147,
      "sans_postes": 0
     },
     "national": {
-     "n": 24,
-     "postes": 35,
+     "n": 15,
+     "postes": 20,
      "sans_postes": 0
     },
     "locaux": {
@@ -540,13 +540,13 @@
     "metiers": [
      [
       "administratif",
-      31,
-      91
+      26,
+      86
      ],
      [
       "ouvrier",
-      16,
-      40
+      13,
+      32
      ],
      [
       "ingenieur",
@@ -569,11 +569,6 @@
       2
      ],
      [
-      "finance",
-      1,
-      2
-     ],
-     [
       "informatique",
       1,
       2
@@ -590,12 +585,6 @@
       10,
       26,
       "ben-arous"
-     ],
-     [
-      "مسرح الأوبرا",
-      9,
-      15,
-      "national"
      ],
      [
       "بلدية صفاقس",
@@ -653,10 +642,10 @@
      ]
     ],
     "semaine": {
-     "n": 16,
-     "postes": 28,
+     "n": 7,
+     "postes": 13,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-10"
+     "jusqu_au": "2026-12-11"
     },
     "nouveaux": {
      "n": 17,
@@ -686,8 +675,8 @@
      ]
     ],
     "clos": {
-     "n": 7,
-     "postes": 62,
+     "n": 16,
+     "postes": 77,
      "sans_postes": 0
     },
     "resultats": {
