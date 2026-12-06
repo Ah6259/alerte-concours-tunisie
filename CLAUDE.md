@@ -329,3 +329,5 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
 - Vendeur nommé dans l'étape de paiement (module commun 2026-12-06b, texte `paieVendeur` : « Vendu par Clicvia (clicvia.com), éditeur de sites web en Tunisie »).
 - alertes/ : formulaire d'inscription juste sous l'offre (`page_abonnement` de construire_site.py ; « Comment ça marche ? » après, et dit « ci-dessus »).
   À 390 px : formulaire à 1 130 px au lieu de 1 788 (FR), 1 050 au lieu de 1 536 (AR). Tests « juste sous l'offre » et « vendeur nommé » (FR + AR).
+- « Comment ça marche ? » COMPACT (règle commune § 66.6, Ahmed 06/12/2026) : `section.comment-pass` > `details.comment-pli` replié, titre + pastille « N étapes » ;
+  style en fin d'assets/style.css (avant PAIEMENT-COMMUN) ; test « compact (§ 66) » (vérifié par sabotage).

@@ -960,8 +960,8 @@ def pages_alertes(v, maj):
     <p class="petit">{L(f"Pas de renouvellement automatique : nous vous prévenons {rj} jours avant la fin.", f"لا تجديد آلي: نعلمك قبل النهاية بـ{ISO(rj)} أيام.")}</p>
   </div>
 </section>
-<section class="carte">
-  <h2>{L("Comment ça marche ?", "كيف يعمل؟")}</h2>
+<section class="carte comment-pass" id="comment-pass">
+  <details class="comment-pli"><summary><h2>{L("Comment ça marche ?", "كيف يعمل؟")}</h2><span class="comment-n">{L("4 étapes", "⁦4⁩ خطوات")}</span></summary>
   <ol class="etapes" data-l="fr">
     <li>Vous indiquez votre nom, votre téléphone WhatsApp et votre e-mail, puis vous choisissez vos <b>métiers</b> et vos <b>gouvernorats</b> dans le formulaire ci-dessus (et, si vous voulez, les numéros des concours à suivre).</li>
     <li>La page vous donne votre <b>code personnel</b> (votre numéro de commande) et un bouton « Ouvrir Telegram » : touchez <b>DÉMARRER</b> (vos choix sont dans le lien).</li>
@@ -974,6 +974,7 @@ def pages_alertes(v, maj):
     <li>تدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك، وترسل الإثبات عبر واتساب: تبدأ تنبيهاتك فور استلام الدفع.</li>
     <li>كل صباح، تصلك المناظرات الجديدة التي تهمّك. لمتابعة مناظرة أخرى، أرسل إلى البرنامج <b><bdi dir="ltr">/suivre</bdi></b> ورقمها (مثال: <code dir="ltr">/suivre 2390</code>).</li>
   </ol>
+  </details>
 </section>
 <p class="avert">{L("La liste des concours reste <b>gratuite, sans inscription</b>, sur ce site. L'abonnement ajoute seulement l'alerte personnalisée et le suivi sur Telegram. Ce site n'est pas officiel : l'inscription aux concours se fait toujours sur le portail officiel.",
                     "قائمة المناظرات تبقى <b>مجانية ودون تسجيل</b> في هذا الموقع. الاشتراك يضيف فقط التنبيه الشخصي والمتابعة على تيليغرام. هذا الموقع ليس رسميًا: الترشح يتم دائمًا في البوابة الرسمية.")}</p>
