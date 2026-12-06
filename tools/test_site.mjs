@@ -267,6 +267,17 @@ const al = lire("alertes/index.html");
   const { verifierSite } = await import((await import("node:url")).pathToFileURL(join(root, "tools/pass_commun_textes.mjs")).href);
   const pb = verifierSite(root);
   check("textes communs du parcours d'achat = module commun (data-pc), aucun écrit à la main" + (pb.length ? " : " + pb.slice(0, 3).join(" | ") : ""), !pb.length); }
+{ // 06/12/2026 (étude « Pass sans achat », « plus de confiance ») : formulaire d'achat JUSTE sous le prix (offre), avant « Comment ça marche ? »,
+  // « J'ai un code » toujours avant l'offre ; vendeur nommé (Clicvia, clicvia.com) dans l'étape de paiement ; FR et AR
+  for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
+    const h = lire(f), iForm = h.indexOf('id="abo-form"'), iOffre = h.search(/<section class="offre-pro" id="offre"/);
+    check(`${f} : formulaire d'achat juste sous l'offre (avant « Comment ça marche ? »), « J'ai un code » avant l'offre`,
+      iOffre > 0 && iForm > iOffre && h.indexOf('id="code-acces"') < iOffre && h.indexOf('class="etapes"') > iForm
+      && !/<section\b/.test(h.slice(h.indexOf("</section>", iOffre), h.lastIndexOf("<section", iForm))));
+    check(`${f} : vendeur nommé (Clicvia, clicvia.com) dans l'étape de paiement`, /<p class="paie-vendeur"><span[^>]*data-pc="paieVendeur">[^<]*Clicvia[^<]*clicvia\.com/.test(h));
+  }
+}
+
 check("alertes : prix 15 DT / 3 mois ou 39 DT / an, pas de renouvellement automatique, alertes dès réception du paiement",
   /15 DT \/ 3 mois/.test(al) && /39 DT \/ an/.test(al) && /Pas de renouvellement automatique/.test(al) && /dès réception du paiement/.test(al));
 { // 20/10/2026 (décision d'Ahmed : « Enlève tous les essais gratuits ») : aucune page, aucun script ni le manifeste ne parle d'essai gratuit

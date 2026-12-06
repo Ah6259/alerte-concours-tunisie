@@ -891,21 +891,6 @@ def pages_alertes(v, maj):
   </details>
   <a class="btn-pro" href="#inscription">{L("Je m'inscris", "أسجّل")}</a>
 </section>
-<section class="carte">
-  <h2>{L("Comment ça marche ?", "كيف يعمل؟")}</h2>
-  <ol class="etapes" data-l="fr">
-    <li>Vous indiquez votre nom, votre téléphone WhatsApp et votre e-mail, puis vous choisissez vos <b>métiers</b> et vos <b>gouvernorats</b> dans le formulaire ci-dessous (et, si vous voulez, les numéros des concours à suivre).</li>
-    <li>La page vous donne votre <b>code personnel</b> (votre numéro de commande) et un bouton « Ouvrir Telegram » : touchez <b>DÉMARRER</b> (vos choix sont dans le lien).</li>
-    <li>Vous payez par D17, izi, Flouci ou Wafacash, avec pour motif votre code, et envoyez la preuve par WhatsApp : vos alertes commencent dès réception du paiement.</li>
-    <li>Chaque matin, vous recevez les nouveaux concours qui vous concernent. Pour suivre un concours de plus, envoyez au robot <b>/suivre</b> et son numéro (exemple : <code>/suivre 2390</code>).</li>
-  </ol>
-  <ol class="etapes" data-l="ar">
-    <li>تكتب اسمك وهاتف واتساب وبريدك الإلكتروني، ثم تختار <b>اختصاصاتك</b> و<b>ولاياتك</b> في الاستمارة أسفله (وأرقام المناظرات التي تريد متابعتها إن شئت).</li>
-    <li>تعطيك الصفحة <b>رمزك الشخصي</b> (رقم طلبك) وزر « افتح تيليغرام »: المس <b>ابدأ</b> (اختياراتك موجودة في الرابط).</li>
-    <li>تدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك، وترسل الإثبات عبر واتساب: تبدأ تنبيهاتك فور استلام الدفع.</li>
-    <li>كل صباح، تصلك المناظرات الجديدة التي تهمّك. لمتابعة مناظرة أخرى، أرسل إلى البرنامج <b><bdi dir="ltr">/suivre</bdi></b> ورقمها (مثال: <code dir="ltr">/suivre 2390</code>).</li>
-  </ol>
-</section>
 <section class="carte abo" id="inscription" aria-labelledby="abo-titre">
   <h2 id="abo-titre">{L("Inscription", "التسجيل")}</h2>
   <div class="abo-attente" id="abo-attente" hidden>
@@ -974,6 +959,21 @@ def pages_alertes(v, maj):
     <p class="petit">{L("Pas Telegram ? Il s'installe en une minute (Google Play, App Store), puis revenez toucher le bouton. En attendant, toute la liste des concours reste gratuite sur ce site.", "ليس لديك تيليغرام؟ يُثبَّت في دقيقة (Google Play، App Store)، ثم عد والمس الزر. في الأثناء، قائمة المناظرات كاملة مجانية في هذا الموقع.")}</p>
     <p class="petit">{L(f"Pas de renouvellement automatique : nous vous prévenons {rj} jours avant la fin.", f"لا تجديد آلي: نعلمك قبل النهاية بـ{ISO(rj)} أيام.")}</p>
   </div>
+</section>
+<section class="carte">
+  <h2>{L("Comment ça marche ?", "كيف يعمل؟")}</h2>
+  <ol class="etapes" data-l="fr">
+    <li>Vous indiquez votre nom, votre téléphone WhatsApp et votre e-mail, puis vous choisissez vos <b>métiers</b> et vos <b>gouvernorats</b> dans le formulaire ci-dessus (et, si vous voulez, les numéros des concours à suivre).</li>
+    <li>La page vous donne votre <b>code personnel</b> (votre numéro de commande) et un bouton « Ouvrir Telegram » : touchez <b>DÉMARRER</b> (vos choix sont dans le lien).</li>
+    <li>Vous payez par D17, izi, Flouci ou Wafacash, avec pour motif votre code, et envoyez la preuve par WhatsApp : vos alertes commencent dès réception du paiement.</li>
+    <li>Chaque matin, vous recevez les nouveaux concours qui vous concernent. Pour suivre un concours de plus, envoyez au robot <b>/suivre</b> et son numéro (exemple : <code>/suivre 2390</code>).</li>
+  </ol>
+  <ol class="etapes" data-l="ar">
+    <li>تكتب اسمك وهاتف واتساب وبريدك الإلكتروني، ثم تختار <b>اختصاصاتك</b> و<b>ولاياتك</b> في الاستمارة أعلاه (وأرقام المناظرات التي تريد متابعتها إن شئت).</li>
+    <li>تعطيك الصفحة <b>رمزك الشخصي</b> (رقم طلبك) وزر « افتح تيليغرام »: المس <b>ابدأ</b> (اختياراتك موجودة في الرابط).</li>
+    <li>تدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك، وترسل الإثبات عبر واتساب: تبدأ تنبيهاتك فور استلام الدفع.</li>
+    <li>كل صباح، تصلك المناظرات الجديدة التي تهمّك. لمتابعة مناظرة أخرى، أرسل إلى البرنامج <b><bdi dir="ltr">/suivre</bdi></b> ورقمها (مثال: <code dir="ltr">/suivre 2390</code>).</li>
+  </ol>
 </section>
 <p class="avert">{L("La liste des concours reste <b>gratuite, sans inscription</b>, sur ce site. L'abonnement ajoute seulement l'alerte personnalisée et le suivi sur Telegram. Ce site n'est pas officiel : l'inscription aux concours se fait toujours sur le portail officiel.",
                     "قائمة المناظرات تبقى <b>مجانية ودون تسجيل</b> في هذا الموقع. الاشتراك يضيف فقط التنبيه الشخصي والمتابعة على تيليغرام. هذا الموقع ليس رسميًا: الترشح يتم دائمًا في البوابة الرسمية.")}</p>
