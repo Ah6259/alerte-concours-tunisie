@@ -326,6 +326,6 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   tools/test_site.mjs (vérifié par sabotage). Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut à 390 et 1280 px.
 
 ## 06/12/2026 — « Plus de confiance » sur les alertes payantes (étude « Pass sans achat » d'Ahmed ; branche `retouches`, pas encore en ligne)
-- Vendeur nommé dans l'étape de paiement (module commun 2026-12-06a, texte `paieVendeur` : « Vendu par Clicvia (clicvia.com), éditeur de sites gratuits en Tunisie »).
+- Vendeur nommé dans l'étape de paiement (module commun 2026-12-06b, texte `paieVendeur` : « Vendu par Clicvia (clicvia.com), éditeur de sites web en Tunisie »).
 - alertes/ : formulaire d'inscription juste sous l'offre (`page_abonnement` de construire_site.py ; « Comment ça marche ? » après, et dit « ci-dessus »).
   À 390 px : formulaire à 1 130 px au lieu de 1 788 (FR), 1 050 au lieu de 1 536 (AR). Tests « juste sous l'offre » et « vendeur nommé » (FR + AR).
