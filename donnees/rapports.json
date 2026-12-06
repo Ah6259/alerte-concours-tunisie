@@ -1429,6 +1429,46 @@
      "cloture_candidatures": "2026-12-31",
      "vu_le": "2026-12-04",
      "publies": []
+    },
+    "2635": {
+     "postes": 4,
+     "metier": "ingenieur",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2025-12-31",
+     "vu_le": "2026-12-06",
+     "publies": []
+    },
+    "2638": {
+     "postes": 4,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2025-12-31",
+     "vu_le": "2026-12-06",
+     "publies": []
+    },
+    "2639": {
+     "postes": 4,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2025-12-31",
+     "vu_le": "2026-12-06",
+     "publies": []
+    },
+    "2802": {
+     "postes": 1,
+     "metier": "informatique",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-04-11",
+     "vu_le": "2026-12-06",
+     "publies": []
+    },
+    "2958": {
+     "postes": 1,
+     "metier": "informatique",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2026-06-17",
+     "vu_le": "2026-12-06",
+     "publies": []
     }
    }
   }
