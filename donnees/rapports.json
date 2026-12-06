@@ -464,10 +464,10 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-05",
+   "dernier_jour": "2026-12-06",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-05",
+    "au": "2026-12-06",
     "debut": "2026-12-01",
     "ouverts": {
      "n": 60,
@@ -645,7 +645,7 @@
      "n": 7,
      "postes": 13,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-11"
+     "jusqu_au": "2026-12-12"
     },
     "nouveaux": {
      "n": 17,
