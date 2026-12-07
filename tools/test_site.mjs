@@ -129,7 +129,7 @@ check(`plan du site RÉDUIT (VIS.3) : ${locsPlan.length} adresses, ${fichesPlan.
 { const dec = x => x.replace(/&#x27;|&#39;|&apos;/g, "’").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
   const existe = (depuis, rel) => { const c = rel.split("#")[0].split("?")[0]; if (!c) return true; return existsSync(join(root, dirname(depuis), c, c.endsWith("/") ? "index.html" : "")); };
   const pb = [], titres = new Map();
-  const concoursPages = D.concours.slice(0, 5).map(c => `concours/${c.id}/index.html`);
+  const concoursPages = D.concours.map(c => `concours/${c.id}/index.html`).filter(f => existsSync(join(root, f))).slice(0, 5);   // 07/12/2026 : fiches EN LIGNE seulement (§ 72 retire les fiches terminées ; les concours des Finances gardés en panne passent en tête)
   for (const p of [...pages, ...concoursPages, "rapports/index.html"]) {
     const ar = "ar/" + p, chemin = p.replace("index.html", "");
     if (!existsSync(join(root, ar))) { pb.push(`${p} : pas de page arabe`); continue; }
