@@ -464,19 +464,19 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-06",
+   "dernier_jour": "2026-12-07",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-06",
+    "au": "2026-12-07",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 60,
-     "postes": 147,
+     "n": 61,
+     "postes": 148,
      "sans_postes": 0
     },
     "national": {
-     "n": 15,
-     "postes": 20,
+     "n": 16,
+     "postes": 21,
      "sans_postes": 0
     },
     "locaux": {
@@ -545,8 +545,8 @@
      ],
      [
       "ouvrier",
-      13,
-      32
+      14,
+      33
      ],
      [
       "ingenieur",
@@ -645,17 +645,17 @@
      "n": 7,
      "postes": 13,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-12"
+     "jusqu_au": "2026-12-13"
     },
     "nouveaux": {
-     "n": 17,
-     "postes": 26,
+     "n": 18,
+     "postes": 27,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "ouvrier",
-      7
+      8
      ],
      [
       "administratif",
@@ -1468,6 +1468,14 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2026-06-17",
      "vu_le": "2026-12-06",
+     "publies": []
+    },
+    "3414": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-05",
+     "vu_le": "2026-12-07",
      "publies": []
     }
    }
