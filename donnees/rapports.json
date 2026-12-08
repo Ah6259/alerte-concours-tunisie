@@ -464,14 +464,14 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-07",
+   "dernier_jour": "2026-12-08",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-07",
+    "au": "2026-12-08",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 61,
-     "postes": 148,
+     "n": 57,
+     "postes": 141,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 45,
-     "postes": 127,
+     "n": 41,
+     "postes": 120,
      "sans_postes": 0
     },
     "finances": 0,
@@ -497,11 +497,6 @@
       57
      ],
      [
-      "sousse",
-      6,
-      10
-     ],
-     [
       "nabeul",
       5,
       6
@@ -512,9 +507,9 @@
       10
      ],
      [
-      "tunis",
+      "sousse",
       4,
-      4
+      5
      ],
      [
       "ariana",
@@ -525,6 +520,11 @@
       "bizerte",
       2,
       3
+     ],
+     [
+      "tunis",
+      2,
+      2
      ],
      [
       "gabes",
@@ -545,8 +545,8 @@
      ],
      [
       "ouvrier",
-      14,
-      33
+      12,
+      31
      ],
      [
       "ingenieur",
@@ -554,12 +554,12 @@
       13
      ],
      [
-      "technicien",
-      4,
-      8
+      "chauffeur",
+      2,
+      3
      ],
      [
-      "chauffeur",
+      "technicien",
       2,
       3
      ],
@@ -611,18 +611,6 @@
       "mahdia"
      ],
      [
-      "معهد تونس للترجمة",
-      4,
-      4,
-      "tunis"
-     ],
-     [
-      "بلدية سوسة",
-      3,
-      7,
-      "sousse"
-     ],
-     [
       "بلدية سكرة",
       3,
       6,
@@ -642,10 +630,10 @@
      ]
     ],
     "semaine": {
-     "n": 7,
-     "postes": 13,
+     "n": 6,
+     "postes": 10,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-13"
+     "jusqu_au": "2026-12-14"
     },
     "nouveaux": {
      "n": 18,
@@ -675,8 +663,8 @@
      ]
     ],
     "clos": {
-     "n": 16,
-     "postes": 77,
+     "n": 20,
+     "postes": 84,
      "sans_postes": 0
     },
     "resultats": {
