@@ -470,8 +470,8 @@
     "au": "2026-12-08",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 57,
-     "postes": 141,
+     "n": 58,
+     "postes": 142,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 41,
-     "postes": 120,
+     "n": 42,
+     "postes": 121,
      "sans_postes": 0
     },
     "finances": 0,
@@ -535,13 +535,18 @@
       "gafsa",
       1,
       2
+     ],
+     [
+      "manouba",
+      1,
+      1
      ]
     ],
     "metiers": [
      [
       "administratif",
-      26,
-      86
+      27,
+      87
      ],
      [
       "ouvrier",
@@ -636,8 +641,8 @@
      "jusqu_au": "2026-12-14"
     },
     "nouveaux": {
-     "n": 18,
-     "postes": 27,
+     "n": 19,
+     "postes": 28,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
@@ -647,7 +652,7 @@
      ],
      [
       "administratif",
-      6
+      7
      ],
      [
       "chauffeur",
@@ -672,9 +677,9 @@
      "final": 0
     },
     "avis": {
-     "n": 5,
+     "n": 6,
      "types": {
-      "resultats": 1,
+      "resultats": 2,
       "nouveau": 2,
       "candidatures": 1,
       "autre": 1
@@ -1464,6 +1469,14 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2027-01-05",
      "vu_le": "2026-12-07",
+     "publies": []
+    },
+    "3415": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "manouba",
+     "cloture_candidatures": "2026-12-25",
+     "vu_le": "2026-12-08",
      "publies": []
     }
    }
