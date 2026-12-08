@@ -59,6 +59,17 @@
     });
   }
 
+  // « Mon diplôme » (08/12/2026) : un concours est accessible si le niveau demandé est égal ou plus bas ; niveau inconnu = pas montré
+  const RANG_NIVEAU = ["base", "secondaire", "bac", "bac2", "licence", "master"];
+  const accessible = (c, n) => !n || (c.dataset.niveau && RANG_NIVEAU.indexOf(c.dataset.niveau) <= RANG_NIVEAU.indexOf(n));
+  function remplirNiveaux(sel) {
+    if (!sel) return;
+    const ouvertes = cartes.filter(c => !c.dataset.expire);
+    sel.querySelectorAll("option").forEach(o => {
+      o.textContent = T(o.dataset.fr, o.dataset.ar) + " (" + ouvertes.filter(c => accessible(c, o.value)).length + ")";
+    });
+  }
+
   function remplirOptions(sel, cle) {
     if (!sel) return;
     const ouvertes = cartes.filter(c => !c.dataset.expire);
@@ -86,15 +97,17 @@
     etatCartes(cartes, jour);
     etatCartes(prives, jour);
     const fm = document.getElementById("f-metier"), fg = document.getElementById("f-gouv"), ft = document.getElementById("f-tri");
-    const fq = document.getElementById("f-q");
+    const fq = document.getElementById("f-q"), fn = document.getElementById("f-niveau");
     remplirOptions(fm, "metier");
+    remplirNiveaux(fn);
     remplirOptions(fg, "gouv");
     if (ft) ft.querySelectorAll("option").forEach(o => { o.textContent = T(o.dataset.fr, o.dataset.ar); });
     if (fq) fq.placeholder = T(fq.dataset.fr, fq.dataset.ar);
+    const nv = fn ? fn.value : "";
     const m = fm ? fm.value : "", g = fg ? fg.value : "", tri = ft ? ft.value : "limite";
     const tape = fq ? fq.value : "", mots = normaliser(tape).split(" ").filter(Boolean);
     const garde = c => !c.dataset.expire && (!m || c.dataset.metier === m) && (!g || c.dataset.gouv === g || (c.dataset.gouv === "national" && g !== "national")) &&
-      cherche(c, mots, tape);
+      accessible(c, nv) && cherche(c, mots, tape);
     let visibles = 0;
     cartes.forEach(c => {
       const ok = garde(c);
@@ -233,7 +246,7 @@
       const lp = document.getElementById("liste-prives");
       prives = lp ? Array.from(lp.querySelectorAll(".ao")) : [];
       cartes.concat(prives).forEach(texteCarte);
-      ["f-metier", "f-gouv", "f-tri"].forEach(id => {
+      ["f-metier", "f-gouv", "f-niveau", "f-tri"].forEach(id => {
         const s = document.getElementById(id);
         if (s) s.addEventListener("change", () => { montrees = PAR_PAGE; appliquer(); });
       });
@@ -246,12 +259,12 @@
       if (plus) plus.addEventListener("click", () => { montrees += PAR_PAGE; appliquer(); });
       document.addEventListener("click", e => {
         if (e.target.id !== "effacer") return;
-        ["f-metier", "f-gouv", "f-q"].forEach(id => { const s = document.getElementById(id); if (s) s.value = ""; });
+        ["f-metier", "f-gouv", "f-niveau", "f-q"].forEach(id => { const s = document.getElementById(id); if (s) s.value = ""; });
         montrees = PAR_PAGE;
         appliquer();
       });
       // Filtre dans l'adresse : ?metier=informatique&gouv=sfax&q=route
-      [["f-metier", "metier"], ["f-gouv", "gouv"]].forEach(([id, p]) => {
+      [["f-metier", "metier"], ["f-gouv", "gouv"], ["f-niveau", "niveau"]].forEach(([id, p]) => {
         const s = document.getElementById(id), v = params.get(p);
         if (s && v && Array.from(s.options).some(o => o.value === v)) s.value = v;
       });

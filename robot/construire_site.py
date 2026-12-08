@@ -15,6 +15,7 @@ import lire_concours as R     # noqa: E402
 import lire_actualites as A   # noqa: E402
 import rapports as RAP
 import langues as LG     # noqa: E402  (une adresse par langue, 08/11/2026)         # noqa: E402
+import niveaux as NV           # noqa: E402  niveau d'études déduit du grade (08/12/2026, demande d'un visiteur)
 import apercus as AP           # noqa: E402  image d'aperçu propre à chaque rapport (18/10/2026)
 sys.path.insert(0, os.path.join(RACINE, "tools"))
 import pass_commun_textes as PCT  # noqa: E402  textes COMMUNS du parcours d'achat (30/11/2026) : lus dans assets/pass-commun.js
@@ -260,13 +261,16 @@ def carte(c, racine, jour):
     p_fr = f"{postes} poste{'s' if postes and postes > 1 else ''}" if postes else "voir le portail"
     p_ar = f"{ISO(postes)} {'خطة' if postes == 1 else 'خطط'}" if postes else "انظر البوابة"
     gouv_lien = f'{racine}gouvernorat/{g[0]}/'
-    return f"""<article class="ao{' urgent' if urgent else ''}" id="c-{E(c['id'])}" data-num="{E(c['id'])}" data-metier="{m[0]}" data-gouv="{g[0]}" data-limite="{lim}" data-pub="{E(c.get('vu_le', ''))}">
+    nv = NV.niveau(c.get("grade"))
+    nv_html = L(NV.NIVEAUX[nv][0], NV.NIVEAUX[nv][1]) if nv else L("voir l'annonce", "انظر الإعلان")
+    return f"""<article class="ao{' urgent' if urgent else ''}" id="c-{E(c['id'])}" data-num="{E(c['id'])}" data-metier="{m[0]}" data-gouv="{g[0]}" data-niveau="{nv or ''}" data-limite="{lim}" data-pub="{E(c.get('vu_le', ''))}">
  <div class="ao-haut"><a class="pastille" href="{racine}metier/{m[0]}/">{L(E(m[1]), m[2])}</a><a class="pastille gouv" href="{gouv_lien}">{ICONE_LIEU}{L(E(g[1]), g[2])}</a><span class="nouveau" hidden>{L("Nouveau", "جديد")}</span><span class="rappel" hidden></span></div>
  <h3 dir="rtl" lang="ar"><a href="{racine}concours/{E(c['id'])}/">{E(c['grade'])}</a></h3>
  <p class="acheteur" dir="rtl" lang="ar">{E(c['organisme'])}</p>
  <div class="ao-infos">
   <div class="limite"><span>{L("Inscription jusqu'au", "آخر أجل للترشح")}</span><b>{L(dfr(lim) or "non indiquée", ISO(dfr(lim)) if lim else "غير مذكور")}</b><small class="reste">{reste_fr}</small></div>
   <div><span>{L("Postes", "عدد الخطط")}</span><b>{L(p_fr, p_ar)}</b></div>
+  <div class="niveau"><span>{L("Niveau demandé", "المستوى المطلوب")}</span><b>{nv_html}</b></div>
  </div>
  <p class="ao-type">{L(f"Concours n° {E(c['id'])} · résultats : ", f"المناظرة عدد {ISO(E(c['id']))} · النتائج: ")}{resultat(c)}</p>
  {lien_officiel(c)}
@@ -302,10 +306,32 @@ def filtres(cs, avec_metier=True, avec_gouv=True):
     if avec_gouv:
         blocs.append(f'<div><label for="f-gouv">{L("Gouvernorat", "الولاية")}</label><select id="f-gouv">'
                      f'{options(GOUVS + [G.NATIONAL], "Tous les gouvernorats", "كل الولايات", cg, len(cs))}</select></div>')
+    blocs.append(f'<div class="f-niveau"><label for="f-niveau">{L("Mon diplôme", "شهادتي")}</label><select id="f-niveau">'
+                 f'{options_niveau(cs)}</select></div>')
     blocs.append(f'<div class="f-tri"><label for="f-tri">{L("Trier par", "الترتيب حسب")}</label><select id="f-tri">'
                  '<option value="limite" data-fr="Date limite la plus proche" data-ar="أقرب آخر أجل">Date limite la plus proche</option>'
                  '<option value="recent" data-fr="Plus récents d\'abord" data-ar="الأحدث أولاً">Plus récents d\'abord</option></select></div>')
     return f'<section class="carte filtres{"" if avec_metier and avec_gouv else " deux"}">{"".join(blocs)}</section>'
+
+
+def niveau_fiche(c):
+    nv = NV.niveau(c.get("grade"))
+    if not nv:
+        return L("voir l'annonce officielle", "انظر الإعلان الرسمي")
+    fr, ar = NV.NIVEAUX[nv]
+    return L(f"{fr} — d'après le grade ; l'annonce officielle fait foi", f"{ar} — حسب الخطة، والإعلان الرسمي هو المرجع")
+
+
+def options_niveau(cs):
+    """08/12/2026 : « Mon diplôme » -> les concours ACCESSIBLES avec ce diplôme (niveau demandé égal ou plus bas ; niveau inconnu = pas montré)."""
+    rangs = list(reversed(NV.NIVEAUX))                     # du plus bas au plus haut
+    nvs = [NV.niveau(c.get("grade")) for c in cs]
+    o = [f'<option value="" data-fr="Tous les niveaux" data-ar="كل المستويات">Tous les niveaux ({len(cs)})</option>']
+    for i, code in enumerate(rangs):
+        n = sum(1 for x in nvs if x and rangs.index(x) <= i)
+        fr, ar = NV.NIVEAUX[code]
+        o.append(f'<option value="{code}" data-fr="{E(fr)}" data-ar="{ar}">{E(fr)} ({n})</option>')
+    return chr(10).join(o)
 
 
 def titre70(long, court):
@@ -781,6 +807,12 @@ def page_a_propos(v, maj):
          "<b>البحث</b> عن خطة أو هيكل أو مدينة: البحث يفهم أيضًا الكتابات القريبة."),
         ("<b>Filtres</b> par métier et par gouvernorat, et <b>tri</b> par date limite.",
          "<b>تصفية</b> حسب الاختصاص والولاية، و<b>ترتيب</b> حسب آخر أجل."),
+        ("<b>Mon diplôme</b> : choisissez votre niveau d'études (sans diplôme, secondaire, baccalauréat, bac + 2, licence, mastère / ingénieur) pour voir "
+         "les concours ouverts à ce niveau ou plus bas. Le niveau demandé est déduit du grade (catégories A1 à D de la fonction publique, décret n° 99-12) ; "
+         "quand il n'est pas sûr, la carte dit « voir l'annonce ». C'est une indication : l'annonce officielle fait foi.",
+         "<b>شهادتي</b>: اختر مستواك الدراسي (دون شهادة، ثانوي، باكالوريا، باكالوريا + 2، إجازة، ماجستير / مهندس) لترى "
+         "المناظرات المفتوحة لهذا المستوى أو أقل. المستوى المطلوب مستنتج من الخطة (أصناف الوظيفة العمومية من أ1 إلى د، الأمر عدد 99-12)؛ "
+         "وعندما لا يكون مؤكدًا تكتب البطاقة « انظر الإعلان ». هذه إشارة فقط: الإعلان الرسمي هو المرجع."),
         ("Étiquette <b>« Nouveau »</b> sur les concours apparus depuis la dernière lecture, et rappel du nombre de jours avant la date limite.",
          "علامة <b>«جديد»</b> على المناظرات الجديدة، وتذكير بعدد الأيام قبل آخر أجل."),
         ("<b>Une page par concours</b> : grade, organisme, nombre de postes, dates, résultats, lien officiel et concours proches.",
@@ -1187,6 +1219,7 @@ def construire(jour):
         lignes = [("N° du concours", "عدد المناظرة", ISO(E(c["id"]))), ("Décision", "القرار", f'<span dir="rtl" lang="ar">{E(c.get("decision"))}</span>'),
                   ("Organisme", "الهيكل", f'<span dir="rtl" lang="ar">{E(c["organisme"])}</span>'),
                   ("Grade", "الخطة", f'<span dir="rtl" lang="ar">{E(c["grade"])}</span>'),
+                  ("Niveau demandé (indication)", "المستوى المطلوب (للإشارة)", niveau_fiche(c)),
                   ("Postes", "عدد الخطط", L(p_fr or "voir le portail", ISO(postes) if postes else "انظر البوابة")),
                   ("Clôture des candidatures", "آخر أجل للترشح", L(dfr(lim) or "non indiquée", ISO(dfr(lim)) if lim else "غير مذكور")),
                   ("Clôture du concours", "ختم المناظرة", L(dfr(fin) or "non indiquée", ISO(dfr(fin)) if fin else "غير مذكور")),

@@ -206,6 +206,12 @@ if (JSDOM) {
   check("navigateur : la carte suit le filtre — le gouvernorat choisi, et lui seul, est entouré sur la carte (règle § 11.11)",
     (a => g === "national" ? a.length === 0 : a.length === 1 && a[0].dataset.gouv === g)([...d.querySelectorAll(".carte-tn .tn-b.actif")]));
   fg.value = ""; fg.dispatchEvent(new w.Event("change"));
+  // « Mon diplôme » (08/12/2026) : Baccalauréat = concours Bac ou plus bas seulement ; niveau inconnu jamais montré
+  { const fn = d.getElementById("f-niveau"), R = ["base", "secondaire", "bac"];
+    fn.value = "bac"; fn.dispatchEvent(new w.Event("change"));
+    const vb = ouvertes();
+    check("navigateur : filtre « Mon diplôme » = Baccalauréat -> seulement des concours Bac, secondaire ou sans diplôme", vb.length > 0 && vb.length < total && vb.every(c => R.includes(c.dataset.niveau)));
+    fn.value = ""; fn.dispatchEvent(new w.Event("change")); }
   const fq = d.getElementById("f-q"); fq.value = "zzzzqqq"; fq.dispatchEvent(new w.Event("input"));
   check("navigateur : recherche sans résultat → message « Aucun concours »", ouvertes().length === 0 && !d.getElementById("vide").hidden);
   // Recherche « au son » (règle commune § 27, 18/10/2026, demande d'Ahmed) : deux écritures d'un même nom = même résultat
@@ -706,6 +712,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
     ["carte de la Tunisie", /class="carte-tn"/.test(acc2), /Carte de la Tunisie/],
     ["inscriptions qui se terminent bientôt", /id="bientot"/.test(acc2), /Inscriptions qui se terminent bientôt/],
     ["recherche (aussi « au son »)", /id="f-q"/.test(acc2) && existsSync(join(root, "assets/son.js")), /Rechercher<\/b>[^<]*écritures proches/],
+    ["filtre « Mon diplôme » (niveau d'études, 08/12/2026)", /id="f-niveau"/.test(acc2), /Mon diplôme<\/b>/],
     ["filtres métier / gouvernorat et tri", /id="f-metier"/.test(acc2) && /id="f-gouv"/.test(acc2) && /id="f-tri"/.test(acc2), /Filtres<\/b> par métier et par gouvernorat/],
     ["étiquette « Nouveau »", /\.nouveau/.test(js), /« Nouveau »/],
     ["une page par concours", existsSync(join(root, "concours")), /Une page par concours/],

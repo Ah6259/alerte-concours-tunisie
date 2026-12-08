@@ -333,5 +333,17 @@ _pg = CS.page("metier/sante/", "../../", "Titre de test assez long", "Descriptio
 check("page noindex : balise robots « noindex, follow » (et toujours noai) ; page normale : sans noindex",
       'content="noindex, follow, noai, noimageai"' in _pg and "noindex" not in CS.page("x/", "../", "T", "D", "", "", "v", ""))
 
+# --- 08/12/2026 : niveau d'études déduit du grade (catégories A1-D) ; inconnu = None, jamais deviné
+import niveaux as NV
+_cas = {"متصرف": "licence", "متصرف مساعد": "bac2", "متصرّف مساعد": "bac2", "كاتب تصرف (عن طريق التعاقد)": "bac", "مستكتب إدارة": "secondaire",
+        "عون استقبال": "base", "حارس": "base", "مهندس أول (عن طريق التعاقد)": "master", "مهندس أشغال": "licence", "طبيب بيطري صحي": "master",
+        "فني سام أول للصحة العمومية بصفة عون وقتي صنف أ2": "licence", "متصرف من الصنف الفرعي أ2 بالسلك الإداري المشترك": "licence",
+        "ملحقين بالتفقّد للمصالح الماليّـة": "licence", "تقني أول": None, "محلل أوّل": None, "": None}
+check("niveau d'études : grades connus classés (catégorie écrite « صنف أ2 » d'abord), grade incertain -> None (« voir l'annonce »)",
+      all(NV.niveau(g) == n for g, n in _cas.items()))
+_o = CS.options_niveau([{"grade": "كاتب تصرف"}, {"grade": "حارس"}, {"grade": "مهندس أول"}, {"grade": "تقني أول"}])
+check("filtre « Mon diplôme » : Baccalauréat = concours Bac + plus bas (2), mastère = tous les classés (3), Tous = 4",
+      'value="bac" data-fr="Baccalauréat" data-ar="باكالوريا">Baccalauréat (2)' in _o and "(3)</option>" in _o.split('value="master"')[1] and "Tous les niveaux (4)" in _o)
+
 print(f"\n{ok}/{ok + ko} vérifications réussies" + (" — tout est bon." if not ko else f" — {ko} ÉCHEC(S)"))
 sys.exit(1 if ko else 0)

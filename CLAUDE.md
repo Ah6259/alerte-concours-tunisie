@@ -331,3 +331,10 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   À 390 px : formulaire à 1 130 px au lieu de 1 788 (FR), 1 050 au lieu de 1 536 (AR). Tests « juste sous l'offre » et « vendeur nommé » (FR + AR).
 - « Comment ça marche ? » COMPACT (règle commune § 66.6, Ahmed 06/12/2026) : `section.comment-pass` > `details.comment-pli` replié, titre + pastille « N étapes » ;
   style en fin d'assets/style.css (avant PAIEMENT-COMMUN) ; test « compact (§ 66) » (vérifié par sabotage).
+
+## 08/12/2026 — filtre « Mon diplôme » (niveau d'études ; avis d'un visiteur : « tous les concours niveau Bac », « oui » d'Ahmed)
+- `robot/niveaux.py` : niveau demandé déduit du GRADE (catégories A1 mastère/ingénieur, A2 licence, A3 bac+2, B bac, C secondaire, D base ; décret 99-12 + 2003-2338) ;
+  catégorie écrite dans l'annonce (« صنف أ2 ») d'abord ; grade incertain (تقني أول، متفقد، محلل أول…) = None -> « voir l'annonce », jamais deviné. `python robot/niveaux.py` = tableau de contrôle.
+- Carte : `data-niveau` + case « Niveau demandé » ; fiche : ligne « Niveau demandé (indication) … l'annonce officielle fait foi » ; filtre `#f-niveau` « Mon diplôme » (accueil,
+  métier, gouvernorat) = concours de ce niveau OU PLUS BAS (app.js `accessible`), niveau inconnu jamais montré ; `?niveau=bac` dans l'adresse. a-propos + FONCTIONS ; tests
+  test_robot.py (grades, comptes) et test_site.mjs (filtre dans le navigateur, sabotage vu). Grade nouveau mal classé -> une ligne dans `GRADES` + un cas dans test_robot.py.
