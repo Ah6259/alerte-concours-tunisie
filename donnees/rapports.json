@@ -470,8 +470,8 @@
     "au": "2026-12-09",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 58,
-     "postes": 142,
+     "n": 59,
+     "postes": 143,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 42,
-     "postes": 121,
+     "n": 43,
+     "postes": 122,
      "sans_postes": 0
     },
     "finances": 0,
@@ -498,8 +498,8 @@
      ],
      [
       "nabeul",
-      5,
-      6
+      6,
+      7
      ],
      [
       "mahdia",
@@ -545,8 +545,8 @@
     "metiers": [
      [
       "administratif",
-      27,
-      87
+      28,
+      88
      ],
      [
       "ouvrier",
@@ -641,18 +641,18 @@
      "jusqu_au": "2026-12-15"
     },
     "nouveaux": {
-     "n": 19,
-     "postes": 28,
+     "n": 20,
+     "postes": 29,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
-      "ouvrier",
+      "administratif",
       8
      ],
      [
-      "administratif",
-      7
+      "ouvrier",
+      8
      ],
      [
       "chauffeur",
@@ -677,10 +677,10 @@
      "final": 0
     },
     "avis": {
-     "n": 6,
+     "n": 7,
      "types": {
+      "nouveau": 3,
       "resultats": 2,
-      "nouveau": 2,
       "candidatures": 1,
       "autre": 1
      }
@@ -1477,6 +1477,14 @@
      "gouvernorat": "manouba",
      "cloture_candidatures": "2026-12-25",
      "vu_le": "2026-12-08",
+     "publies": []
+    },
+    "3416": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-07",
+     "vu_le": "2026-12-09",
      "publies": []
     }
    }
