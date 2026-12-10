@@ -26,6 +26,7 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock jsdom
           node tools/test_site.mjs
+          node tools/test_formulaire.mjs   # CE.FORMULAIRES 10/12/2026 : hauteur du formulaire au téléphone + cases préselectionnées (vrai Chrome)
           node tools/test_video.mjs
       - name: Visiteur simule (comme un visiteur sur telephone, avant le vrai visiteur - regle generale du 18/10/2026)
         run: python tools/visiteur_simule.py

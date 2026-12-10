@@ -319,7 +319,7 @@ check("alertes : module commun du Pass (pass-commun.js) puis réglage du site (p
 const co = lire("alertes/conditions/index.html");
 check("conditions : prix, paiement, arrêt (/stop), données personnelles (e-mail sans « s'il est donné »), non officiel", /15 DT pour 3 mois/.test(co) && !/e-mail s'il est donné/.test(co) && /\/stop/.test(co) && /Données personnelles/.test(co) && /pas officiel/.test(co));
 check("accueil + pages : gros bouton doré vers alertes/ (avec le prix)", /class="btn-pro-grand" id="btn-alertes" href="alertes\/"/.test(acc) && /15 DT \/ 3 mois/.test(acc)
-  && /class="btn-pro-grand" id="btn-alertes" href="\.\.\/\.\.\/alertes\/"/.test(lire(`gouvernorat/${GOUVS[0]}/index.html`)));
+  && /class="btn-pro-grand" id="btn-alertes" href="\.\.\/\.\.\/alertes\/\?gouv=tunis#inscription"/.test(lire(`gouvernorat/${GOUVS[0]}/index.html`)));
 check("sitemap : alertes/ et alertes/conditions/", sm.includes("alertes/</loc>") && sm.includes("alertes/conditions/</loc>"));
 check("aucune donnée d'abonné dans ce dépôt public (abonnes.json, chat_id, jeton Telegram)",
   !existsSync(join(root, "abonnes.json")) && !existsSync(join(root, "donnees/abonnes.json")) && !/chat_id|bot\d{6,}:/.test(al + lire("assets/pass-commun.js") + lire("assets/pass-reglages.js")));
@@ -628,6 +628,31 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
       const s = essaiAlertes(f, "");
       check(`${f} : sans paramètre → rien de coché, phrase cachée`, !s.m.length && !s.g.length && !s.info && !s.erreurs.length);
     }
+    // CE.FORMULAIRES frein 1 (10/12/2026, oui d'Ahmed) : le GROS bouton doré d'une page de gouvernorat / de métier / d'une fiche ouvre
+    // alertes/ avec les choix de la page déjà cochés (comme l'encadré) ; vérifié en suivant VRAIMENT le lien (FR + ar/)
+    {
+      const dore = h => ((h.match(/id="btn-alertes" href="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
+      const ko = [];
+      for (const g of [...GOUVS, "national"]) for (const pref of ["", "ar/"]) {
+        const href = dore(lire(`${pref}gouvernorat/${g}/index.html`));
+        if (href !== (g === "national" ? "../../alertes/" : `../../alertes/?gouv=${g}#inscription`)) ko.push(`${pref}gouvernorat/${g} (${href})`);
+      }
+      for (const m of readdirSync(join(root, "metier"))) for (const pref of ["", "ar/"]) {
+        const href = dore(lire(`${pref}metier/${m}/index.html`));
+        if (href !== `../../alertes/?metier=${m}#inscription`) ko.push(`${pref}metier/${m} (${href})`);
+      }
+      for (const c of D.concours.filter(c => existsSync(join(root, `concours/${c.id}/index.html`))).slice(0, 40)) {
+        const href = dore(lire(`concours/${c.id}/index.html`));
+        if (!href.startsWith(`../../alertes/?metier=${c.metier}`) || (c.gouvernorat !== "national" && !href.includes(`gouv=${c.gouvernorat}`))) ko.push(`concours/${c.id} (${href})`);
+      }
+      check("frein 1 : gros bouton doré des pages gouvernorat / métier / fiche -> alertes/ avec le gouvernorat et le métier de la page déjà cochés (FR + ar/)" + (ko.length ? " — " + ko.slice(0, 4).join(", ") : ""), !ko.length);
+      for (const [page, attendu] of [["gouvernorat/sfax/index.html", ["", "sfax"]], ["ar/gouvernorat/sfax/index.html", ["", "sfax"]], ["metier/informatique/index.html", ["informatique", ""]]]) {
+        const q = dore(lire(page)).replace(/^\.\.\/\.\.\/alertes\//, "");
+        const r = essaiAlertes(page.startsWith("ar/") ? "ar/alertes/index.html" : "alertes/index.html", q);
+        check(`frein 1 : clic sur le gros bouton de ${page} -> sur alertes/, « ${attendu.filter(Boolean).join()} » déjà coché et la phrase « vos choix … déjà cochés » affichée`,
+          r.m.join() === attendu[0] && r.g.join() === attendu[1] && r.info && !r.erreurs.length);
+      }
+    }
     // clic compté (faux GoatCounter) ; rien (et aucune erreur) sans GoatCounter
     const fiche = D.concours.find(c => existsSync(join(root, `concours/${c.id}/index.html`)) && /id="rappel-btn"/.test(lire(`concours/${c.id}/index.html`)));
     const essaiClic = (f, avecGc, ident) => {
@@ -933,6 +958,22 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
       vrai.length === 2 && vrai[0] === `formulaire-alertes-commence@${SITE}` && new RegExp(`^envoi-alertes-[a-z0-9-]+@${SITE}$`).test(vrai[1]));
     check(`CE.FORMULAIRES : robot (champ piège) -> aucun « envoyé » compté (${faux.join(" | ") || "rien"})`, !faux.some(p => p.startsWith("envoi-")));
   }
+}
+// CE.FORMULAIRES (10/12/2026, oui d'Ahmed) — frein 6 : UN seul chemin dans l'offre (gros bouton « Je m'inscris », puis seulement un LIEN
+// « Déjà inscrit ? Payer avec votre code ») ; frein 2 : métiers et gouvernorats en petites cases (puces) sur plusieurs colonnes, 44 px à toucher.
+// La hauteur réelle du formulaire au téléphone est vérifiée dans un vrai Chrome par tools/test_formulaire.mjs.
+for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
+  if (!existsSync(join(root, f))) continue;
+  const offre = (lire(f).match(/<section class="offre-pro" id="offre">([\s\S]*?)<\/section>/) || [])[1] || "";
+  const iBtn = offre.indexOf('class="btn-pro" href="#inscription"'), iPaie = offre.indexOf('id="paiement"');
+  check(`${f} : frein 6 — un seul gros bouton dans l'offre (« Je m'inscris ») AVANT le lien de paiement des inscrits, plus de bouton « Paiement » au-dessus`,
+    iBtn > 0 && iPaie > iBtn && (offre.match(/class="btn-pro"/g) || []).length === 1 && /<summary class="lien-paiement">/.test(offre) && !/<summary class="btn-clair">/.test(offre));
+}
+{
+  const css = lire("assets/style.css");
+  check("frein 2 : cases des métiers / gouvernorats en petites puces sur plusieurs colonnes (74 px gouvernorats, 100 px métiers), 44 px à toucher, puce choisie colorée, plus de ligne pleine largeur",
+    /\.abo \.cases\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(var\(--puce,74px\),1fr\)\)/.test(css) && /#abo-metiers \.cases\{--puce:100px\}/.test(css)
+    && /\.abo \.cases \.case\{[^}]*min-height:44px/.test(css) && /\.abo \.cases \.case:has\(input:checked\)\{[^}]*background:var\(--bleu\)/.test(css) && !/minmax\(200px/.test(css));
 }
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);

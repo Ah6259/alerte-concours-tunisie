@@ -575,14 +575,19 @@ def texte_telegram(robot):
              "<b><bdi dir=\"ltr\">/start</bdi></b> متبوعًا برمزك.")
 
 
-def bouton_alertes(racine, clic="alertes-entete"):
+def bouton_alertes(racine, clic="alertes-entete", **choix):
     """Gros bouton doré (comme Alertes appels d'offres) -> page alertes/ (inscription). Clic compté dans GoatCounter
     (28/11/2026, règle commune § 71.2) : `clic` = endroit (alertes-accueil, alertes-actualites… ; alertes-entete sur les fiches,
     métiers et gouvernorats, qui ont déjà leur encadré compté à part)."""
     titre = L("Alertes concours : votre métier et votre gouvernorat chaque matin sur Telegram", "تنبيهات المناظرات: اختصاصك وولايتك كل صباح على تيليغرام")
     sous = L(f"Suivi de vos concours (convocations, résultats) · {ABO['prix_3mois']} DT / 3 mois",
              f"متابعة مناظراتك (الاستدعاءات، النتائج) · {ISO(ABO['prix_3mois'])} دينار / ⁦3⁩ أشهر")
-    return (f'<a class="btn-pro-grand" id="btn-alertes" href="{racine}alertes/" data-clic="{clic}">{ICONE_CLOCHE}'
+    # 10/12/2026 (oui d'Ahmed, frein 1 de CE.FORMULAIRES) : sur une page de gouvernorat, de métier ou une fiche, le gros bouton ouvre
+    # alertes/ avec les choix de la page DÉJÀ cochés (comme l'encadré de la page) : choix = metier=…, gouv=… (gouv « national » ignoré).
+    cible = _params(**choix) if any(choix.values()) else "alertes/"
+    if cible == "alertes/#inscription":
+        cible = "alertes/"
+    return (f'<a class="btn-pro-grand" id="btn-alertes" href="{racine}{E(cible)}" data-clic="{clic}">{ICONE_CLOCHE}'
             f'<span>{titre}<small>{sous}</small></span></a>')
 
 
@@ -759,6 +764,9 @@ def ajouter_encadre_anciennes(ids_du_jour, jour, v):
                     open(f, "w", encoding="utf-8", newline="\n").write(h)
                     n += 1
                 continue
+            # 10/12/2026 (frein 1) : gros bouton doré des vieilles fiches -> alertes/ avec le métier et le gouvernorat déjà cochés
+            h = re.sub(r'(id="btn-alertes" href=")\.\./\.\./alertes/[^"]*(")',
+                       lambda x: x.group(1) + "../../" + E(_params(metier=mm.group(1), gouv=mg.group(1))) + x.group(2), h)
             bloc = LG.retirer_langue(encadre_fiche({"id": num, "metier": mm.group(1), "gouvernorat": mg.group(1)}, jour), "ar" if garder == "fr" else "fr")
             neuf = re.sub(r"<!--encadre-alertes-->.*?<!--/encadre-alertes-->\n?", "", h, flags=re.S).replace(ancre, ancre + bloc + "\n", 1)
             neuf = re.sub(r"(assets/(?:style\.css|page\.js|son\.js|app\.js|avis\.js)\?v=)[0-9a-f]+", lambda x: x.group(1) + v, neuf)   # style de l'encadré
@@ -915,13 +923,13 @@ def pages_alertes(v, maj):
     <li>{L("Pour chaque concours : nombre de postes, date limite et lien vers le portail officiel", "لكل مناظرة: عدد الخطط، آخر أجل ورابط البوابة الرسمية")}</li>
     <li>{L(f"Pas de renouvellement automatique : rappel {rj} jours avant la fin, puis l'alerte s'arrête simplement", f"لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة")}</li>
   </ul>
-  <p class="petit masque-si-paiement">{L("Paiement par D17, izi, Flouci ou Wafacash (bouton « Paiement »), avec pour motif votre code personnel : vos alertes commencent dès réception du paiement. Frais de l'application (environ 2 DT) en plus.",
-                      "الدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ (زر «الدفع») مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع. معاليم التطبيق (حوالي ⁦2⁩ د) إضافية.")}</p>
-  <details class="paiement" id="paiement"><summary class="btn-clair">{L("Paiement", "الدفع")}</summary>
+  <p class="petit masque-si-paiement">{L("Paiement après l'inscription, par D17, izi, Flouci ou Wafacash, avec pour motif votre code personnel : vos alertes commencent dès réception du paiement. Frais de l'application (environ 2 DT) en plus.",
+                      "الدفع بعد التسجيل، عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع. معاليم التطبيق (حوالي ⁦2⁩ د) إضافية.")}</p>
+  <a class="btn-pro" href="#inscription">{L("Je m'inscris", "أسجّل")}</a>
+  <details class="paiement paiement-deja" id="paiement"><summary class="lien-paiement">{L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</summary>
     {liste_paiements("../")}
     {lien_preuve()}
   </details>
-  <a class="btn-pro" href="#inscription">{L("Je m'inscris", "أسجّل")}</a>
 </section>
 <section class="carte abo" id="inscription" aria-labelledby="abo-titre">
   <h2 id="abo-titre">{L("Inscription", "التسجيل")}</h2>
@@ -1159,7 +1167,7 @@ def construire(jour):
     <h1>{L(titre_fr, titre_ar)}</h1>
     <p class="intro">{L(f"{locaux} concours d'organismes de ce gouvernorat" + (f" + {len(cs) - locaux} concours nationaux ouverts à toute la Tunisie." if s != "national" else "."),
                          f"{ISO(locaux)} مناظرة لهياكل هذه الولاية" + (f" + {ISO(len(cs) - locaux)} مناظرة وطنية مفتوحة لكل الجمهورية." if s != "national" else "."))}</p>"""
-        contenu = f"""{bouton_alertes("../../")}
+        contenu = f"""{bouton_alertes("../../", gouv=s)}
 {filtres(cs, avec_gouv=False)}
 {encadre_gouv(s, fr, ar, len(cs)) if cs else ""}
 {liste_html(cs, "../../", jour, "Aucun concours ouvert pour ce gouvernorat aujourd'hui.", "لا توجد مناظرة مفتوحة في هذه الولاية اليوم.")}
@@ -1180,7 +1188,7 @@ def construire(jour):
     <h1>{L(f"Concours : {fr}", f"مناظرات: {ar}")}</h1>
     <p class="intro">{L(f"Aucun concours de ce métier n'est ouvert aujourd'hui. {len(ouverts)} concours sont ouverts dans d'autres métiers.",
                          f"لا توجد مناظرة مفتوحة في هذا الاختصاص اليوم. {ISO(len(ouverts))} مناظرة مفتوحة في اختصاصات أخرى.")}</p>"""
-            contenu = f"""{bouton_alertes("../../")}
+            contenu = f"""{bouton_alertes("../../", metier=s)}
 {metier_vide_html(s, fr, ar, ouverts, cm, "../../")}
 {autres_m}"""
             DESC_AR[f"metier/{s}/"] = f"مناظرات {ar} في تونس: لا توجد مناظرة مفتوحة اليوم. اشترك في التنبيهات لتُعلَم عند فتح مناظرة جديدة، أو اطّلع على كل المناظرات المفتوحة."
@@ -1192,7 +1200,7 @@ def construire(jour):
         hero = f"""{fil("../../", fr, ar)}
     <h1>{L(f"Concours : {fr}", f"مناظرات: {ar}")}</h1>
     <p class="intro">{L(f"{len(cs)} concours ouvert{'s' if len(cs) > 1 else ''} dans toute la Tunisie. Filtrez par gouvernorat.", f"{ISO(len(cs))} مناظرة مفتوحة في كل الجمهورية. اختر الولاية.")}</p>"""
-        contenu = f"""{bouton_alertes("../../")}
+        contenu = f"""{bouton_alertes("../../", metier=s)}
 {filtres(cs, avec_metier=False)}
 {encadre_metier(s, fr, ar, len(cs))}
 {liste_html(cs, "../../", jour, "Aucun concours ouvert pour ce métier aujourd'hui. <a href='../../alertes/' data-clic='alertes-metier'>Recevoir une alerte</a> · <a href='../../#liste'>tous les concours ouverts</a>", "لا توجد مناظرة مفتوحة في هذا الاختصاص اليوم. <a href='../../alertes/' data-clic='alertes-metier'>تلقَّ تنبيهًا</a> · <a href='../../#liste'>كل المناظرات المفتوحة</a>")}
@@ -1240,7 +1248,7 @@ def construire(jour):
 <p class="note">{L("Informations reprises du tableau officiel des concours publics. Seul le portail officiel fait foi : lisez toujours l'avis officiel (conditions, pièces, dates).", "معطيات مأخوذة من الجدول الرسمي للمناظرات العمومية. البوابة الرسمية هي المرجع الوحيد: اطّلع دائمًا على البلاغ الرسمي (الشروط، الوثائق، الآجال).")}</p></section>
 <section class="carte"><h2>{L("Comment s'inscrire ?", "كيف تترشح؟")}</h2><p>{L("Sur le portail officiel, avec le numéro de votre carte d'identité. Notre guide explique les étapes une par une.", "في البوابة الرسمية، برقم بطاقة التعريف الوطنية. دليلنا يشرح المراحل واحدة بواحدة.")}</p>
 <a class="btn" href="../../guide-inscription/">{L("Lire le guide d'inscription", "اقرأ دليل الترشح")}</a></section>
-{bouton_alertes("../../")}
+{bouton_alertes("../../", metier=m[0], gouv=g[0])}
 {(lambda la: f'<h2 class="titre-section">{L("Actualités de cet organisme", "أخبار هذا الهيكل")}</h2><div class="actus">{"".join(actu_html(x, "../../") for x in la)}</div>' if la else "")([x for x in actus if c["id"] in x.get("concours", [])][:6])}
 {f'<section class="carte"><h2>{L("Autres concours ouverts proches", "مناظرات مفتوحة قريبة")}</h2><ul class="liens-concours">{autres}</ul></section>' if autres else ""}"""
         # SEO (08/11/2026) : le numéro dans le titre -> jamais deux pages de concours avec le même titre après la coupe à 70 caractères
