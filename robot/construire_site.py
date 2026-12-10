@@ -876,6 +876,8 @@ def page_a_propos(v, maj):
        "<b>مجانًا</b>: القائمة الكاملة للمناظرات، كل الصفحات، الأخبار، الدليل والتقارير الشهرية. دون تسجيل.")}</p>
 <p>{L(f"<b>Payant : Alertes + Suivi sur Telegram</b> ({p3}" + NB + f"DT pour 3" + NB + f"mois ou {pa}" + NB + "DT pour 1" + NB + "an). Chaque matin, les nouveaux concours de vos métiers et de vos gouvernorats (concours nationaux compris), un rappel 3" + NB + "jours avant la date limite, et le suivi des concours que vous choisissez (candidatures acceptées, convocations, report, résultats).",
        f"<b>بمقابل: التنبيهات + المتابعة على تيليغرام</b> ({ISO(p3)} دينار لـ" + ISO(3) + f" أشهر أو {ISO(pa)} دينار للسنة). كل صباح، المناظرات الجديدة في اختصاصاتك وولاياتك (مع المناظرات الوطنية)، تذكير قبل آخر أجل بـ" + ISO(3) + " أيام، ومتابعة المناظرات التي تختارها (قبول الترشحات، الاستدعاءات، التأجيل، النتائج).")}</p>
+<p>{L("<b>Exemple des alertes</b> : sur la page Alertes, les 3" + NB + "derniers concours publiés, écrits comme ils arrivent chaque matin (mis à jour chaque jour). C'est un aperçu du format, pas un service gratuit : vos alertes ne contiennent que vos métiers et vos gouvernorats.",
+       "<b>مثال التنبيهات</b>: في صفحة التنبيهات، آخر " + ISO(3) + " مناظرات منشورة، مكتوبة كما تصلك كل صباح (تحديث يومي). هو عرض لشكل التنبيه فقط وليس خدمة مجانية: تنبيهاتك لا تحتوي إلا على اختصاصاتك وولاياتك.")}</p>
 <p>{L(f"Paiement par D17, izi, Flouci ou Wafacash, avec pour motif votre <b>code personnel</b> donné sur la page Alertes. Pas de renouvellement automatique : rappel {rj}" + NB + "jours avant la fin, puis l'alerte s'arrête simplement.",
        f"الدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر <b>رمزك الشخصي</b> المعطى في صفحة التنبيهات. لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة.")}</p>
 <p>{L("<b>Commande en attente</b> : après l'inscription, la page « Dernière étape » montre votre code en gros (c'est votre numéro de commande, à écrire dans le motif du paiement), les 3" + NB + "étapes du paiement et un bouton WhatsApp « J'ai payé : envoyer la capture du reçu » où le prix, le code et votre nom sont déjà écrits (sans capture et sans paiement reçu, les alertes ne sont pas activées). Votre téléphone se souvient de la commande pendant 60" + NB + "jours (seulement le code, la formule et la date, jamais votre nom, téléphone ou e-mail) : en revenant sur la page Alertes, vous retrouvez le code, le paiement, WhatsApp et « Ouvrir Telegram » ; « Nouvelle commande » l'efface. Code oublié dans le motif ? Envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande. <b>E-mail de confirmation</b> : dans la minute qui suit l'inscription, vous recevez aussi tout cela par e-mail (code, prix, paiement, boutons WhatsApp et Telegram), dans la langue de la page.",
@@ -901,7 +903,56 @@ def page_a_propos(v, maj):
                 "Comment fonctionne Alerte Concours Tunisie : d'où viennent les concours (portail officiel, ministère des Finances), comment s'en servir, chaque fonction, gratuit et payant, vos données.",
                 hero, contenu, v, maj)
 
-def pages_alertes(v, maj):
+# FREINS a (10/12/2026, « freins a b », oui d'Ahmed) : alertes aussi par E-MAIL (au choix : Telegram, e-mail ou les deux). Envoi par le robot
+# du dépôt privé concours-abonnes + Worker email-clients (Resend). Tant qu'Ahmed n'a pas dit « oui » après l'essai (interrupteur
+# ALERTES_EMAIL.clients du Worker fermé), le choix reste CACHÉ : rien n'est écrit dans la page. True = le choix « Recevoir mes alertes par »
+# apparaît dans le formulaire (champ « canal »), à ouvrir EN MÊME TEMPS que l'interrupteur du Worker.
+ALERTES_EMAIL = False
+
+
+def choix_canal():
+    """Champ « Recevoir mes alertes par : Telegram / E-mail / Les deux » (seulement quand ALERTES_EMAIL est ouvert)."""
+    if not ALERTES_EMAIL:
+        return ""
+    return f"""<fieldset class="abo-choix" id="abo-canal">
+      <legend>{L("Recevoir mes alertes par", "استقبال تنبيهاتي عبر")}</legend>
+      <label class="case"><input type="radio" name="canal" value="telegram" checked> <span>Telegram</span></label>
+      <label class="case"><input type="radio" name="canal" value="email"> <span>{L("E-mail", "البريد الإلكتروني")}</span></label>
+      <label class="case"><input type="radio" name="canal" value="les-deux"> <span>{L("Les deux", "الاثنان")}</span></label>
+    </fieldset>"""
+
+
+def exemples_alertes(ouverts, jour):
+    """FREINS b (10/12/2026, « freins a b », oui d'Ahmed) : avant de payer, le visiteur voit 3 alertes d'exemple du jour = les 3 derniers
+    concours réellement publiés (vu_le le plus récent), écrits comme ils arrivent dans Telegram ou par e-mail. Aperçu du FORMAT, pas un
+    service offert (§ 71 : aucune gratuité, les vraies alertes ne contiennent que les choix de l'abonné). Refait à chaque construction
+    (chaque matin) ; léger (§ 60 : 3 lignes de texte, aucune image) ; couleurs du site en clair et en sombre (§ 65) ; partie repliée (§ 66)."""
+    xs = sorted(ouverts, key=lambda c: (str(c.get("vu_le") or ""), int(c["id"])), reverse=True)[:3]
+    if not xs:
+        return ""
+    jour = max(str(c.get("vu_le") or "") for c in xs) or jour     # date de la dernière publication : la page ne change que s'il y a du nouveau
+    items = []
+    for c in xs:
+        g = G_PAR.get(c.get("gouvernorat"), G_PAR["national"])
+        lim = c.get("cloture_candidatures") or ""
+        p = c.get("postes")
+        p_fr = f" · {p} poste{'s' if p > 1 else ''}" if isinstance(p, int) and p > 0 else ""
+        p_ar = f" · {ISO(p)} {'خطة' if p == 1 else 'خطط'}" if isinstance(p, int) and p > 0 else ""
+        items.append(f"""<li><b dir="rtl" lang="ar">{E(c['grade'])}</b> — <span dir="rtl" lang="ar">{E(c.get('organisme') or '')}</span>
+      <small>{L(E(g[1]) + p_fr + " · limite " + (dfr(lim)[:5] if lim else "voir le portail"), g[2] + p_ar + " · آخر أجل " + (ISO(dfr(lim)[:5]) if lim else "انظر البوابة"))} · <a href="../concours/{E(c['id'])}/">{L(f"Fiche n° {E(c['id'])}", f"البطاقة عدد {ISO(E(c['id']))}")}</a></small></li>""")
+    n = len(xs)
+    return f"""<details class="comment-pli exemples-alertes masque-si-paiement" id="exemples"><summary><b class="exemples-titre">{L("Voir un exemple : les alertes du jour", "شاهد مثالًا: تنبيهات اليوم")}</b><span class="comment-n">{L(f"{n} alertes", f"{ISO(n)} تنبيهات")}</span></summary>
+  <p class="petit">{L(f"Les {n} derniers concours publiés, écrits comme vous les recevez chaque matin (mis à jour le {dfr(jour)}). Vos alertes ne contiennent que VOS métiers et VOS gouvernorats.",
+                     f"آخر {ISO(n)} مناظرات منشورة، مكتوبة كما تصلك كل صباح (تحديث {ISO(dfr(jour))}). تنبيهاتك لا تحتوي إلا على اختصاصاتك وولاياتك.")}</p>
+  <div class="msg-alerte">
+    <p class="msg-titre"><b>{L(f"Vos nouveaux concours — {dfr(jour)} ({n})", f"مناظراتك الجديدة — {ISO(dfr(jour))} ({ISO(n)})")}</b></p>
+    <ul>{"".join(items)}</ul>
+    <p class="msg-pied">{L("Inscription sur le portail officiel. Seul le portail officiel fait foi.", "الترشح في البوابة الرسمية. البوابة الرسمية وحدها المرجع.")}</p>
+  </div>
+</details>"""
+
+
+def pages_alertes(v, maj, ouverts=(), jour=""):
     """Page alertes/ (offre, paiement, inscription) et alertes/conditions/."""
     p3, pa, rj = ABO["prix_3mois"], ABO["prix_an"], ABO["rappel_jours"]
     cases_m = "".join(f'<label class="case"><input type="checkbox" name="metiers" value="{s}"> <span>{L(E(fr), ar)}</span></label>' for s, fr, ar in METIERS)
@@ -923,8 +974,9 @@ def pages_alertes(v, maj):
     <li>{L("Pour chaque concours : nombre de postes, date limite et lien vers le portail officiel", "لكل مناظرة: عدد الخطط، آخر أجل ورابط البوابة الرسمية")}</li>
     <li>{L(f"Pas de renouvellement automatique : rappel {rj} jours avant la fin, puis l'alerte s'arrête simplement", f"لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة")}</li>
   </ul>
-  <p class="petit masque-si-paiement">{L("Paiement après l'inscription, par D17, izi, Flouci ou Wafacash, avec pour motif votre code personnel : vos alertes commencent dès réception du paiement. Frais de l'application (environ 2 DT) en plus.",
-                      "الدفع بعد التسجيل، عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع. معاليم التطبيق (حوالي ⁦2⁩ د) إضافية.")}</p>
+  <p class="petit masque-si-paiement">{L("Paiement après l'inscription, par D17, izi, Flouci ou Wafacash, avec pour motif votre code personnel : vos alertes commencent dès réception du paiement.",
+                      "الدفع بعد التسجيل، عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع.")}</p>
+  {exemples_alertes(ouverts, jour)}
   <a class="btn-pro" href="#inscription">{L("Je m'inscris", "أسجّل")}</a>
   <details class="paiement paiement-deja" id="paiement"><summary class="lien-paiement">{L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</summary>
     {liste_paiements("../")}
@@ -962,6 +1014,7 @@ def pages_alertes(v, maj):
     </fieldset>
     <label class="abo-etiquette" for="abo-suivis">{L("Concours à suivre (facultatif) : leurs numéros, séparés par des virgules", "مناظرات للمتابعة (اختياري): أرقامها مفصولة بفواصل")}</label>
     <input id="abo-suivis" name="suivis" maxlength="120" inputmode="numeric" placeholder="2390, 2412">
+    {choix_canal()}
     <fieldset class="abo-choix" id="abo-formule">
       <legend>{L("Votre formule", "صيغتك")}</legend>
       <label class="case"><input type="radio" name="formule" value="3 mois" checked> <span>{L(f"3 mois ({p3} DT)", f"⁦3⁩ أشهر ({ISO(p3)} دينار)")}</span></label>
@@ -1033,8 +1086,8 @@ def pages_alertes(v, maj):
          "Alertes concours envoie chaque matin sur Telegram les nouveaux concours publics correspondant aux métiers et aux gouvernorats choisis par l'abonné, ainsi que les concours nationaux de ses métiers, un rappel avant la date limite d'inscription, et les nouvelles (candidatures acceptées, convocations, report, résultats) des concours qu'il suit. La liste des concours reste gratuite et sans inscription sur le site.",
          "ترسل تنبيهات المناظرات كل صباح على تيليغرام المناظرات العمومية الجديدة المطابقة للاختصاصات والولايات التي اختارها المشترك، والمناظرات الوطنية في اختصاصاته، وتذكيرًا قبل آخر أجل للترشح، وأخبار المناظرات التي يتابعها (قبول الترشحات، الاستدعاءات، التأجيل، النتائج). قائمة المناظرات تبقى مجانية ودون تسجيل في الموقع."),
         ("2. Prix", "2. السعر",
-         f"{p3} DT pour 3 mois ou {pa} DT pour un an, en dinars tunisiens. Les frais de l'application de paiement (environ 2 DT) sont à la charge de l'abonné. Le prix affiché au moment de l'inscription s'applique à toute la période payée.",
-         f"{ISO(p3)} دينار لـ⁦3⁩ أشهر أو {ISO(pa)} دينار للسنة. معاليم تطبيق الدفع (حوالي ⁦2⁩ د) على حساب المشترك. السعر المعروض عند التسجيل يُطبَّق على كامل المدة المدفوعة."),
+         f"{p3} DT pour 3 mois ou {pa} DT pour un an, en dinars tunisiens. Le prix affiché au moment de l'inscription s'applique à toute la période payée.",
+         f"{ISO(p3)} دينار لـ⁦3⁩ أشهر أو {ISO(pa)} دينار للسنة. السعر المعروض عند التسجيل يُطبَّق على كامل المدة المدفوعة."),
         ("3. Paiement", "3. الدفع",
          f"Paiement par D17, izi, Flouci ou Wafacash au {num}, avec pour motif le code personnel de l'abonné (donné à l'inscription), puis preuve envoyée par WhatsApp au même numéro. La période payée commence le jour de l'activation, ou après la période déjà payée.",
          f"الدفع عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ على الرقم {ISO(num)} مع ذكر الرمز الشخصي للمشترك (يُعطى عند التسجيل)، ثم إرسال الإثبات عبر واتساب على نفس الرقم. تبدأ المدة المدفوعة يوم التفعيل، أو بعد المدة المدفوعة سابقًا."),
@@ -1307,7 +1360,7 @@ def construire(jour):
                                        "Comment s'inscrire à un concours public en Tunisie sur concours.gov.tn : créer son compte, trouver le concours, postuler, suivre les résultats.", hero, contenu, v, maj)
 
     # --- alertes (abonnement Telegram) et conditions
-    pages.update(pages_alertes(v, maj))
+    pages.update(pages_alertes(v, maj, ouverts, jour))
 
     # --- « Comment fonctionne le site ? » (règle commune § 44, Ahmed 25/10/2026) : à mettre à jour à CHAQUE modification visible,
     # dans le même envoi ; test FONCTIONS dans tools/test_site.mjs (une fonction du site absente de cette page = test rouge)

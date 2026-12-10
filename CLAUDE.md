@@ -346,3 +346,14 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   puce choisie colorée + ✓. « Envoyer » à 1,46 écran sous le début de l'inscription (2,06 avant).
 - Frein 6 : dans l'offre UN seul gros bouton « Je m'inscris » ; paiement des inscrits = lien `summary.lien-paiement` « Déjà inscrit ? Payer avec votre code ».
 - Tests qui bloquent : test_site.mjs (« frein 1/2/6 ») + `tools/test_formulaire.mjs` (vrai Chrome 390 × 844, lancé par tests.yml ; copie identique dans Appels d'offres).
+
+## 10/12/2026 — FREINS a b (« freins a b », oui d'Ahmed) + frais de 2 DT retirés
+- **b) Exemple des alertes** : dans l'offre de la page des alertes, avant « Je m'inscris », partie repliée « Voir un exemple : les alertes du jour »
+  = les 3 derniers concours / appels d'offres réellement publiés, écrits comme ils arrivent chaque matin (`exemples_alertes()` de construire_site.py,
+  refait à chaque construction, date = dernière publication). Aperçu du FORMAT, pas de gratuité (§ 71). CSS `.msg-alerte` (variables du thème,
+  clair + sombre). Tests qui bloquent dans tools/test_site.mjs (3 liens vers des pages qui existent, avant « Je m'inscris », sans image).
+- **a) Alertes par e-mail** (Telegram, e-mail ou les deux) : `ALERTES_EMAIL = False` dans construire_site.py -> le choix « Recevoir mes alertes par »
+  (champ `canal`) reste CACHÉ (test : aucun `name="canal"`). À passer à True EN MÊME TEMPS que l'interrupteur `ALERTES_EMAIL.clients` du Worker
+  email-clients, après le « oui » d'Ahmed à l'essai (§ 80.3). Envoi : robot du dépôt privé des abonnés (module commun `alertes_email.py`),
+  désinscription en 1 clic, carnet `memoire.json` « email ». Détail : projets-ahmed/outils communs/email-clients/LISEZMOI.md.
+- Ahmed (10/12) : phrase « Frais de l'application (environ 2 DT) en plus » RETIRÉE (offre + conditions, FR + AR) ; test qui bloque (jamais remise).

@@ -752,6 +752,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
     ["clics vers les alertes comptés (GoatCounter, sans savoir qui)", /clic\//.test(lire("assets/page.js")), /clics sur les boutons qui mènent aux alertes/],
     ["tous les liens vers les alertes comptés, avec leur endroit (28/11/2026, § 71.2)", /data-clic="alertes-pied"/.test(lire("assets/page.js")), /tous les liens vers la page Alertes[\s\S]*gros bouton doré[\s\S]*pied de page[\s\S]*avec l'endroit du clic/],
     ["alertes Telegram payantes (Alertes + Suivi)", existsSync(join(root, "alertes/index.html")), /Payant : Alertes \+ Suivi sur Telegram/],
+    ["exemple des alertes du jour (3 derniers concours, freins b, 10/12/2026)", /id="exemples"/.test(lire("alertes/index.html")), /Exemple des alertes<\/b>[\s\S]*3.derniers concours publiés[\s\S]*pas un service gratuit/],
     ["paiement avec le code personnel, sans renouvellement automatique", /abo-code/.test(lire("alertes/index.html") + PASS_JS), /code personnel[\s\S]*Pas de renouvellement automatique/],
     ["commande en attente gardée par le téléphone (code, paiement, WhatsApp, Telegram)", /pass-commande/.test(PASS_JS) && /id="abo-attente"/.test(lire("alertes/index.html")), /Commande en attente<\/b>[\s\S]*numéro de commande[\s\S]*60.jours[\s\S]*Nouvelle commande/],
     ["bouton Partager", /class="partager"/.test(js), /Partager<\/b>/],
@@ -974,6 +975,23 @@ for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   check("frein 2 : cases des métiers / gouvernorats en petites puces sur plusieurs colonnes (74 px gouvernorats, 100 px métiers), 44 px à toucher, puce choisie colorée, plus de ligne pleine largeur",
     /\.abo \.cases\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(var\(--puce,74px\),1fr\)\)/.test(css) && /#abo-metiers \.cases\{--puce:100px\}/.test(css)
     && /\.abo \.cases \.case\{[^}]*min-height:44px/.test(css) && /\.abo \.cases \.case:has\(input:checked\)\{[^}]*background:var\(--bleu\)/.test(css) && !/minmax\(200px/.test(css));
+}
+{ // FREINS a b (10/12/2026, oui d'Ahmed) : b) « Exemple : les alertes du jour » = les 3 derniers concours publiés (fiches qui existent), partie
+  // repliée, texte seulement, aucun bouton d'achat ni accès gratuit ; a) choix « Recevoir mes alertes par » (e-mail) CACHÉ tant que l'envoi est fermé
+  for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
+    const h = lire(f), m = h.match(/<details class="comment-pli exemples-alertes masque-si-paiement" id="exemples">([\s\S]*?)<\/details>/);
+    const liens = m ? [...m[1].matchAll(/href="\.\.\/concours\/(\d+)\/"/g)].map(x => x[1]) : [];
+    check(`${f} : 3 alertes d'exemple du jour dans l'offre (avant « Je m'inscris »), fiches existantes, repliées, sans image`,
+      !!m && liens.length === 3 && liens.every(n => existsSync(join(root, (f.startsWith("ar/") ? "ar/" : "") + "concours/" + n + "/index.html")))
+      && h.indexOf('id="exemples"') > h.indexOf('id="offre"') && h.indexOf('id="exemples"') < h.indexOf('href="#inscription"') && !/<img|<svg/.test(m[1]));
+    check(`${f} : choix « e-mail » caché tant que l'envoi des alertes par e-mail est fermé (aucun champ canal)`, !/name="canal"/.test(h));
+  }
+  check("exemple des alertes : bulle lisible en clair et en sombre (variables du thème)", /\.msg-alerte\{background:var\(--bleu-tres-clair\)[^}]*color:var\(--texte\)/.test(lire("assets/style.css")));
+}
+{ // 10/12/2026 (Ahmed : « frais de 2 DT : à retirer ») : aucune phrase « Frais de l'application (environ 2 DT) » ni sa version arabe, nulle part
+  const frais = /environ 2\s*DT|frais de l.application|معاليم (?:تطبيق|التطبيق)/i;
+  const fautifs = ["alertes/index.html", "ar/alertes/index.html", "alertes/conditions/index.html", "ar/alertes/conditions/index.html", "a-propos/index.html", "ar/a-propos/index.html"].filter(f => frais.test(lire(f)));
+  check("frais de l'application (2 DT) retirés partout (offre, conditions, à propos)" + (fautifs.length ? " : " + fautifs.join(", ") : ""), !fautifs.length);
 }
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);
