@@ -19,37 +19,66 @@ BALISE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*?)(/?)>", re.S)
 VIDES = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
+_MOTS_VIDES = {"le", "la", "les", "des", "du", "de", "d’", "d'", "un", "une", "et", "ou", "à", "au", "aux", "en", "par", "pour", "sur", "votre",
+               "vos", "son", "sa", "ses", "dans", "avec", "tous", "toutes", "في", "من", "على", "و", "إلى", "عن", "مع"}
+
+
+def _fin_propre(t):
+    """Fin de texte coupé : ni ponctuation pendante, ni parenthèse ouverte, ni petit mot vide (« … par », « … votre »)."""
+    for _ in range(6):
+        t = t.rstrip(" ,;:—–-·(،|")
+        if t.count("(") > t.count(")"):
+            t = t[:t.rfind("(")]
+            continue
+        mots = t.rsplit(" ", 1)
+        if len(mots) == 2 and mots[1].lower() in _MOTS_VIDES:
+            t = mots[0]
+            continue
+        break
+    return t.rstrip(" ,;:—–-·(،|")
+
+
 def titre_seo(t, maxi=70, suffixes=(" | Alerte Concours Tunisie", " | " + NOM_AR)):
-    """SEO (08/11/2026, règle commune § 56) : titre <= 70 caractères. Un suffixe « | nom du site » saute s'il fait dépasser (le suffixe
-    arabe est gardé et la base coupée) ; puis coupe à un séparateur s'il reste au moins 38 caractères, sinon au dernier mot + « … »."""
+    """SEO : titre <= maxi caractères (LANGUES.LIENS 10/12/2026 : 60 en français, 70 en arabe, JAMAIS de « … » ; avant : 70 et « … »,
+    Bing coupe ou réécrit au-delà de 60). Un ancien titre déjà coupé « … » est repris sans le « … ». Le suffixe « | nom du site » saute
+    s'il fait dépasser (le suffixe arabe est gardé et la base coupée) ; puis coupe au dernier séparateur s'il garde les 2/3 de la place,
+    sinon au dernier mot entier (sans petit mot vide final)."""
     t = " ".join(str(t).split())
-    if len(t) <= maxi:
-        return t
     suffixe = ""
     for sfx in suffixes:
         if t.endswith(sfx):
-            t, suffixe = t[:-len(sfx)].rstrip(), (sfx if sfx.endswith(NOM_AR) else "")
+            t, suffixe = t[:-len(sfx)].rstrip(), sfx
             break
+    for e in ("…", "..."):                                    # ancien titre coupé : on garde ce qui précède, sans le « … »
+        if e in t:
+            t = _fin_propre(t[:t.index(e)])
+    if len(t) + len(suffixe) <= maxi:
+        return t + suffixe
+    suffixe = suffixe if suffixe.endswith(NOM_AR) else ""
     place = maxi - len(suffixe)
+    if len(t) > place:
+        t = re.sub(r"\s*\(\d+ postes?\)$", "", t)               # « (3 postes) » final : superflu dans un titre trop long
     if len(t) <= place:
         return t + suffixe
-    for sep in (" : ", " — ", " (", " – ", " · ", ", "):
-        i = t.rfind(sep, 0, place)
-        if i >= 38:
-            return t[:i].rstrip(" ,;:—-·") + suffixe
-    return t[:place - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-·(") + "…" + suffixe
+    i = max(t.rfind(sep, 0, place + 1) for sep in (" : ", " — ", " (", " – ", " · ", ", ", "، "))   # séparateur le plus à droite
+    if i >= max(25, int(place * 0.66)):                        # on garde au moins les 2/3 de la place, sinon coupe au mot
+        return _fin_propre(t[:i]) + suffixe
+    return _fin_propre(t[:place + 1].rsplit(" ", 1)[0]) + suffixe
 
 
-def desc_seo(d, maxi=165):
-    """Description <= 165 caractères : coupée à la fin de la dernière phrase entière, sinon au dernier mot + « … »."""
+def desc_seo(d, maxi=155):
+    """Description <= 155 caractères (LANGUES.LIENS 10/12/2026 ; avant 165) : coupée à la fin de la dernière phrase entière, sinon au
+    dernier mot entier, sans « … » (un ancien « … » final est retiré s'il reste au moins 40 caractères)."""
     d = " ".join(str(d).split())
+    if d.endswith("…") and len(_fin_propre(d[:-1])) >= 40:
+        d = _fin_propre(d[:-1]) + "."
     if len(d) <= maxi:
         return d
     coupe = d[:maxi]
     i = max(coupe.rfind(". "), coupe.rfind(" ! "), coupe.rfind(" ? "), coupe.rfind("؟ "), coupe.rfind("۔ "))
     if i >= 60:
         return coupe[:i + 1].strip()
-    return coupe[:maxi - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(،") + "…"
+    return _fin_propre(d[:maxi].rsplit(" ", 1)[0]) + "."
 
 
 def retirer_langue(page, autre):
@@ -142,8 +171,8 @@ def textes_arabes(page):
             break
     if desc and len(desc) < 50 and titre:                 # 09/11/2026 (contrôle SEO : « description de 49 caractères » sur ar/rapports/2026-11/) :
         desc = titre + " — " + desc                       # un paragraphe trop court est précédé du titre arabe (>= 50 caractères)
-    if len(desc) > 158:
-        desc = desc[:155].rsplit(" ", 1)[0] + "…"
+    if len(desc) > 155:
+        desc = desc_seo(desc)
     return titre, desc
 
 
@@ -254,3 +283,69 @@ def nettoyer(racine):
         if dossier != base and not os.listdir(dossier):
             shutil.rmtree(dossier)
     return retirees
+
+
+# ---- LANGUES.LIENS (10/12/2026, même réparation que Documents « BING.FR » commit c81712b) ----
+# Bing montrait la page d'une langue aux recherches de l'autre : le <head> était juste (hreflang, canonical, lang) mais aucune page n'avait
+# de lien <a> lisible SANS script vers l'autre langue (le bouton de langue est fabriqué par assets/page.js), et Bing ne prend hreflang que
+# comme indice faible. Passage final sur TOUTES les pages du disque (pages du jour ET anciennes fiches de concours jamais refaites) :
+#   1. <meta http-equiv="content-language"> = langue de <html lang> ;
+#   2. lien <a href hreflang rel="alternate"> vers chaque autre version citée par les <link rel="alternate" hreflang>, à la fin du <main>
+#      (la page vidéo, qui remplace le <main> de la page À propos, ne le garde donc pas) ;
+#   3. <title> <= 60 (français) / 70 (arabe) sans « … », description <= 155.
+TEXTE_AUTRE = {"ar": "Cette page en arabe", "fr": "هذه الصفحة بالفرنسية"}     # clé = langue VISÉE ; texte écrit dans la langue de la page (§ 73)
+
+
+def mettre_a_niveau(h, rel):
+    """h = page servie à l'adresse rel (« ar/concours/12/index.html »). Renvoie la page avec 1-2-3 ci-dessus (idempotent)."""
+    import posixpath
+    m = re.search(r'<html lang="(fr|ar)"', h)
+    if not m or 'http-equiv="refresh"' in h:
+        return h
+    L = m.group(1)
+    if 'http-equiv="content-language"' not in h:
+        h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="content-language" content="{L}">', 1)
+    h = re.sub(r"<title>(.*?)</title>", lambda x: "<title>" + H.escape(titre_seo(H.unescape(x.group(1)), 70 if L == "ar" else 60), quote=False)
+               + "</title>", h, count=1, flags=re.S)
+    h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")([^"]*)(")',
+               lambda x: x.group(1) + H.escape(desc_seo(H.unescape(x.group(2)))) + x.group(3), h)
+    dossier = posixpath.dirname(rel) or "."
+    for hl, url in re.findall(r'<link rel="alternate" hreflang="(fr|ar)" href="([^"]*)">', h):
+        if hl == L or not url.startswith(URL_SITE) or re.search(rf'<a\b[^>]*\shreflang="{hl}"', h):
+            continue
+        cible = url[len(URL_SITE):].rstrip("/") or "."
+        href = posixpath.relpath(cible, dossier)
+        href = "./" if href == "." else href.rstrip("/") + "/"
+        lien = f'<p class="autre-langue"><a href="{href}" hreflang="{hl}" rel="alternate">{TEXTE_AUTRE[hl]}</a></p>\n'
+        i = h.rfind("</main>")
+        if i < 0:
+            i = h.find('<footer id="pied">')
+        if i < 0:
+            raise SystemExit(f"ÉCHEC - {rel} : ni </main> ni <footer id=\"pied\"> (lien vers l'autre langue)")
+        h = h[:i] + lien + h[i:]
+    return h
+
+
+def mettre_a_niveau_tout(racine):
+    """Passe mettre_a_niveau() sur chaque index.html du site (hors outils). Renvoie le nombre de pages modifiées."""
+    import os
+    n = 0
+    for dossier, sous, fichiers in os.walk(racine):
+        sous[:] = [x for x in sous if x not in ("node_modules", ".git", "tools", "robot", "assets", "donnees")]
+        if "index.html" not in fichiers:
+            continue
+        f = os.path.join(dossier, "index.html")
+        rel = os.path.relpath(f, racine).replace(os.sep, "/")
+        h0 = open(f, encoding="utf-8").read()
+        h = mettre_a_niveau(h0, rel)
+        if h != h0:
+            open(f, "w", encoding="utf-8", newline="\n").write(h)
+            n += 1
+    return n
+
+
+def alternes_plan(adresse):
+    """Liens de langue d'une adresse du plan du site (mêmes adresses que le <head> : fr / ar / x-default = fr)."""
+    c = adresse[3:] if adresse.startswith("ar/") else adresse
+    return (f'\n    <xhtml:link rel="alternate" hreflang="fr" href="{URL_SITE}{c}"/><xhtml:link rel="alternate" hreflang="ar" href="{URL_SITE}ar/{c}"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL_SITE}{c}"/>\n  ')

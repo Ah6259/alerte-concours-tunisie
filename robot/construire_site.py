@@ -406,30 +406,15 @@ AVIS = """<section class="carte avis" id="avis" aria-labelledby="avis-titre">
 </section>"""
 
 
-def titre_seo(t, maxi=70):
-    """SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères. Le suffixe « | Alerte Concours
-    Tunisie » saute si le titre dépasse ; s'il dépasse encore, coupé au dernier mot entier avec « … »."""
-    if len(t) <= maxi:
-        return t
-    t = t.split(" | ")[0].strip()
-    if len(t) <= maxi:
-        return t
-    for sep in (" : ", " — ", " (", " – "):
-        i = t.rfind(sep, 0, maxi)
-        if i >= 38:          # on ne coupe à un séparateur que s'il reste plus de la moitié : sinon deux pages auraient le même titre court
-            return t[:i].rstrip(" ,;:—-")
-    return t[:maxi - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(") + "…"
+def titre_seo(t, maxi=60):
+    """SEO : titre français <= 60 caractères sans « … » (LANGUES.LIENS 10/12/2026 : robot/langues.py titre_seo ; avant 70 avec « … »).
+    Le suffixe « | Alerte Concours Tunisie » saute s'il fait dépasser, puis coupe propre à un séparateur ou à un mot entier."""
+    return LG.titre_seo(t, maxi)
 
 
-def desc_seo(d, maxi=165):
-    """Description <= 165 caractères : coupée à la fin de la dernière phrase entière, sinon au dernier mot avec « … »."""
-    if len(d) <= maxi:
-        return d
-    coupe = d[:maxi]
-    i = max(coupe.rfind(". "), coupe.rfind(" ! "), coupe.rfind(" ? "))
-    if i >= 60:
-        return coupe[:i + 1]
-    return coupe[:maxi - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(") + "…"
+def desc_seo(d, maxi=155):
+    """Description <= 155 caractères, sans « … » (LANGUES.LIENS 10/12/2026, robot/langues.py desc_seo ; avant 165)."""
+    return LG.desc_seo(d, maxi)
 
 
 DESC_AR = {}      # description arabe propre à une page (chemin -> texte), lue par robot/langues.py pour la page ar/<chemin> (08/11/2026)
@@ -1393,6 +1378,9 @@ def construire(jour):
     print(f"pages sans lien vers une fiche retirée (§ 72) : {delier_fiches_retirees(FICHES)} corrigée(s)")
     ajouter_encadre_anciennes({str(c["id"]) for c in d["concours"]}, jour, v)   # 25/11/2026 : encadré des alertes aussi sur les anciennes fiches
     caches_anciennes({str(c["id"]) for c in d["concours"]})   # 28/11/2026 (§ 73) : description française sans mot-clé arabe final
+    # LANGUES.LIENS (10/12/2026) : sur TOUTES les pages (anciennes fiches comprises) lien <a hreflang> lisible sans script vers l'autre
+    # langue, <meta http-equiv="content-language">, titre <= 60 (fr) / 70 (ar) sans « … », description <= 155 (robot/langues.py)
+    print(f"pages mises à niveau (LANGUES.LIENS) : {LG.mettre_a_niveau_tout(RACINE)}")
     # plan du site (25/11/2026, plan Google B.2) : date = dernier VRAI changement de chaque page (robot/lastmod.py, mémoire
     # donnees/lastmod.json : empreinte sans dates ni ?v=), jamais « aujourd'hui » pour tout ; un rapport du mois garde la date de ses chiffres
     import lastmod as LM
@@ -1406,14 +1394,15 @@ def construire(jour):
                         re.compile(r'<div class="alerte-panne[^"]*" id="alerte-panne"[^>]*>.*?</div>', re.S), re.compile(r"\((?:encore \d+ jours|demain|aujourd’hui)\)")]
     DATES = LM.dates(RACINE, [a + "index.html" for a in adresses], jour, "donnees/lastmod.json", compte_a_rebours)
     open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{URL_SITE}{a}</loc><lastmod>{rap_dates.get(a[3:] if a.startswith('ar/') else a) or DATES.get(a + 'index.html') or jour}</lastmod></url>\n" for a in adresses)
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(f"  <url><loc>{URL_SITE}{a}</loc><lastmod>{rap_dates.get(a[3:] if a.startswith('ar/') else a) or DATES.get(a + 'index.html') or jour}</lastmod>{LG.alternes_plan(a)}</url>\n" for a in adresses)
         + "</urlset>\n")
     # page vidéo de présentation (02/12/2026) : video/ tirée de la page À propos (mêmes en-tête, pied, CSP, ?v=), hors du plan du site
     # réduit (tools/page_video.json « plan »: false) ; vidéo fabriquée par l'outil vidéos d'Ahmed (assets/video/)
     sys.path.insert(0, os.path.join(RACINE, "tools"))
     from page_video import pages_video
     pages_video(RACINE)
+    LG.mettre_a_niveau_tout(RACINE)          # LANGUES.LIENS : pages vidéo (content-language, titre <= 60)
     open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
         "# Assistants IA qui répondent à une question en citant leur source : bienvenus (référencement sur les IA, 13/10/2026)\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: MistralAI-User\nUser-agent: DuckAssistBot\nAllow: /\n\n"
         + "# Moteurs de recherche : bienvenus\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("Googlebot", "Bingbot", "DuckDuckBot", "YandexBot", "Applebot"))

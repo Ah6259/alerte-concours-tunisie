@@ -153,6 +153,35 @@ check(`plan du site RÉDUIT (VIS.3) : ${locsPlan.length} adresses, ${fichesPlan.
     for (const m of a.matchAll(/\b(?:href|src|poster)="([^"]*)"/g)) { const u = m[1]; if (/^(https?:|mailto:|tel:|data:|#|\?)/.test(u) || /^\//.test(u)) continue; if (!existe(ar, u)) pb.push(`${ar} : ${u} introuvable`); }
   }
   check(`une adresse par langue : chaque page française a sa page arabe ar/ (une langue par page, hreflang, canonical, titres <= 70 uniques et en arabe, liens valides)` + (pb.length ? " — " + pb.slice(0, 5).join(" ; ") : ""), pb.length === 0); }
+// LANGUES.LIENS (10/12/2026, même réparation que Documents « BING.FR ») : Bing montrait la page d'une langue aux recherches de l'autre (aucun
+// lien <a> lisible SANS script vers l'autre langue, bouton fabriqué par page.js). Sur TOUTES les pages du disque (anciennes fiches comprises) :
+// lien <a hreflang rel="alternate"> dans .autre-langue vers chaque autre version du <head>, texte dans la langue de la page,
+// <meta http-equiv="content-language"> = <html lang>, titre <= 60 (fr) / 70 (ar) sans « … », description 40-155 ; plan du site avec xhtml:link.
+{ const SITE = "https://concours.clicvia.com/", ARABE = /[\u0600-\u06FF]/, pb = [], toutes = [];
+  const dec = x => x.replace(/&#x27;|&#39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  (function parcourir(d, rel) { for (const f of readdirSync(d)) { if (["node_modules", ".git", "tools", "robot", "assets", "donnees"].includes(f)) continue;
+    const c = join(d, f), r = rel ? rel + "/" + f : f; if (statSync(c).isDirectory()) parcourir(c, r); else if (f === "index.html") toutes.push(r); } })(root, "");
+  for (const p of toutes) { const h = lire(p); if (/http-equiv="refresh"/.test(h)) continue;
+    const L = (h.match(/<html lang="(fr|ar)"/) || [])[1]; if (!L) { pb.push(p + " : <html lang> fr/ar"); continue; }
+    if ((h.match(/<meta http-equiv="content-language" content="([^"]*)">/) || [])[1] !== L) pb.push(p + " : content-language");
+    const t = dec((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ""), d = dec((h.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "");
+    if (t.length > (L === "ar" ? 70 : 60) || t.length < 10 || /…|\.\.\./.test(t)) pb.push(`${p} : titre ${t.length} « ${t} »`);
+    if (d.length > 155 || d.length < 40) pb.push(`${p} : description ${d.length}`);
+    const url = SITE + p.replace(/index\.html$/, "");
+    for (const [, hl, cible] of h.matchAll(/<link rel="alternate" hreflang="(fr|ar)" href="([^"]*)">/g)) { if (hl === L) continue;
+      const liens = [...h.matchAll(/<p class="autre-langue"><a href="([^"]*)" hreflang="([^"]*)" rel="alternate">([^<]*)<\/a><\/p>/g)].filter(m => m[2] === hl);
+      if (liens.length !== 1 || new URL(liens[0][1], url).href !== cible || (L === "ar") !== ARABE.test(liens[0][3])) pb.push(`${p} : lien lisible vers la page ${hl}`); } }
+  check(`LANGUES.LIENS : ${toutes.length} pages — lien <a hreflang> vers l'autre langue, content-language, titre <= 60/70 sans « … », description 40-155`
+    + (pb.length ? ` — ${pb.length} : ` + pb.slice(0, 5).join(" ; ") : ""), toutes.length > 200 && pb.length === 0);
+  const blocs = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]), mauvais = [];
+  for (const b of blocs) { const loc = b.match(/<loc>([^<]*)<\/loc>/)[1], c = loc.slice(SITE.length).replace(/^ar\//, "");
+    for (const [hl, u] of [["fr", SITE + c], ["ar", SITE + "ar/" + c], ["x-default", SITE + c]])
+      if (!b.includes(`<xhtml:link rel="alternate" hreflang="${hl}" href="${u}"/>`)) { mauvais.push(loc + " " + hl); break; }
+    const page = loc.slice(SITE.length) + "index.html"; if (existsSync(join(root, page))) { const h = lire(page);
+      for (const [hl, u] of [["fr", SITE + c], ["ar", SITE + "ar/" + c], ["x-default", SITE + c]])
+        if (!h.includes(`<link rel="alternate" hreflang="${hl}" href="${u}">`)) { mauvais.push(loc + " : <head> " + hl); break; } } }
+  check("LANGUES.LIENS : plan du site avec xmlns:xhtml et, pour chaque adresse, xhtml:link fr / ar / x-default = <head>" + (mauvais.length ? " — " + mauvais.slice(0, 4).join(" | ") : ""),
+    /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/.test(sm) && blocs.length >= 60 && !mauvais.length); }
 // 08/11/2026 (robot Tests rouge) : TOUTE page française du site qui annonce une page arabe (hreflang ar) doit l'avoir sur le disque, y compris les
 // anciens concours sortis des données (pages jamais refaites) : le robot du soir avait retiré leurs 10 pages arabes (langues.nettoyer), le bouton de
 // langue et le hreflang menaient à une page absente. Vu seulement par le visiteur simulé APRÈS l'envoi : ce test le bloque AVANT.
@@ -832,8 +861,11 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   const urls = [...sm.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
   const jour = new Date().toISOString().slice(0, 10), datesSm = urls.map(m => m[2]);
   check(`plan du site : chaque adresse a sa date (${urls.length} adresses)`, urls.length > 10 && datesSm.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)));
+  // LANGUES.LIENS (10/12/2026) : ce jour-là TOUTES les pages ont vraiment changé (lien vers l'autre langue, content-language) : une seule
+  // date permise seulement si c'est un jour de changement général connu (le lendemain, les pages inchangées gardent cette date)
+  const CHANGEMENT_GENERAL = ["2026-12-10"];
   check("plan du site : les dates ne sont pas toutes celles du jour, ni toutes identiques (date du dernier vrai changement)",
-    !datesSm.every(d => d === jour) && new Set(datesSm).size > 1);
+    (!datesSm.every(d => d === jour) && new Set(datesSm).size > 1) || (new Set(datesSm).size === 1 && CHANGEMENT_GENERAL.includes(datesSm[0])));
   const LMJ = existsSync(join(root, "donnees/lastmod.json")) ? JSON.parse(lire("donnees/lastmod.json")) : {};
   const fichierDe = u => u.replace(U, "") + "index.html";
   const faux = urls.filter(m => !/\/rapports\/(\d{4}-\d{2}\/)?$/.test(m[1]) && (!LMJ[fichierDe(m[1])] || LMJ[fichierDe(m[1])].date !== m[2])).map(m => m[1]);

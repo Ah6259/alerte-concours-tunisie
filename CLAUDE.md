@@ -357,3 +357,13 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   email-clients, après le « oui » d'Ahmed à l'essai (§ 80.3). Envoi : robot du dépôt privé des abonnés (module commun `alertes_email.py`),
   désinscription en 1 clic, carnet `memoire.json` « email ». Détail : projets-ahmed/outils communs/email-clients/LISEZMOI.md.
 - Ahmed (10/12) : phrase « Frais de l'application (environ 2 DT) en plus » RETIRÉE (offre + conditions, FR + AR) ; test qui bloque (jamais remise).
+
+## 10/12/2026 — LANGUES.LIENS (Bing montrait une langue pour les recherches de l'autre ; même réparation que Documents « BING.FR »)
+- Cause : le <head> était juste (hreflang, canonical, lang) mais aucune page n'avait de lien <a> lisible SANS script vers l'autre langue
+  (bouton fabriqué par assets/page.js) ; ni `<meta http-equiv="content-language">`, ni xhtml:link dans le plan ; titres jusqu'à 70 avec « … ».
+- Réparation (générateur) : `robot/langues.py` `mettre_a_niveau_tout()` passe sur TOUTES les pages du disque (anciennes fiches comprises) :
+  content-language = <html lang>, `<p class="autre-langue"><a href hreflang rel="alternate">` à la fin du <main> (texte dans la langue de la
+  page ; la page vidéo ne le garde pas), titre ≤ 60 (fr) / 70 (ar) sans « … » (`titre_seo`), description ≤ 155 (`desc_seo`) ;
+  plan du site avec xmlns:xhtml + xhtml:link fr / ar / x-default (`alternes_plan`). Style `.autre-langue` (44 px) dans assets/style.css.
+- Test qui bloque (test_site.mjs « LANGUES.LIENS », vérifié par sabotage) ; jour de changement général 2026-12-10 permis pour les dates du plan.
+  Contrôle en ligne : `python "outils visibilite/liens_langues.py" concours --pages 4` (projets-ahmed) -> « LIENS LANGUES : OK ».
