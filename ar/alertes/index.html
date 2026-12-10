@@ -111,7 +111,12 @@
     </fieldset>
     <label class="abo-etiquette" for="abo-suivis"><span data-l="ar">مناظرات للمتابعة (اختياري): أرقامها مفصولة بفواصل</span></label>
     <input id="abo-suivis" name="suivis" maxlength="120" inputmode="numeric" placeholder="2390, 2412">
-    
+    <fieldset class="abo-choix" id="abo-canal">
+      <legend><span data-l="ar">استقبال تنبيهاتي عبر</span></legend>
+      <label class="case"><input type="radio" name="canal" value="telegram" checked> <span>Telegram</span></label>
+      <label class="case"><input type="radio" name="canal" value="email"> <span><span data-l="ar">البريد الإلكتروني</span></span></label>
+      <label class="case"><input type="radio" name="canal" value="les-deux"> <span><span data-l="ar">الاثنان</span></span></label>
+    </fieldset>
     <fieldset class="abo-choix" id="abo-formule">
       <legend><span data-l="ar">صيغتك</span></legend>
       <label class="case"><input type="radio" name="formule" value="3 mois" checked> <span><span data-l="ar">⁦3⁩ أشهر (⁦15⁩ دينار)</span></span></label>

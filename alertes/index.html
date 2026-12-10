@@ -111,7 +111,12 @@
     </fieldset>
     <label class="abo-etiquette" for="abo-suivis"><span data-l="fr">Concours à suivre (facultatif) : leurs numéros, séparés par des virgules</span> </label>
     <input id="abo-suivis" name="suivis" maxlength="120" inputmode="numeric" placeholder="2390, 2412">
-    
+    <fieldset class="abo-choix" id="abo-canal">
+      <legend><span data-l="fr">Recevoir mes alertes par</span> </legend>
+      <label class="case"><input type="radio" name="canal" value="telegram" checked> <span>Telegram</span></label>
+      <label class="case"><input type="radio" name="canal" value="email"> <span><span data-l="fr">E-mail</span> </span></label>
+      <label class="case"><input type="radio" name="canal" value="les-deux"> <span><span data-l="fr">Les deux</span> </span></label>
+    </fieldset>
     <fieldset class="abo-choix" id="abo-formule">
       <legend><span data-l="fr">Votre formule</span> </legend>
       <label class="case"><input type="radio" name="formule" value="3 mois" checked> <span><span data-l="fr">3 mois (15 DT)</span> </span></label>

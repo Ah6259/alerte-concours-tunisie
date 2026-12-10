@@ -907,7 +907,7 @@ def page_a_propos(v, maj):
 # du dépôt privé concours-abonnes + Worker email-clients (Resend). Tant qu'Ahmed n'a pas dit « oui » après l'essai (interrupteur
 # ALERTES_EMAIL.clients du Worker fermé), le choix reste CACHÉ : rien n'est écrit dans la page. True = le choix « Recevoir mes alertes par »
 # apparaît dans le formulaire (champ « canal »), à ouvrir EN MÊME TEMPS que l'interrupteur du Worker.
-ALERTES_EMAIL = False
+ALERTES_EMAIL = True   # OUVERT le 10/12/2026 (« alertes e-mail oui » d'Ahmed)
 
 
 def choix_canal():
