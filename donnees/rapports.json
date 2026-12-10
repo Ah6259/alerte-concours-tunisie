@@ -470,8 +470,8 @@
     "au": "2026-12-10",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 59,
-     "postes": 143,
+     "n": 60,
+     "postes": 144,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 43,
-     "postes": 122,
+     "n": 44,
+     "postes": 123,
      "sans_postes": 0
     },
     "finances": 0,
@@ -503,8 +503,8 @@
      ],
      [
       "mahdia",
-      4,
-      10
+      5,
+      11
      ],
      [
       "sousse",
@@ -559,12 +559,12 @@
       13
      ],
      [
-      "chauffeur",
-      2,
-      3
+      "technicien",
+      3,
+      4
      ],
      [
-      "technicien",
+      "chauffeur",
       2,
       3
      ],
@@ -604,16 +604,16 @@
       "national"
      ],
      [
+      "بلدية الجم",
+      5,
+      11,
+      "mahdia"
+     ],
+     [
       "ديوان تنمية الجنوب",
       5,
       7,
       "national"
-     ],
-     [
-      "بلدية الجم",
-      4,
-      10,
-      "mahdia"
      ],
      [
       "بلدية سكرة",
@@ -641,8 +641,8 @@
      "jusqu_au": "2026-12-16"
     },
     "nouveaux": {
-     "n": 20,
-     "postes": 29,
+     "n": 21,
+     "postes": 30,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
@@ -665,6 +665,10 @@
      [
       "ingenieur",
       1
+     ],
+     [
+      "technicien",
+      1
      ]
     ],
     "clos": {
@@ -677,10 +681,10 @@
      "final": 0
     },
     "avis": {
-     "n": 7,
+     "n": 9,
      "types": {
+      "resultats": 4,
       "nouveau": 3,
-      "resultats": 2,
       "candidatures": 1,
       "autre": 1
      }
@@ -1485,6 +1489,14 @@
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2027-01-07",
      "vu_le": "2026-12-09",
+     "publies": []
+    },
+    "3417": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "mahdia",
+     "cloture_candidatures": "2026-12-31",
+     "vu_le": "2026-12-10",
      "publies": []
     }
    }
