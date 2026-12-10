@@ -338,3 +338,11 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
 - Carte : `data-niveau` + case « Niveau demandé » ; fiche : ligne « Niveau demandé (indication) … l'annonce officielle fait foi » ; filtre `#f-niveau` « Mon diplôme » (accueil,
   métier, gouvernorat) = concours de ce niveau OU PLUS BAS (app.js `accessible`), niveau inconnu jamais montré ; `?niveau=bac` dans l'adresse. a-propos + FONCTIONS ; tests
   test_robot.py (grades, comptes) et test_site.mjs (filtre dans le navigateur, sabotage vu). Grade nouveau mal classé -> une ligne dans `GRADES` + un cas dans test_robot.py.
+
+## 10/12/2026 — CE.FORMULAIRES freins 1, 2, 6 (oui d'Ahmed) : inscription plus courte et plus claire au téléphone
+- Frein 1 : `bouton_alertes(racine, clic, metier=…, gouv=…)` : gros bouton doré des pages gouvernorat / métier / fiche (anciennes fiches comprises,
+  `ajouter_encadre_anciennes()`) -> `alertes/?gouv=…` / `?metier=…#inscription`, choix déjà cochés (pass-reglages.js).
+- Frein 2 : bloc « CE.FORMULAIRES » d'assets/style.css : métiers (3 par ligne) et gouvernorats (4 par ligne) en petites cases de 44 px, case cachée,
+  puce choisie colorée + ✓. « Envoyer » à 1,46 écran sous le début de l'inscription (2,06 avant).
+- Frein 6 : dans l'offre UN seul gros bouton « Je m'inscris » ; paiement des inscrits = lien `summary.lien-paiement` « Déjà inscrit ? Payer avec votre code ».
+- Tests qui bloquent : test_site.mjs (« frein 1/2/6 ») + `tools/test_formulaire.mjs` (vrai Chrome 390 × 844, lancé par tests.yml ; copie identique dans Appels d'offres).
