@@ -464,14 +464,14 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-10",
+   "dernier_jour": "2026-12-11",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-10",
+    "au": "2026-12-11",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 60,
-     "postes": 144,
+     "n": 57,
+     "postes": 138,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 44,
-     "postes": 123,
+     "n": 41,
+     "postes": 117,
      "sans_postes": 0
     },
     "finances": 0,
@@ -512,11 +512,6 @@
       5
      ],
      [
-      "ariana",
-      3,
-      6
-     ],
-     [
       "bizerte",
       2,
       3
@@ -545,8 +540,8 @@
     "metiers": [
      [
       "administratif",
-      28,
-      88
+      25,
+      82
      ],
      [
       "ouvrier",
@@ -616,12 +611,6 @@
       "national"
      ],
      [
-      "بلدية سكرة",
-      3,
-      6,
-      "ariana"
-     ],
-     [
       "المركز الوطني لسجل المؤسسات",
       3,
       4,
@@ -635,10 +624,10 @@
      ]
     ],
     "semaine": {
-     "n": 15,
-     "postes": 26,
+     "n": 12,
+     "postes": 20,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-16"
+     "jusqu_au": "2026-12-17"
     },
     "nouveaux": {
      "n": 21,
@@ -672,8 +661,8 @@
      ]
     ],
     "clos": {
-     "n": 20,
-     "postes": 84,
+     "n": 23,
+     "postes": 90,
      "sans_postes": 0
     },
     "resultats": {
