@@ -470,13 +470,13 @@
     "au": "2026-12-14",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 57,
-     "postes": 138,
+     "n": 59,
+     "postes": 140,
      "sans_postes": 0
     },
     "national": {
-     "n": 16,
-     "postes": 21,
+     "n": 18,
+     "postes": 23,
      "sans_postes": 0
     },
     "locaux": {
@@ -554,14 +554,14 @@
       13
      ],
      [
-      "technicien",
+      "chauffeur",
       3,
       4
      ],
      [
-      "chauffeur",
-      2,
-      3
+      "technicien",
+      3,
+      4
      ],
      [
       "sante",
@@ -575,6 +575,11 @@
      ],
      [
       "autre",
+      1,
+      1
+     ],
+     [
+      "finance",
       1,
       1
      ]
@@ -630,8 +635,8 @@
      "jusqu_au": "2026-12-20"
     },
     "nouveaux": {
-     "n": 21,
-     "postes": 30,
+     "n": 23,
+     "postes": 32,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
@@ -645,10 +650,14 @@
      ],
      [
       "chauffeur",
-      2
+      3
      ],
      [
       "autre",
+      1
+     ],
+     [
+      "finance",
       1
      ],
      [
@@ -670,9 +679,9 @@
      "final": 0
     },
     "avis": {
-     "n": 10,
+     "n": 11,
      "types": {
-      "resultats": 5,
+      "resultats": 6,
       "nouveau": 3,
       "candidatures": 1,
       "autre": 1
@@ -1486,6 +1495,22 @@
      "gouvernorat": "mahdia",
      "cloture_candidatures": "2026-12-31",
      "vu_le": "2026-12-10",
+     "publies": []
+    },
+    "3418": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-14",
+     "vu_le": "2026-12-14",
+     "publies": []
+    },
+    "3419": {
+     "postes": 1,
+     "metier": "chauffeur",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-14",
+     "vu_le": "2026-12-14",
      "publies": []
     }
    }
