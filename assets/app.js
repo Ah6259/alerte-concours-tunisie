@@ -144,9 +144,11 @@
         : T(`${visibles} concours ouvert${visibles > 1 ? "s" : ""}`, `${iso(visibles)} مناظرة مفتوحة`);
       compte.innerHTML = "";
       const sp = document.createElement("span");
-      sp.textContent = libelle;
+      // diplôme choisi rappelé à côté du nombre (14/12/2026) : on voit pour quel niveau le nombre est compté
+      const on = nv && fn && fn.selectedOptions && fn.selectedOptions[0];
+      sp.textContent = libelle + (on ? " · " + T(on.dataset.fr, on.dataset.ar) : "");
       compte.appendChild(sp);
-      if (m || g || mots.length) {
+      if (m || g || nv || mots.length) {   // « Tout afficher » aussi quand seul le diplôme est choisi
         const b = document.createElement("button");
         b.type = "button"; b.id = "effacer"; b.textContent = T("Tout afficher", "عرض الكل");
         compte.appendChild(b);
