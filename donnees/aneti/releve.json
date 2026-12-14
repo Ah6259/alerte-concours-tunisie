@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "heure": "12:30",
  "pages": [
   {
@@ -36,7 +36,7 @@
    "nom": "accueil-fr",
    "url": "https://www.emploi.nat.tn/fo/Fr/global.php",
    "code": 200,
-   "taille": 106607
+   "taille": 105816
   }
  ]
 }
