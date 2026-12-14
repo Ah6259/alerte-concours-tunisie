@@ -401,7 +401,7 @@ AVIS = """<section class="carte avis" id="avis" aria-labelledby="avis-titre">
       <button type="submit" class="avis-envoyer"><span data-l="fr">Envoyer</span><span data-l="ar">إرسال</span></button>
       <span id="avis-status" role="status" aria-live="polite"></span>
     </div>
-    <p class="avis-mention"><span data-l="fr">Votre avis est envoyé au créateur du site (service Formspree). Rien n&#39;est envoyé sans clic sur « Envoyer ».</span><span data-l="ar">يُرسل رأيك إلى صاحب الموقع (خدمة ⁨Formspree⁩). لا يُرسل أي شيء دون الضغط على «إرسال».</span></p>
+    <p class="avis-mention"><span data-l="fr">Votre avis est envoyé au créateur du site. Rien n&#39;est envoyé sans clic sur « Envoyer ».</span><span data-l="ar">يُرسل رأيك إلى صاحب الموقع. لا يُرسل أي شيء دون الضغط على «إرسال».</span></p>
   </form>
 </section>"""
 
@@ -991,16 +991,18 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     <input id="abo-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{{8,11}}" maxlength="11" autocomplete="tel">
     <label class="abo-etiquette" for="abo-email">{L("E-mail", "البريد الإلكتروني")}<span data-email-auto hidden> {PC("promesseEmail")}</span></label>
     <input id="abo-email" type="email" name="email" required maxlength="200" autocomplete="email">
+    <details class="abo-plie" id="abo-choix-pli"><summary>{L("Choisir mes métiers, gouvernorats et concours à suivre (facultatif : sinon tous)", "اختيار اختصاصاتي وولاياتي والمناظرات للمتابعة (اختياري: وإلا فالكل)")}</summary>
     <fieldset class="abo-choix" id="abo-metiers">
-      <legend>{L("Vos métiers (un ou plusieurs)", "اختصاصاتك (واحد أو أكثر)")}</legend>
+      <legend>{L("Vos métiers (aucun coché = tous)", "اختصاصاتك (بدون اختيار = الكل)")}</legend>
       <div class="cases">{cases_m}</div>
     </fieldset>
     <fieldset class="abo-choix" id="abo-gouv">
-      <legend>{L("Vos gouvernorats (les concours nationaux sont toujours inclus)", "ولاياتك (المناظرات الوطنية مضمّنة دائمًا)")}</legend>
+      <legend>{L("Vos gouvernorats (aucun coché = toute la Tunisie ; les concours nationaux sont toujours inclus)", "ولاياتك (بدون اختيار = كل الولايات؛ المناظرات الوطنية مضمّنة دائمًا)")}</legend>
       <div class="cases">{cases_g}</div>
     </fieldset>
     <label class="abo-etiquette" for="abo-suivis">{L("Concours à suivre (facultatif) : leurs numéros, séparés par des virgules", "مناظرات للمتابعة (اختياري): أرقامها مفصولة بفواصل")}</label>
     <input id="abo-suivis" name="suivis" maxlength="120" inputmode="numeric" placeholder="2390, 2412">
+    </details>
     {choix_canal()}
     <fieldset class="abo-choix" id="abo-formule">
       <legend>{L("Votre formule", "صيغتك")}</legend>
@@ -1012,10 +1014,9 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     <input type="hidden" name="page" value="">
     <input type="hidden" name="_subject" value="Abonnement Alertes concours — Alerte Concours Tunisie">
     <input type="text" name="_gotcha" class="abo-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="btn-pro">{L("Envoyer mon inscription", "أرسل تسجيلي")}</button>
+    <button type="submit" class="btn-pro">{PC("boutonCommande")}</button>
     <p id="abo-status" role="status" aria-live="polite"></p>
-    <p class="petit">{L("Vos coordonnées servent seulement à l'abonnement : elles ne sont jamais publiées ni vendues (envoi par le service Formspree). Rien n'est envoyé sans clic sur « Envoyer ».",
-                        "تُستعمل بياناتك للاشتراك فقط: لا تُنشر ولا تُباع أبدًا (إرسال عبر خدمة ⁨Formspree⁩). لا يُرسل أي شيء دون الضغط على «أرسل».")}</p>
+    <p class="petit">{PC("donneesForm")}</p>
   </form>
   <div class="apres-abo" id="apres-abo" hidden>
     <h3>{L("Dernière étape : payez, puis ouvrez Telegram", "الخطوة الأخيرة: ادفع ثم افتح تيليغرام")}</h3>

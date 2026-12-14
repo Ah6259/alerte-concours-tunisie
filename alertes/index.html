@@ -32,13 +32,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=8209d0c2">
-<script src="../assets/page.js?v=8209d0c2"></script>
-<script src="../assets/son.js?v=8209d0c2"></script>
-<script src="../assets/app.js?v=8209d0c2"></script>
-<script src="../assets/avis.js?v=8209d0c2"></script>
-<script src="../assets/pass-commun.js?v=8209d0c2"></script>
-<script src="../assets/pass-reglages.js?v=8209d0c2"></script>
+<link rel="stylesheet" href="../assets/style.css?v=55947ee6">
+<script src="../assets/page.js?v=55947ee6"></script>
+<script src="../assets/son.js?v=55947ee6"></script>
+<script src="../assets/app.js?v=55947ee6"></script>
+<script src="../assets/avis.js?v=55947ee6"></script>
+<script src="../assets/pass-commun.js?v=55947ee6"></script>
+<script src="../assets/pass-reglages.js?v=55947ee6"></script>
 </head>
 <body data-maj="2026-12-14" data-maj-texte="14/12/2026" data-panne="0">
 <header class="entete" id="entete"></header>
@@ -102,16 +102,18 @@
     <input id="abo-tel" name="telephone" required inputmode="tel" pattern="[0-9 ]{8,11}" maxlength="11" autocomplete="tel">
     <label class="abo-etiquette" for="abo-email"><span data-l="fr">E-mail</span> <span data-email-auto hidden> <span data-l="fr" data-pc="promesseEmail">(vous y recevez votre code et les étapes du paiement)</span> </span></label>
     <input id="abo-email" type="email" name="email" required maxlength="200" autocomplete="email">
+    <details class="abo-plie" id="abo-choix-pli"><summary><span data-l="fr">Choisir mes métiers, gouvernorats et concours à suivre (facultatif : sinon tous)</span> </summary>
     <fieldset class="abo-choix" id="abo-metiers">
-      <legend><span data-l="fr">Vos métiers (un ou plusieurs)</span> </legend>
+      <legend><span data-l="fr">Vos métiers (aucun coché = tous)</span> </legend>
       <div class="cases"><label class="case"><input type="checkbox" name="metiers" value="ingenieur"> <span><span data-l="fr">Ingénieurs</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="sante"> <span><span data-l="fr">Santé</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="enseignant"> <span><span data-l="fr">Enseignement</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="informatique"> <span><span data-l="fr">Informatique</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="finance"> <span><span data-l="fr">Finances et contrôle</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="securite"> <span><span data-l="fr">Sécurité</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="chauffeur"> <span><span data-l="fr">Chauffeurs</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="technicien"> <span><span data-l="fr">Techniciens</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="administratif"> <span><span data-l="fr">Administration</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="ouvrier"> <span><span data-l="fr">Ouvriers et agents</span> </span></label><label class="case"><input type="checkbox" name="metiers" value="autre"> <span><span data-l="fr">Autres</span> </span></label></div>
     </fieldset>
     <fieldset class="abo-choix" id="abo-gouv">
-      <legend><span data-l="fr">Vos gouvernorats (les concours nationaux sont toujours inclus)</span> </legend>
+      <legend><span data-l="fr">Vos gouvernorats (aucun coché = toute la Tunisie ; les concours nationaux sont toujours inclus)</span> </legend>
       <div class="cases"><label class="case tous"><input type="checkbox" name="gouvernorats" value="tous" id="g-tous"> <span><b><span data-l="fr">Toute la Tunisie</span> </b></span></label><label class="case"><input type="checkbox" name="gouvernorats" value="tunis"> <span><span data-l="fr">Tunis</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="ariana"> <span><span data-l="fr">Ariana</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="ben-arous"> <span><span data-l="fr">Ben Arous</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="manouba"> <span><span data-l="fr">La Manouba</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="nabeul"> <span><span data-l="fr">Nabeul</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="zaghouan"> <span><span data-l="fr">Zaghouan</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="bizerte"> <span><span data-l="fr">Bizerte</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="beja"> <span><span data-l="fr">Béja</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="jendouba"> <span><span data-l="fr">Jendouba</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="le-kef"> <span><span data-l="fr">Le Kef</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="siliana"> <span><span data-l="fr">Siliana</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="sousse"> <span><span data-l="fr">Sousse</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="monastir"> <span><span data-l="fr">Monastir</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="mahdia"> <span><span data-l="fr">Mahdia</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="sfax"> <span><span data-l="fr">Sfax</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="kairouan"> <span><span data-l="fr">Kairouan</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="kasserine"> <span><span data-l="fr">Kasserine</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="sidi-bouzid"> <span><span data-l="fr">Sidi Bouzid</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="gabes"> <span><span data-l="fr">Gabès</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="medenine"> <span><span data-l="fr">Médenine</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="tataouine"> <span><span data-l="fr">Tataouine</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="gafsa"> <span><span data-l="fr">Gafsa</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="tozeur"> <span><span data-l="fr">Tozeur</span> </span></label><label class="case"><input type="checkbox" name="gouvernorats" value="kebili"> <span><span data-l="fr">Kébili</span> </span></label></div>
     </fieldset>
     <label class="abo-etiquette" for="abo-suivis"><span data-l="fr">Concours à suivre (facultatif) : leurs numéros, séparés par des virgules</span> </label>
     <input id="abo-suivis" name="suivis" maxlength="120" inputmode="numeric" placeholder="2390, 2412">
+    </details>
     <fieldset class="abo-choix" id="abo-canal">
       <legend><span data-l="fr">Recevoir mes alertes par</span> </legend>
       <div class="cases">
@@ -130,9 +132,9 @@
     <input type="hidden" name="page" value="">
     <input type="hidden" name="_subject" value="Abonnement Alertes concours — Alerte Concours Tunisie">
     <input type="text" name="_gotcha" class="abo-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit" class="btn-pro"><span data-l="fr">Envoyer mon inscription</span> </button>
+    <button type="submit" class="btn-pro"><span data-l="fr" data-pc="boutonCommande">Recevoir mon code — rien à payer maintenant</span> </button>
     <p id="abo-status" role="status" aria-live="polite"></p>
-    <p class="petit"><span data-l="fr">Vos coordonnées servent seulement à l'abonnement : elles ne sont jamais publiées ni vendues (envoi par le service Formspree). Rien n'est envoyé sans clic sur « Envoyer ».</span> </p>
+    <p class="petit"><span data-l="fr" data-pc="donneesForm">Votre nom, votre téléphone et votre e-mail servent seulement à vous envoyer votre code : ils ne sont jamais publiés ni vendus.</span> </p>
   </form>
   <div class="apres-abo" id="apres-abo" hidden>
     <h3><span data-l="fr">Dernière étape : payez, puis ouvrez Telegram</span></h3>
@@ -195,7 +197,7 @@
       <button type="submit" class="avis-envoyer"><span data-l="fr">Envoyer</span> </button>
       <span id="avis-status" role="status" aria-live="polite"></span>
     </div>
-    <p class="avis-mention"><span data-l="fr">Votre avis est envoyé au créateur du site (service Formspree). Rien n&#39;est envoyé sans clic sur « Envoyer ».</span> </p>
+    <p class="avis-mention"><span data-l="fr">Votre avis est envoyé au créateur du site. Rien n&#39;est envoyé sans clic sur « Envoyer ».</span> </p>
   </form>
 </section>
 <p class="autre-langue"><a href="../ar/alertes/" hreflang="ar" rel="alternate">Cette page en arabe</a></p>

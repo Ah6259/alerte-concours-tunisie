@@ -376,7 +376,13 @@ if (JSDOM) {
       && EMAIL_AUTO_OK); }
   f.querySelector('[name="email"]').value = "candidat@exemple.tn";
   await soumettre();
-  check("alertes : sans métier coché → message d'erreur, rien n'est envoyé", envois.length === 0 && /métier/.test(d.getElementById("abo-status").textContent));
+  // § 87 (14/12/2026) : choix PLIÉS, facultatifs (rien coché = tous) : plus d'erreur « métier », on passe à l'étape suivante (conditions)
+  check("§ 87 : sans métier coché → pas d'erreur « métier » (= tous), rien n'est envoyé tant que les conditions manquent", envois.length === 0 && !/métier/.test(d.getElementById("abo-status").textContent)
+    && /conditions/.test(d.getElementById("abo-status").textContent));
+  check("§ 87 : nom, téléphone, e-mail = 3 premières cases ; choix détaillés dans un <details> FERMÉ ; bouton « Recevoir mon code — rien à payer maintenant »",
+    [...f.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea")].slice(0, 3).map(x => x.name).join() === "nom,telephone,email"
+    && f.querySelector("details#abo-choix-pli #abo-metiers") && f.querySelector("details#abo-choix-pli #abo-gouv") && !f.querySelector("details#abo-choix-pli").open
+    && f.querySelector("button[type=submit]").textContent.trim() === "Recevoir mon code — rien à payer maintenant");
   f.querySelector('#abo-metiers input').checked = true; f.querySelector('[name="suivis"]').value = "n° 2390 ; 2412, abc";
   await soumettre();
   check("alertes : conditions non acceptées → rien n'est envoyé", envois.length === 0 && /conditions/.test(d.getElementById("abo-status").textContent));
@@ -963,8 +969,10 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
 {
   const PAGE = "alertes/index.html", SITE = "concours", URL_PAGE = "https://concours.clicvia.com/alertes/";
   const ph = lire(PAGE), pr = lire("assets/pass-reglages.js");
-  check(`CE.FORMULAIRES : pass-reglages.js compte « formulaire-alertes-commence@${SITE} » et « envoi-alertes-<formule>@${SITE} » (apresEnvoi)`,
-    pr.includes(`var CE_SITE = "${SITE}"`) && pr.includes('"envoi-alertes-"') && pr.includes('"formulaire-alertes-commence@"') && /apresEnvoi: ceEnvoi,/.test(pr));
+  check(`CE.FORMULAIRES : le module commun compte « formulaire-alertes-commence@${SITE} » et « envoi-alertes-<formule>@${SITE} »`,
+    // § 87 (14/12/2026) : compteur remonté dans le module commun (mêmes noms), retiré du réglage du site
+    lire("assets/pass-commun.js").includes('compter("formulaire-" + SORTE + "-commence"') && lire("assets/pass-commun.js").includes('compter("envoi-" + SORTE + "-"')
+    && !/ceCompter|ceEnvoi/.test(pr) && pr.includes('site: "concours"') && pr.includes('type: "alertes"'));
   check("CE.FORMULAIRES : la page d'alertes charge pass-reglages.js ET le compteur GoatCounter",
     /assets\/pass-reglages\.js\?v=/.test(ph) && /data-goatcounter="https:\/\/prix-eaux-tunisie\.goatcounter\.com\/count"/.test(ph));
   let J = null; try { ({ JSDOM: J } = await import("jsdom")); } catch (e) {}
