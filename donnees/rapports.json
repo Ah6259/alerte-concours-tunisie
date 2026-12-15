@@ -464,14 +464,14 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-14",
+   "dernier_jour": "2026-12-15",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-14",
+    "au": "2026-12-15",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 59,
-     "postes": 140,
+     "n": 56,
+     "postes": 136,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 41,
-     "postes": 117,
+     "n": 38,
+     "postes": 113,
      "sans_postes": 0
     },
     "finances": 0,
@@ -497,11 +497,6 @@
       57
      ],
      [
-      "nabeul",
-      6,
-      7
-     ],
-     [
       "mahdia",
       5,
       11
@@ -510,6 +505,11 @@
       "sousse",
       4,
       5
+     ],
+     [
+      "nabeul",
+      3,
+      3
      ],
      [
       "bizerte",
@@ -540,8 +540,8 @@
     "metiers": [
      [
       "administratif",
-      25,
-      82
+      22,
+      78
      ],
      [
       "ouvrier",
@@ -620,19 +620,13 @@
       3,
       4,
       "national"
-     ],
-     [
-      "بلدية قليبية",
-      3,
-      4,
-      "nabeul"
      ]
     ],
     "semaine": {
-     "n": 12,
-     "postes": 20,
+     "n": 11,
+     "postes": 18,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-20"
+     "jusqu_au": "2026-12-21"
     },
     "nouveaux": {
      "n": 23,
@@ -670,8 +664,8 @@
      ]
     ],
     "clos": {
-     "n": 23,
-     "postes": 90,
+     "n": 26,
+     "postes": 94,
      "sans_postes": 0
     },
     "resultats": {
