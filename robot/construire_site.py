@@ -75,6 +75,32 @@ def L(fr, ar):
 PARCOURS = PCT.lire(os.path.join(RACINE, "assets", "pass-commun.js"))
 
 
+# T.concours-docs (16/12/2026, « fais tes idées » d'Ahmed, robot liens-sites) : une ligne discrète vers les modèles gratuits utiles au
+# dossier de candidature (documents.clicvia.com : arabe à la racine, français sous fr/) et le calcul du salaire net (outils), dans la
+# LANGUE DE LA PAGE (§ 73) ; clics comptés « lien-site/concours-<site>-<page> » (§ 90, assets/page.js).
+_DOSSIER = [("documents", "demande-d-emploi/", "Demande d'emploi", "مطلب شغل"),
+            ("documents", "lettre-de-motivation/", "Lettre de motivation", "رسالة تحفيز"),
+            ("documents", "declaration-sur-l-honneur/", "Déclaration sur l'honneur", "تصريح على الشرف"),
+            ("outils", "salaire-net/", "Salaire net du poste", "الأجر الصافي للخطة")]
+
+
+def _adresse_dossier(site, chemin, langue):
+    if site == "documents":
+        return f"https://documents.clicvia.com/{'fr/' if langue == 'fr' else ''}{chemin}"
+    return f"https://{site}.clicvia.com/{'ar/' if langue == 'ar' else ''}{chemin}"
+
+
+def liens_dossier():
+    def un(langue, debut):
+        liens = " · ".join(f'<a href="{_adresse_dossier(s, c, langue)}" rel="noopener" data-lien="concours-{s}-{c.strip("/")}">{fr if langue == "fr" else ar}</a>'
+                           for s, c, fr, ar in _DOSSIER)
+        return f'<p class="liens-dossier" data-l="{langue}">{debut} {liens}</p>'
+    return un("fr", "Pour votre dossier (modèles gratuits) :") + un("ar", "لملفّك (نماذج مجانية):")
+
+
+LIENS_DOSSIER = liens_dossier()
+
+
 def PC(cle):
     return PCT.marque(cle, ("fr", "ar"), PARCOURS)
 
@@ -790,6 +816,8 @@ def page_a_propos(v, maj):
     def li(fr, ar):
         return f"<li>{L(fr, ar)}</li>"
     fonctions = "".join(li(fr, ar) for fr, ar in [
+        ("<b>Pour votre dossier</b> : sous le guide d'inscription, des liens vers nos modèles gratuits (demande d'emploi, lettre de motivation, déclaration sur l'honneur) et le calcul du salaire net, dans votre langue.",
+         "<b>لملفّك</b>: تحت دليل الترشح، روابط نحو نماذجنا المجانية (مطلب شغل، رسالة تحفيز، تصريح على الشرف) وحساب الأجر الصافي، بلغتك."),
         ("<b>Résumé du jour</b> en haut de l'accueil : concours ouverts, nouveaux concours et inscriptions qui se terminent bientôt.",
          "<b>ملخص اليوم</b> في أعلى الصفحة الرئيسية: المناظرات المفتوحة، المناظرات الجديدة والترشحات التي تنتهي قريبًا."),
         ("<b>Carte de la Tunisie</b> : une bulle par gouvernorat avec le nombre de concours ; touchez une bulle pour voir ses concours.",
@@ -1189,6 +1217,7 @@ def construire(jour):
 <p><a class="btn" href="ministeres/">{L("Concours annoncés sur les sites des ministères", "المناظرات المعلنة في مواقع الوزارات")}</a> <a class="btn" href="rapports/">{L("Rapports du mois : les concours en chiffres", "التقارير الشهرية: المناظرات بالأرقام")}</a></p>
 <section class="carte"><h2>{L("Comment s'inscrire ?", "كيف تترشح؟")}</h2><p>{L("L'inscription se fait toujours sur le portail officiel. Notre guide explique les étapes une par une.", "الترشح يتم دائمًا في البوابة الرسمية. دليلنا يشرح المراحل واحدة بواحدة.")}</p>
 <a class="btn" href="guide-inscription/">{L("Lire le guide d'inscription", "اقرأ دليل الترشح")}</a>
+{LIENS_DOSSIER}
 <p class="lien-comment"><a href="a-propos/">{L("Comment fonctionne le site ?", "كيف يعمل الموقع؟")}</a></p></section>
 {AVIS}"""
     hero = hero_carte(ouverts, "", hero)

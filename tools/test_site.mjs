@@ -1033,5 +1033,46 @@ for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   const fautifs = ["alertes/index.html", "ar/alertes/index.html", "alertes/conditions/index.html", "ar/alertes/conditions/index.html", "a-propos/index.html", "ar/a-propos/index.html"].filter(f => frais.test(lire(f)));
   check("frais de l'application (2 DT) retirés partout (offre, conditions, à propos)" + (fautifs.length ? " : " + fautifs.join(", ") : ""), !fautifs.length);
 }
+// T.concours-docs (16/12/2026) : ligne « Pour votre dossier » sur l'accueil FR et AR, liens dans la langue de la page, clics nommés (§ 90)
+{
+  const fr = readFileSync(join(root, "index.html"), "utf8"), ar = readFileSync(join(root, "ar/index.html"), "utf8");
+  const liens = (h, l) => [...((h.match(new RegExp(`<p class="liens-dossier" data-l="${l}">([\\s\\S]*?)</p>`)) || [])[1] || "").matchAll(/<a href="([^"]+)"[^>]*data-lien="([^"]*)"/g)];
+  const lf = liens(fr, "fr"), la = liens(ar, "ar");
+  check("T.concours-docs : 4 liens « Pour votre dossier » (FR : documents.clicvia.com/fr/…, AR : documents.clicvia.com/… et outils /ar/), data-lien « concours-… » non vides",
+    lf.length === 4 && la.length === 4 && lf.every(m => /^https:\/\/(documents\.clicvia\.com\/fr\/|outils\.clicvia\.com\/(?!ar\/))/.test(m[1]) && /^concours-[a-z0-9-]+$/.test(m[2]))
+    && la.every(m => /^https:\/\/(documents\.clicvia\.com\/(?!fr\/)|outils\.clicvia\.com\/ar\/)/.test(m[1]) && /^concours-[a-z0-9-]+$/.test(m[2]))
+    && /"lien-site\/" \+ nom/.test(readFileSync(join(root, "assets/page.js"), "utf8")));
+}
+// § 73 (16/12/2026, robot liens-sites de projets-ahmed) : un lien vers un AUTRE de nos sites = même langue que la page
+// (Documents : arabe à la racine, français sous /fr/ ; les autres : arabe sous /ar/ ; annuaires : accueil, gouvernorats, métiers seulement)
+{
+  const ICI73 = "concours.clicvia.com";
+  const AR_SOUS_AR = new Set(["clicvia.com", "immobilier.clicvia.com", "prix-eau.clicvia.com", "hygiene.clicvia.com", "concours.clicvia.com",
+    "appels-offres.clicvia.com", "tendances.clicvia.com", "code.clicvia.com", "outils.clicvia.com", "voiture.clicvia.com", "comptes.clicvia.com", "eau.clicvia.com"]);
+  const ANNU = new Set(["pros.clicvia.com", "auto-ecoles.clicvia.com", "avocats.clicvia.com", "comptables.clicvia.com", "mariage.clicvia.com", "entreprises.clicvia.com"]);
+  const malLangue = (href, l, ici) => {
+    let u; try { u = new URL(href); } catch (e) { return false; }
+    if (u.host === ici || u.search) return false;
+    const p = u.pathname, a = p.startsWith("/ar/"), f = p.startsWith("/fr/");
+    if (u.host === "documents.clicvia.com") return l === "ar" ? f : !f;
+    if (AR_SOUS_AR.has(u.host) || (ANNU.has(u.host) && /^\/(?:ar\/)?(?:(?:gouvernorat|metier|chiffres)\/.*)?$/.test(p))) return l === "ar" ? !a : a;
+    return false;
+  };
+  const mal73 = [];
+  (function voir(d) {
+    for (const n of readdirSync(join(root, d))) {
+      if (["node_modules", ".git", "tools", "donnees", "data"].includes(n)) continue;
+      const p = d ? d + "/" + n : n;
+      if (statSync(join(root, p)).isDirectory()) voir(p);
+      else if (n.endsWith(".html")) {
+        const h = readFileSync(join(root, p), "utf8"), l = ((h.match(/<html\b[^>]*\blang="([a-z]{2})/) || [])[1] || "fr");
+        if (l !== "fr" && l !== "ar") continue;
+        for (const m of h.matchAll(/<a\b[^>]*?\shref="(https:\/\/[^"]+)"/g)) if (malLangue(m[1], l, ICI73)) mal73.push(`${p} -> ${m[1]}`);
+      }
+    }
+  })("");
+  check(`§ 73 : liens vers nos autres sites dans la langue de la page (${mal73.length} : ${mal73.slice(0, 3).join(" ; ")})`, !mal73.length);
+}
+
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);

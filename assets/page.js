@@ -176,6 +176,14 @@ document.addEventListener("click", function (e) {
     try { if (window.goatcounter && typeof window.goatcounter.count === "function")
       window.goatcounter.count({ path: "/alerte-concours-tunisie/clic/" + nom, title: titres[nom] || "Clic " + nom, event: true }); } catch (x) {}
   });
+  // liens vers nos autres sites (16/12/2026, § 90) : data-lien="<nom>" -> événement « lien-site/<nom> » (jamais vide)
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[data-lien]");
+    var nom = a ? (a.getAttribute("data-lien") || "").replace(/[^a-z0-9-]/g, "") : "";
+    if (!nom) return;
+    try { if (window.goatcounter && typeof window.goatcounter.count === "function")
+      window.goatcounter.count({ path: "lien-site/" + nom, title: "Lien vers un autre site Clicvia (" + nom + ")", event: true }); } catch (x) {}
+  });
   // « Me rappeler la date limite » : caché selon la date du VISITEUR si la date limite est à 3 jours ou moins (page vue plus tard)
   function cacherRappel() {
     var d = new Date(), auj = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
