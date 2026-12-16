@@ -1179,9 +1179,10 @@ def construire(jour):
     actus = charger_actus()
 
     # --- accueil
-    hero = f"""    <h1>{L("Tous les concours publics ouverts en Tunisie", "كل المناظرات العمومية المفتوحة في تونس")}</h1>
-    <p class="intro">{L(f"Dans les 24 gouvernorats, par gouvernorat et par métier : date limite, nombre de postes et lien officiel pour s'inscrire. Mis à jour chaque jour depuis le portail officiel. Gratuit.",
-                         f"في الولايات الـ{ISO(24)}، حسب الولاية والاختصاص: آخر أجل، عدد الخطط والرابط الرسمي للترشح. تحيين يومي من البوابة الرسمية. مجانًا.")}</p>"""
+    # 16/12/2026 TITRES.COURTS (§ 93) : titre en 2 lignes voulues, phrase dessous ≤ 14 mots (<title> SEO inchangé)
+    hero = f"""    <h1>{L("Tous les concours publics<br>ouverts en Tunisie", "كل المناظرات العمومية<br>المفتوحة في تونس")}</h1>
+    <p class="intro">{L("Date limite, postes et lien officiel, par gouvernorat et métier. Mis à jour chaque jour.",
+                         "آخر أجل، عدد الخطط والرابط الرسمي، حسب الولاية والاختصاص. تحيين يومي.")}</p>"""
     faq = [("Où s'inscrire à un concours public en Tunisie ?", "Sur le portail officiel des concours publics, www.concours.gov.tn (identifiant : numéro de carte d'identité). Certains organismes demandent aussi une inscription sur leur propre site."),
            ("Les concours sont-ils classés par gouvernorat ?", "Oui. Chaque concours est classé dans le gouvernorat de l'organisme ; un concours national (ministère, office national) est ouvert à toute la Tunisie et apparaît dans chaque gouvernorat."),
            ("Ce site est-il officiel ?", "Non. C'est un site indépendant et gratuit qui reprend chaque jour la liste officielle ; seul le portail officiel fait foi.")]
