@@ -1084,8 +1084,6 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
   </ol>
   </details>
 </section>
-<p class="avert">{L("La liste des concours reste <b>gratuite, sans inscription</b>, sur ce site. L'abonnement ajoute seulement l'alerte personnalisée et le suivi sur Telegram. Ce site n'est pas officiel : l'inscription aux concours se fait toujours sur le portail officiel.",
-                    "قائمة المناظرات تبقى <b>مجانية ودون تسجيل</b> في هذا الموقع. الاشتراك يضيف فقط التنبيه الشخصي والمتابعة على تيليغرام. هذا الموقع ليس رسميًا: الترشح يتم دائمًا في البوابة الرسمية.")}</p>
 {AVIS}"""
     titre = f"Alertes concours Tunisie sur Telegram : votre métier, votre gouvernorat — {p3} DT / 3 mois | Alerte Concours Tunisie"
     desc = (f"Recevez chaque matin sur Telegram les nouveaux concours publics de votre métier et de votre gouvernorat, et le suivi de vos concours "
