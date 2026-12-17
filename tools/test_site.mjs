@@ -869,7 +869,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   check(`plan du site : chaque adresse a sa date (${urls.length} adresses)`, urls.length > 10 && datesSm.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)));
   // LANGUES.LIENS (10/12/2026) : ce jour-là TOUTES les pages ont vraiment changé (lien vers l'autre langue, content-language) : une seule
   // date permise seulement si c'est un jour de changement général connu (le lendemain, les pages inchangées gardent cette date)
-  const CHANGEMENT_GENERAL = ["2026-12-10"];
+  const CHANGEMENT_GENERAL = ["2026-12-10", "2026-12-17"];   // 17/12/2026 : clicvia-ds (§ 91) branché sur toutes les pages
   check("plan du site : les dates ne sont pas toutes celles du jour, ni toutes identiques (date du dernier vrai changement)",
     (!datesSm.every(d => d === jour) && new Set(datesSm).size > 1) || (new Set(datesSm).size === 1 && CHANGEMENT_GENERAL.includes(datesSm[0])));
   const LMJ = existsSync(join(root, "donnees/lastmod.json")) ? JSON.parse(lire("donnees/lastmod.json")) : {};
@@ -1074,5 +1074,30 @@ for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   check(`§ 73 : liens vers nos autres sites dans la langue de la page (${mal73.length} : ${mal73.slice(0, 3).join(" ; ")})`, !mal73.length);
 }
 
+
+// ---- clicvia-ds (§ 91, lot 2 du 17/12/2026) : design system COMMUN de tous les sites Clicvia, chargé AVANT style.css (même ?v=),
+// <html class="ds">, police hébergée dans le site (aucun Google Fonts sur AUCUNE page du disque, CSP font-src 'self'), page arabe qui
+// précharge Noto Kufi Arabic, couleur d'identité --p du site, neutres / ombre / arrondis = jetons, pied signé Clicvia, langue « Fr | ع »
+{ const { readFileSync: rf, existsSync: ex, readdirSync: rd, statSync: st } = await import("fs"), { join: jn } = await import("path");
+  const acc = rf(jn(root, "index.html"), "utf8"), arP = jn(root, "ar/index.html"), ar = ex(arP) ? rf(arP, "utf8") : "";
+  const css = rf(jn(root, "assets/style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""), pjs = rf(jn(root, "assets/page.js"), "utf8");
+  const avecGoogle = [];
+  (function parcourir(d) { for (const f of rd(d)) { if (["node_modules", ".git", "donnees", "tools", "robot"].includes(f)) continue; const c = jn(d, f);
+    if (st(c).isDirectory()) parcourir(c); else if (f.endsWith(".html") && /fonts\.(googleapis|gstatic)\.com/.test(rf(c, "utf8"))) avecGoogle.push(c.slice(root.length + 1)); } })(root);
+  check("clicvia-ds (§ 91) : module chargé juste avant style.css (même ?v=), <html class=\"ds\">, CSP font-src 'self', fichiers du module présents",
+    /<link rel="stylesheet" href="[^"]*assets\/clicvia-ds\/clicvia-ds\.css\?v=(\w+)">\n<link rel="stylesheet" href="[^"]*assets\/style\.css\?v=\1">/.test(acc)
+    && /<html [^>]*class="ds"/.test(acc) && /font-src 'self';/.test(acc) && !/font-src[^;]*gstatic/.test(acc)
+    && ["clicvia-ds.css", "fonts/figtree-latin.woff2", "fonts/figtree-latin-ext.woff2", "fonts/noto-kufi-arabic.woff2"].every(f => ex(jn(root, "assets/clicvia-ds", f))));
+  check("clicvia-ds (§ 91) : aucune page du disque ne charge Google Fonts (police hébergée dans le site)" + (avecGoogle.length ? " — " + avecGoogle.slice(0, 4).join(" ; ") : ""), avecGoogle.length === 0);
+  check("clicvia-ds (§ 91) : la page française précharge Figtree, la page arabe Noto Kufi Arabic",
+    /fonts\/figtree-latin\.woff2" as="font"/.test(acc) && (!ar || (/fonts\/noto-kufi-arabic\.woff2" as="font"/.test(ar) && /<html [^>]*class="ds"/.test(ar))));
+  check("clicvia-ds (§ 91) : style.css prend les jetons (police, neutres, ombre, arrondis), plus de police écrite en dur",
+    !/"Noto Kufi Arabic"|Figtree,/.test(css) && /--bg:var\(--ds-fond\)/.test(css) && /--ombre:var\(--ds-ombre-1\)/.test(css) && /var\(--ds-r\)/.test(css)
+    && /\{min-height:var\(--ds-cible\)\}/.test(css));
+  check("clicvia-ds (§ 91) : pied signé Clicvia (.ds-pied / .ds-signature) et sélecteur de langue commun (.ds-langues)",
+    /class="ds-signature"/.test(pjs) && /class="ds-langues"/.test(pjs) && /<footer id="pied" class="ds-pied">/.test(acc));
+  const mod = jn(root, "..", "..", "outils communs", "design-system", "clicvia-ds.css");
+  if (ex(mod)) check("clicvia-ds (§ 91) : copie identique au module de projets-ahmed (sinon : python \"outils communs/design-system/synchroniser.py\")",
+    rf(mod).equals(rf(jn(root, "assets/clicvia-ds/clicvia-ds.css")))); }
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);

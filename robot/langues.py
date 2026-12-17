@@ -234,7 +234,7 @@ def versions(page, chemin):
     profondeur = chemin.count("/")
     vers_ar = "../" * profondeur + "ar/" + chemin            # bouton de langue : adresse relative de l'autre version
     vers_fr = "../" * (profondeur + 1) + chemin
-    m = re.search(r'<html lang="fr" dir="ltr" translate="no" data-racine="([^"]*)">', page)
+    m = re.search(r'<html lang="fr" dir="ltr" translate="no" data-racine="([^"]*)"(?: class="ds")?>', page)
     if not m:
         raise SystemExit(f"ÉCHEC - {chemin or 'accueil'} : balise <html lang=\"fr\" … data-racine> attendue")
     racine = m.group(1)
@@ -242,11 +242,12 @@ def versions(page, chemin):
     page = re.sub(r'\n?<meta name="description-ar" content="[^"]*">', "", page)
     fr = attributs_langue(retirer_langue(page, "ar"), "fr")
     fr = fr.replace('<link rel="canonical"', tete + '\n<link rel="canonical"', 1)
-    fr = fr.replace(m.group(0), f'<html lang="fr" dir="ltr" translate="no" data-racine="{racine}" data-langue-fixe="fr" data-autre-langue="{vers_ar}">', 1)
+    fr = fr.replace(m.group(0), f'<html lang="fr" dir="ltr" translate="no" data-racine="{racine}" data-langue-fixe="fr" data-autre-langue="{vers_ar}" class="ds">', 1)
 
     ar = attributs_langue(retirer_langue(page, "fr"), "ar")
     ar = _reecrire_liens(ar, chemin)
-    ar = ar.replace(m.group(0), f'<html lang="ar" dir="rtl" translate="no" data-racine="../{racine}" data-site="{racine}" data-langue-fixe="ar" data-autre-langue="{vers_fr}">', 1)
+    ar = ar.replace(m.group(0), f'<html lang="ar" dir="rtl" translate="no" data-racine="../{racine}" data-site="{racine}" data-langue-fixe="ar" data-autre-langue="{vers_fr}" class="ds">', 1)
+    ar = ar.replace('fonts/figtree-latin.woff2" as="font"', 'fonts/noto-kufi-arabic.woff2" as="font"', 1)   # clicvia-ds (§ 91) : police de la page arabe
     url_ar = URL_SITE + "ar/" + chemin
     ar = re.sub(r'<link rel="canonical" href="[^"]*">', lambda x: tete + f'\n<link rel="canonical" href="{url_ar}">', ar, count=1)
     ar = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url_ar}">', ar, count=1)
@@ -319,7 +320,7 @@ def mettre_a_niveau(h, rel):
         lien = f'<p class="autre-langue"><a href="{href}" hreflang="{hl}" rel="alternate">{TEXTE_AUTRE[hl]}</a></p>\n'
         i = h.rfind("</main>")
         if i < 0:
-            i = h.find('<footer id="pied">')
+            i = h.find('<footer id="pied"')
         if i < 0:
             raise SystemExit(f"ÉCHEC - {rel} : ni </main> ni <footer id=\"pied\"> (lien vers l'autre langue)")
         h = h[:i] + lien + h[i:]
