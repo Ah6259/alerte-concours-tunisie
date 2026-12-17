@@ -638,3 +638,5 @@ select,input[type="search"],input[type="text"],input[type="email"],input[type="t
 footer.ds-pied{background:var(--ds-surface)}
 footer.ds-pied .ds-signature{margin:0 0 8px;min-height:var(--ds-cible)}
 footer.ds-pied p a{display:inline;min-height:0}
+/* titre d'un concours (lien) : cible d'au moins 24 px (DESIGN.1) ; la police arabe du module ne contient que l'arabe, la boîte du lien prend la hauteur de Figtree */
+.ao h3 a{display:inline-block;padding-block:2px}
