@@ -464,37 +464,42 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-16",
+   "dernier_jour": "2026-12-17",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-16",
+    "au": "2026-12-17",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 56,
-     "postes": 136,
+     "n": 59,
+     "postes": 191,
      "sans_postes": 0
     },
     "national": {
      "n": 18,
-     "postes": 23,
+     "postes": 21,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 38,
-     "postes": 113,
+     "n": 41,
+     "postes": 170,
      "sans_postes": 0
     },
     "finances": 0,
     "gouvernorats": [
      [
-      "ben-arous",
-      11,
-      27
+      "nabeul",
+      9,
+      68
      ],
      [
       "sfax",
       8,
       57
+     ],
+     [
+      "ben-arous",
+      8,
+      19
      ],
      [
       "mahdia",
@@ -505,11 +510,6 @@
       "sousse",
       4,
       5
-     ],
-     [
-      "nabeul",
-      3,
-      3
      ],
      [
       "bizerte",
@@ -540,13 +540,13 @@
     "metiers": [
      [
       "administratif",
-      22,
-      78
+      15,
+      66
      ],
      [
       "ouvrier",
       12,
-      31
+      32
      ],
      [
       "ingenieur",
@@ -554,14 +554,19 @@
       13
      ],
      [
-      "chauffeur",
-      3,
-      4
+      "technicien",
+      10,
+      19
      ],
      [
-      "technicien",
+      "chauffeur",
+      4,
+      53
+     ],
+     [
+      "autre",
       3,
-      4
+      3
      ],
      [
       "sante",
@@ -574,11 +579,6 @@
       2
      ],
      [
-      "autre",
-      1,
-      1
-     ],
-     [
       "finance",
       1,
       1
@@ -586,21 +586,27 @@
     ],
     "organismes": [
      [
-      "بلدية بن عروس",
-      10,
-      26,
-      "ben-arous"
-     ],
-     [
       "بلدية صفاقس",
       8,
       57,
       "sfax"
      ],
      [
-      "وكالة النهوض بالاستثمار الخارجي",
+      "بلدية بن عروس",
+      7,
+      18,
+      "ben-arous"
+     ],
+     [
+      "الشركة الجهوية للنقل لولاية نابل",
       6,
-      8,
+      65,
+      "nabeul"
+     ],
+     [
+      "الديوان الوطني للصناعات التقليدية",
+      6,
+      6,
       "national"
      ],
      [
@@ -623,32 +629,36 @@
      ]
     ],
     "semaine": {
-     "n": 11,
-     "postes": 18,
+     "n": 7,
+     "postes": 9,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-22"
+     "jusqu_au": "2026-12-23"
     },
     "nouveaux": {
-     "n": 23,
-     "postes": 32,
+     "n": 35,
+     "postes": 103,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
+     [
+      "ouvrier",
+      10
+     ],
      [
       "administratif",
       8
      ],
      [
-      "ouvrier",
+      "technicien",
       8
      ],
      [
       "chauffeur",
-      3
+      4
      ],
      [
       "autre",
-      1
+      3
      ],
      [
       "finance",
@@ -657,15 +667,11 @@
      [
       "ingenieur",
       1
-     ],
-     [
-      "technicien",
-      1
      ]
     ],
     "clos": {
-     "n": 26,
-     "postes": 94,
+     "n": 35,
+     "postes": 110,
      "sans_postes": 0
     },
     "resultats": {
@@ -673,11 +679,11 @@
      "final": 0
     },
     "avis": {
-     "n": 13,
+     "n": 15,
      "types": {
-      "nouveau": 4,
+      "candidatures": 2,
+      "nouveau": 5,
       "resultats": 7,
-      "candidatures": 1,
       "autre": 1
      }
     }
@@ -1505,6 +1511,102 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2027-01-14",
      "vu_le": "2026-12-14",
+     "publies": []
+    },
+    "3420": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3421": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3422": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3423": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3424": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3425": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-20",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3426": {
+     "postes": 49,
+     "metier": "chauffeur",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3427": {
+     "postes": 7,
+     "metier": "technicien",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3428": {
+     "postes": 2,
+     "metier": "technicien",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3429": {
+     "postes": 2,
+     "metier": "technicien",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3430": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "3431": {
+     "postes": 3,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-17",
      "publies": []
     }
    }
