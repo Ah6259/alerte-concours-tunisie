@@ -226,7 +226,12 @@ def main():
     nb_ancien = len([c for c in ancien["concours"] if c.get("source") != "finances"])   # même source que la lecture
     if nouveaux is None:
         nouveaux, pages = lire_avec_reprise(lambda: lire_portail(a.max_pages), nb_ancien)
-    if suspecte(nouveaux, nb_ancien):
+    if nouveaux and suspecte(nouveaux, nb_ancien) and not passagere(ancien.get("lu_le"), a.aujourdhui):
+        # § 38.6 (19/12/2026) : une chute qui DURE plus de JOURS_PANNE jours (liste lue mais plus courte à chaque passage) = nouvelle
+        # taille normale ; jamais bloqué sur l'ancien total (la Douane d'Appels d'offres est restée 7 semaines sans rien de neuf).
+        print(f"Chute durable ({len(nouveaux)} lignes contre {nb_ancien}, dernière lecture complète le {ancien.get('lu_le') or 'jamais'}) : "
+              "nouvelle taille acceptée.")
+    elif suspecte(nouveaux, nb_ancien):
         # 21/11/2026 (règles communes § 51 et § 55.6) : une panne PASSAGÈRE du portail (lent, liste coupée : 20/11/2026, 40 lignes
         # contre 84 après 10 min) n'est pas une alerte : ancien fichier gardé tel quel (date de lecture inchangée), le site est
         # refait avec lui et le passage suivant réessaie. Rouge seulement si la dernière lecture réussie a plus de JOURS_PANNE jours

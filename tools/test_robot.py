@@ -65,9 +65,16 @@ with tempfile.TemporaryDirectory() as d:
     r3 = run("2026-10-12")
     check("panne PASSAGÈRE du portail (beaucoup moins de lignes, dernière lecture réussie la veille) : ancien fichier gardé tel quel, pas d'alerte (§ 51)",
           r3.returncode == 0 and open(sortie, encoding="utf-8").read() == avant and "PANNE PASSAGÈRE" in r3.stdout)
+    # § 38.6 (19/12/2026) : liste LUE mais plus courte depuis plus de 2 jours = nouvelle taille acceptée (jamais bloqué sur l'ancien total)
+    open(f, "w", encoding="utf-8", newline="\n").write("<html><body>portail vide</body></html>")
     r3 = run("2026-10-14")
-    check("panne du portail qui dure plus de 2 jours : ancien fichier gardé, sortie en erreur",
+    check("portail VIDE depuis plus de 2 jours : ancien fichier gardé, sortie en erreur",
           r3.returncode == 1 and open(sortie, encoding="utf-8").read() == avant and len(json.load(open(sortie, encoding="utf-8"))["concours"]) == 40)
+    open(f, "w", encoding="utf-8", newline="\n").write(page)
+    r3 = run("2026-10-14")
+    check("liste plus courte qui dure plus de 2 jours : nouvelle taille ACCEPTÉE (5 concours, « Chute durable » au journal, § 38.6)",
+          r3.returncode == 0 and len(json.load(open(sortie, encoding="utf-8"))["concours"]) == 5 and "Chute durable" in r3.stdout)
+    open(sortie, "w", encoding="utf-8", newline="\n").write(avant)
     check("panne : jamais « passagère » sans date de lecture réussie", not R.passagere("", "2026-10-12") and R.passagere("2026-10-11", "2026-10-13")
           and not R.passagere("2026-10-11", "2026-10-14"))
 
