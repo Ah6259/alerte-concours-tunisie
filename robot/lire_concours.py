@@ -19,6 +19,16 @@ sys.path.insert(0, ICI)
 import gouvernorats as G   # noqa: E402
 import lire_finances as F  # noqa: E402
 import carnet_categories as CC  # noqa: E402   (outil commun, règle commune § 40)
+# § 94 (19/12/2026) : adresse avec accents / arabe / espaces encodée avant la lecture (urllib refuse le non-ASCII).
+# Bloc commun : outils communs/envoi-robot/porte94.py ; vérifié par controle_robots.py --local.
+import urllib.request as _ur94  # noqa: E402
+if not getattr(_ur94.Request, "_ascii94", False):
+    from urllib.parse import quote as _q94
+
+    def _req94(self, url, *a, _init=_ur94.Request.__init__, **k):
+        _init(self, url if not isinstance(url, str) or url.isascii() else _q94(url, safe=":/?&=%#+,;~()!*@$[]'"), *a, **k)
+    _ur94.Request.__init__ = _req94
+    _ur94.Request._ascii94 = True
 RACINE = os.path.dirname(ICI)
 SORTIE = os.path.join(RACINE, "donnees", "concours.json")
 URL = "https://www.concours.gov.tn/P1/index5.aspx?id=5"

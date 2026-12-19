@@ -614,8 +614,8 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .msg-alerte li small{display:block;color:var(--doux);font-size:13px;margin-top:2px}
 .msg-alerte li a{color:var(--bleu);font-weight:700;display:inline-block;min-height:24px}
 .msg-alerte .msg-pied{margin:6px 0 0;font-size:12.5px;color:var(--doux)}
-.exemples-alertes{margin:12px 0 14px;text-align:start}
-.exemples-alertes>summary .exemples-titre{flex:1;color:var(--bleu-fonce)}
+.exemples-alertes,.inclus{margin:12px 0 14px;text-align:start}
+.exemples-alertes>summary .exemples-titre,.inclus>summary .exemples-titre{flex:1;color:var(--bleu-fonce)}
 
 /* ==== clicvia-ds (§ 91, lot 2 du 17/12/2026) : design system COMMUN de tous les sites Clicvia (assets/clicvia-ds/, chargé AVANT ce
    fichier, jamais modifié ici). La COULEUR reste au site (--p #1F6B60 ; en sombre la version claire déjà définie ici), la FORME devient

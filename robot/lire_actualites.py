@@ -12,6 +12,16 @@ du futur « Suivi de mes concours ». Panne du portail : l'ancien fichier est ga
 avec un message « ÉCHEC » dans le journal ; les concours, eux, sont lus par lire_concours.py). « lu_le » n'avance que si
 la lecture a réussi : tools/sources_en_panne.py met le robot en ÉCHEC après 2 jours sans lecture réussie (15/10/2026)."""
 import argparse, datetime as dt, html, json, os, re, sys, time, urllib.request
+# § 94 (19/12/2026) : adresse avec accents / arabe / espaces encodée avant la lecture (urllib refuse le non-ASCII).
+# Bloc commun : outils communs/envoi-robot/porte94.py ; vérifié par controle_robots.py --local.
+import urllib.request as _ur94  # noqa: E402
+if not getattr(_ur94.Request, "_ascii94", False):
+    from urllib.parse import quote as _q94
+
+    def _req94(self, url, *a, _init=_ur94.Request.__init__, **k):
+        _init(self, url if not isinstance(url, str) or url.isascii() else _q94(url, safe=":/?&=%#+,;~()!*@$[]'"), *a, **k)
+    _ur94.Request.__init__ = _req94
+    _ur94.Request._ascii94 = True
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)

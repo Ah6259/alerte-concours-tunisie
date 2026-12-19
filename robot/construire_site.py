@@ -1021,17 +1021,21 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     <h1>{L("Alertes concours sur Telegram", "تنبيهات المناظرات على تيليغرام")}</h1>
     <p class="intro">{L("Chaque matin, seulement les nouveaux concours de VOTRE métier et de VOTRE gouvernorat, et le suivi des concours que vous passez. La liste complète reste gratuite sur ce site.",
                         "كل صباح، المناظرات الجديدة في اختصاصك وولايتك فقط، مع متابعة المناظرات التي تشارك فيها. القائمة الكاملة تبقى مجانية في هذا الموقع.")}</p>"""
+    # A.VENTES.2 (Ahmed, 19/12/2026 : « oui pour l'idée du Pass Concours ») : la liste de l'offre REPLIÉE (« Ce qui est inclus ») pour que le
+    # FORMULAIRE arrive plus haut sur un téléphone (17/12 : 84 clics -> 13 formulaires commencés -> 0 payé ; § 66 parties compactes).
     contenu = f"""<section class="offre-pro" id="offre">
   <p class="ruban">{L("Pas de renouvellement automatique", "لا تجديد آلي")}</p>
   <h2>{L("Alertes + Suivi", "التنبيهات + المتابعة")}</h2>
   <p class="prix" id="abo-prix">{prix_abo()}</p>
-  <ul class="avantages masque-si-paiement">
+  <details class="comment-pli inclus masque-si-paiement" id="inclus"><summary><b class="exemples-titre">{L("Ce qui est inclus", "ما يتضمّنه الاشتراك")}</b><span class="comment-n">{L("5 points", "⁦5⁩ نقاط")}</span></summary>
+  <ul class="avantages">
     <li>{L("Un message chaque matin sur <b>Telegram</b> : les nouveaux concours de vos métiers et de vos gouvernorats, plus les concours nationaux (ouverts à toute la Tunisie)", "رسالة كل صباح على <b>تيليغرام</b>: المناظرات الجديدة في اختصاصاتك وولاياتك، مع المناظرات الوطنية (المفتوحة لكل الجمهورية)")}</li>
     <li>{L("Un rappel 3 jours avant la date limite d'inscription", "تذكير قبل آخر أجل للترشح بـ⁦3⁩ أيام")}</li>
     <li>{L("<b>Suivi</b> des concours que vous choisissez : candidatures acceptées, convocations, report, résultats", "<b>متابعة</b> المناظرات التي تختارها: قبول الترشحات، الاستدعاءات، التأجيل، النتائج")}</li>
     <li>{L("Pour chaque concours : nombre de postes, date limite et lien vers le portail officiel", "لكل مناظرة: عدد الخطط، آخر أجل ورابط البوابة الرسمية")}</li>
     <li>{L(f"Pas de renouvellement automatique : rappel {rj} jours avant la fin, puis l'alerte s'arrête simplement", f"لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة")}</li>
   </ul>
+  </details>
   <p class="petit masque-si-paiement">{L("Paiement après l'inscription, par D17, izi, Flouci ou Wafacash, avec pour motif votre code personnel : vos alertes commencent dès réception du paiement.",
                       "الدفع بعد التسجيل، عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع.")}</p>
   {exemples_alertes(ouverts, jour)}

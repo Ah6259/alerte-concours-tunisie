@@ -367,3 +367,4 @@ Rien n'est ajouté au site sans l'accord d'Ahmed.
   plan du site avec xmlns:xhtml + xhtml:link fr / ar / x-default (`alternes_plan`). Style `.autre-langue` (44 px) dans assets/style.css.
 - Test qui bloque (test_site.mjs « LANGUES.LIENS », vérifié par sabotage) ; jour de changement général 2026-12-10 permis pour les dates du plan.
   Contrôle en ligne : `python "outils visibilite/liens_langues.py" concours --pages 4` (projets-ahmed) -> « LIENS LANGUES : OK ».
+- **19/12/2026 — A.VENTES.2 (« oui » d'Ahmed)** : sur `alertes/` (FR + ar/), la liste des 5 avantages est REPLIÉE (« Ce qui est inclus · 5 points », `details#inclus`, construire_site.py) : le formulaire « Inscription » arrive dans le 1er écran du téléphone (avant : ~2 écrans plus bas). Rappel 24 h des commandes non payées : règle commune § 95 (Worker email-clients).

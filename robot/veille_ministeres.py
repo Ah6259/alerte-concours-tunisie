@@ -12,6 +12,16 @@ Site injoignable : noté dans « sites » (statut, erreur) et ses anciennes anno
   python robot/veille_ministeres.py --seulement sante     (un site)
   python robot/veille_ministeres.py --fichier X.html --seulement sante   (sans réseau, tests)"""
 import argparse, datetime as dt, html, json, os, re, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+# § 94 (19/12/2026) : adresse avec accents / arabe / espaces encodée avant la lecture (urllib refuse le non-ASCII).
+# Bloc commun : outils communs/envoi-robot/porte94.py ; vérifié par controle_robots.py --local.
+import urllib.request as _ur94  # noqa: E402
+if not getattr(_ur94.Request, "_ascii94", False):
+    from urllib.parse import quote as _q94
+
+    def _req94(self, url, *a, _init=_ur94.Request.__init__, **k):
+        _init(self, url if not isinstance(url, str) or url.isascii() else _q94(url, safe=":/?&=%#+,;~()!*@$[]'"), *a, **k)
+    _ur94.Request.__init__ = _req94
+    _ur94.Request._ascii94 = True
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
