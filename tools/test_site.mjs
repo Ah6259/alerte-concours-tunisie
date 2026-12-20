@@ -315,8 +315,9 @@ const al = lire("alertes/index.html");
   }
 }
 
-check("alertes : prix 15 DT / 3 mois ou 39 DT / an, pas de renouvellement automatique, alertes dès réception du paiement",
-  /15 DT \/ 3 mois/.test(al) && /39 DT \/ an/.test(al) && /Pas de renouvellement automatique/.test(al) && /dès réception du paiement/.test(al));
+// 20/12/2026 (Ahmed) : « Pas de renouvellement automatique » retiré de la page d'inscription (gardé dans les conditions et « À propos »)
+check("alertes : prix 15 DT / 3 mois ou 39 DT / an, plus de « Pas de renouvellement automatique » sur la page d'inscription",
+  /15 DT \/ 3 mois/.test(al) && /39 DT \/ an/.test(al) && !/Pas de renouvellement automatique/.test(al) && /class="ruban"/.test(al) === false);
 { // 20/10/2026 (décision d'Ahmed : « Enlève tous les essais gratuits ») : aucune page, aucun script ni le manifeste ne parle d'essai gratuit
   const fichiers = []; (function parcourir(d) { for (const f of readdirSync(d)) { const c = join(d, f); if (f === "node_modules" || f === ".git" || f === "tools") continue;
     statSync(c).isDirectory() ? parcourir(c) : /\.(html|js|json|webmanifest|txt|xml)$/.test(f) && fichiers.push(c); } })(root);
@@ -342,7 +343,7 @@ check("alertes : module commun du Pass (pass-commun.js) puis réglage du site (p
   const sansBalises = f => lire(f).replace(/<[^>]*>/g, " ");
   const contradictions = [/pour motif (votre nom|le nom)/, /name as reference/, /motif du paiement et facture/];
   check("paiement : motif = code personnel partout (page d'abonnement + conditions), aucune phrase « motif = nom »",
-    /id="abo-code"/.test(lire("alertes/index.html")) && /motif[^.]{0,40}code personnel/.test(sansBalises("alertes/index.html")) && /code personnel/.test(sansBalises("alertes/conditions/index.html")) &&
+    /id="abo-code"/.test(lire("alertes/index.html")) && /motif[^.]{0,40}code personnel/i.test(sansBalises("alertes/index.html")) && /code personnel/.test(sansBalises("alertes/conditions/index.html")) &&
     ["alertes/index.html", "alertes/conditions/index.html"].every(f => contradictions.every(r => !r.test(sansBalises(f)))));
 }
 const co = lire("alertes/conditions/index.html");
@@ -379,10 +380,10 @@ if (JSDOM) {
   // § 87 (14/12/2026) : choix PLIÉS, facultatifs (rien coché = tous) : plus d'erreur « métier », on passe à l'étape suivante (conditions)
   check("§ 87 : sans métier coché → pas d'erreur « métier » (= tous), rien n'est envoyé tant que les conditions manquent", envois.length === 0 && !/métier/.test(d.getElementById("abo-status").textContent)
     && /conditions/.test(d.getElementById("abo-status").textContent));
-  check("§ 87 : nom, téléphone, e-mail = 3 premières cases ; choix détaillés dans un <details> FERMÉ ; bouton « Recevoir mon code — rien à payer maintenant »",
+  check("§ 87 : nom, téléphone, e-mail = 3 premières cases ; choix détaillés dans un <details> FERMÉ ; bouton « Je m'inscris, puis je paie »",
     [...f.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea")].slice(0, 3).map(x => x.name).join() === "nom,telephone,email"
     && f.querySelector("details#abo-choix-pli #abo-metiers") && f.querySelector("details#abo-choix-pli #abo-gouv") && !f.querySelector("details#abo-choix-pli").open
-    && f.querySelector("button[type=submit]").textContent.trim() === "Recevoir mon code — rien à payer maintenant");
+    && f.querySelector("button[type=submit]").textContent.trim() === "Je m'inscris, puis je paie");
   f.querySelector('#abo-metiers input').checked = true; f.querySelector('[name="suivis"]').value = "n° 2390 ; 2412, abc";
   await soumettre();
   check("alertes : conditions non acceptées → rien n'est envoyé", envois.length === 0 && /conditions/.test(d.getElementById("abo-status").textContent));
@@ -1006,9 +1007,12 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
 for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   if (!existsSync(join(root, f))) continue;
   const offre = (lire(f).match(/<section class="offre-pro" id="offre">([\s\S]*?)<\/section>/) || [])[1] || "";
-  const iBtn = offre.indexOf('class="btn-pro" href="#inscription"'), iPaie = offre.indexOf('id="paiement"');
-  check(`${f} : frein 6 — un seul gros bouton dans l'offre (« Je m'inscris ») AVANT le lien de paiement des inscrits, plus de bouton « Paiement » au-dessus`,
-    iBtn > 0 && iPaie > iBtn && (offre.match(/class="btn-pro"/g) || []).length === 1 && /<summary class="lien-paiement">/.test(offre) && !/<summary class="btn-clair">/.test(offre));
+  // 20/12/2026 (Ahmed) : « Déjà inscrit ? Payer avec votre code » SORTI de l'offre et de l'inscription : petit lien en haut + bloc replié après l'inscription
+  const page = lire(f), iIns = page.indexOf('id="inscription"'), iPaie = page.indexOf('id="paiement"');
+  check(`${f} : frein 6 — un seul gros bouton dans l'offre (« Je m'inscris »), « Déjà inscrit ? » hors de l'offre et après l'inscription, petit lien en haut`,
+    offre.indexOf('class="btn-pro" href="#inscription"') > 0 && (offre.match(/class="btn-pro"/g) || []).length === 1 && !/id="paiement"/.test(offre)
+    && iPaie > iIns && iIns > 0 && /<summary class="lien-paiement"/.test(page) && /class="lien-inscrits"><a href="#paiement-ouvrir">/.test(page)
+    && /id="paiement-ouvrir"/.test(page) && !/data-pc="donneesForm"/.test(page));
 }
 {
   const css = lire("assets/style.css");

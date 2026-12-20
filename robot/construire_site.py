@@ -1018,32 +1018,23 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
                + "".join(f'<label class="case"><input type="checkbox" name="gouvernorats" value="{s}"> <span>{L(E(fr), ar)}</span></label>' for s, fr, ar in GOUVS))
     accepte = L('J\'accepte les <a href="conditions/">conditions de l\'abonnement</a>.', 'أوافق على <a href="conditions/">شروط الاشتراك</a>.')
     hero = f"""{fil("../", "Alertes", "التنبيهات")}
+    <p class="lien-inscrits"><a href="#paiement-ouvrir">🔑 {L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</a></p>
     <h1>{L("Alertes concours sur Telegram", "تنبيهات المناظرات على تيليغرام")}</h1>
     <p class="intro">{L("Chaque matin, seulement les nouveaux concours de VOTRE métier et de VOTRE gouvernorat, et le suivi des concours que vous passez. La liste complète reste gratuite sur ce site.",
                         "كل صباح، المناظرات الجديدة في اختصاصك وولايتك فقط، مع متابعة المناظرات التي تشارك فيها. القائمة الكاملة تبقى مجانية في هذا الموقع.")}</p>"""
     # A.VENTES.2 (Ahmed, 19/12/2026 : « oui pour l'idée du Pass Concours ») : la liste de l'offre REPLIÉE (« Ce qui est inclus ») pour que le
     # FORMULAIRE arrive plus haut sur un téléphone (17/12 : 84 clics -> 13 formulaires commencés -> 0 payé ; § 66 parties compactes).
     contenu = f"""<section class="offre-pro" id="offre">
-  <p class="ruban">{L("Pas de renouvellement automatique", "لا تجديد آلي")}</p>
   <h2>{L("Alertes + Suivi", "التنبيهات + المتابعة")}</h2>
   <p class="prix" id="abo-prix">{prix_abo()}</p>
-  <details class="comment-pli inclus masque-si-paiement" id="inclus"><summary><b class="exemples-titre">{L("Ce qui est inclus", "ما يتضمّنه الاشتراك")}</b><span class="comment-n">{L("5 points", "⁦5⁩ نقاط")}</span></summary>
-  <ul class="avantages">
-    <li>{L("Un message chaque matin sur <b>Telegram</b> : les nouveaux concours de vos métiers et de vos gouvernorats, plus les concours nationaux (ouverts à toute la Tunisie)", "رسالة كل صباح على <b>تيليغرام</b>: المناظرات الجديدة في اختصاصاتك وولاياتك، مع المناظرات الوطنية (المفتوحة لكل الجمهورية)")}</li>
-    <li>{L("Un rappel 3 jours avant la date limite d'inscription", "تذكير قبل آخر أجل للترشح بـ⁦3⁩ أيام")}</li>
-    <li>{L("<b>Suivi</b> des concours que vous choisissez : candidatures acceptées, convocations, report, résultats", "<b>متابعة</b> المناظرات التي تختارها: قبول الترشحات، الاستدعاءات، التأجيل، النتائج")}</li>
-    <li>{L("Pour chaque concours : nombre de postes, date limite et lien vers le portail officiel", "لكل مناظرة: عدد الخطط، آخر أجل ورابط البوابة الرسمية")}</li>
-    <li>{L(f"Pas de renouvellement automatique : rappel {rj} jours avant la fin, puis l'alerte s'arrête simplement", f"لا تجديد آلي: تذكير قبل النهاية بـ{ISO(rj)} أيام، ثم يتوقف التنبيه ببساطة")}</li>
+  <ul class="avantages compacts masque-si-paiement" id="inclus">
+    <li>📩 {L("Chaque matin sur Telegram : les nouveaux concours pour vous", "كل صباح على تيليغرام: المناظرات الجديدة التي تهمّك")}</li>
+    <li>⏰ {L("Rappel 3 jours avant la date limite", "تذكير قبل آخر أجل بـ⁦3⁩ أيام")}</li>
+    <li>📌 {L("Suivi : convocations, reports, résultats", "متابعة: الاستدعاءات، التأجيل، النتائج")}</li>
+    <li>🔗 {L("Postes, date limite, lien officiel", "عدد الخطط، آخر أجل، الرابط الرسمي")}</li>
   </ul>
-  </details>
-  <p class="petit masque-si-paiement">{L("Paiement après l'inscription, par D17, izi, Flouci ou Wafacash, avec pour motif votre code personnel : vos alertes commencent dès réception du paiement.",
-                      "الدفع بعد التسجيل، عبر ⁨D17⁩ أو ⁨izi⁩ أو ⁨Flouci⁩ أو ⁨Wafacash⁩ مع ذكر رمزك الشخصي: تبدأ تنبيهاتك فور استلام الدفع.")}</p>
   {exemples_alertes(ouverts, jour)}
   <a class="btn-pro" href="#inscription">{L("Je m'inscris", "أسجّل")}</a>
-  <details class="paiement paiement-deja" id="paiement"><summary class="lien-paiement">{L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</summary>
-    {liste_paiements("../")}
-    {lien_preuve()}
-  </details>
 </section>
 <section class="carte abo" id="inscription" aria-labelledby="abo-titre">
   <h2 id="abo-titre">{L("Inscription", "التسجيل")}</h2>
@@ -1091,7 +1082,6 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     <input type="text" name="_gotcha" class="abo-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn-pro">{PC("boutonCommande")}</button>
     <p id="abo-status" role="status" aria-live="polite"></p>
-    <p class="petit">{PC("donneesForm")}</p>
   </form>
   <div class="apres-abo" id="apres-abo" hidden>
     <h3>{L("Dernière étape : payez, puis ouvrez Telegram", "الخطوة الأخيرة: ادفع ثم افتح تيليغرام")}</h3>
@@ -1112,8 +1102,13 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     </ol>
     <a class="btn-telegram" id="abo-ouvrir-tg" data-tg href="https://t.me/{ABO['robot']}" target="_blank" rel="noopener">{L("Ouvrir Telegram", "افتح تيليغرام")}</a>
     <p class="petit">{L("Pas Telegram ? Il s'installe en une minute (Google Play, App Store), puis revenez toucher le bouton. En attendant, toute la liste des concours reste gratuite sur ce site.", "ليس لديك تيليغرام؟ يُثبَّت في دقيقة (Google Play، App Store)، ثم عد والمس الزر. في الأثناء، قائمة المناظرات كاملة مجانية في هذا الموقع.")}</p>
-    <p class="petit">{L(f"Pas de renouvellement automatique : nous vous prévenons {rj} jours avant la fin.", f"لا تجديد آلي: نعلمك قبل النهاية بـ{ISO(rj)} أيام.")}</p>
   </div>
+</section>
+<section class="carte paiement-inscrits">
+  <details class="paiement paiement-deja" id="paiement"><summary class="lien-paiement" id="paiement-lien">{L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</summary>
+    <div id="paiement-ouvrir">{liste_paiements("../")}</div>
+    {lien_preuve()}
+  </details>
 </section>
 <section class="carte comment-pass" id="comment-pass">
   <details class="comment-pli"><summary><h2>{L("Comment ça marche ?", "كيف يعمل؟")}</h2><span class="comment-n">{L("4 étapes", "⁦4⁩ خطوات")}</span></summary>
