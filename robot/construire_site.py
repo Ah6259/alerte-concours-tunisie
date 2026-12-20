@@ -634,8 +634,8 @@ def bouton_alertes(racine, clic="alertes-entete", **choix):
     (28/11/2026, règle commune § 71.2) : `clic` = endroit (alertes-accueil, alertes-actualites… ; alertes-entete sur les fiches,
     métiers et gouvernorats, qui ont déjà leur encadré compté à part)."""
     titre = L("Alertes concours : votre métier et votre gouvernorat chaque matin sur Telegram", "تنبيهات المناظرات: اختصاصك وولايتك كل صباح على تيليغرام")
-    sous = L(f"Suivi de vos concours (convocations, résultats) · {ABO['prix_3mois']} DT / 3 mois",
-             f"متابعة مناظراتك (الاستدعاءات، النتائج) · {ISO(ABO['prix_3mois'])} دينار / ⁦3⁩ أشهر")
+    sous = L(f"Suivi des convocations et résultats · {ABO['prix_3mois']} DT / 3 mois",
+             f"متابعة الاستدعاءات والنتائج · {ISO(ABO['prix_3mois'])} دينار / ⁦3⁩ أشهر")
     # 10/12/2026 (oui d'Ahmed, frein 1 de CE.FORMULAIRES) : sur une page de gouvernorat, de métier ou une fiche, le gros bouton ouvre
     # alertes/ avec les choix de la page DÉJÀ cochés (comme l'encadré de la page) : choix = metier=…, gouv=… (gouv « national » ignoré).
     cible = _params(**choix) if any(choix.values()) else "alertes/"
