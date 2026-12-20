@@ -104,7 +104,11 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=30) as r:
                 return r.read().decode("utf-8", "ignore")
-        except Exception:
+        except Exception as e:
+            if "CERTIFICATE_VERIFY_FAILED" in str(e):   # § 98 (20/12/2026) : certificat invalide d'une page publique, lecture seule
+                import ssl
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=30, context=ssl._create_unverified_context()) as r:
+                    return r.read().decode("utf-8", "ignore")
             if essai == 2:
                 raise
             time.sleep(10 * (essai + 1))

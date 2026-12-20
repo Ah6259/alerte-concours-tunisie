@@ -100,15 +100,24 @@ def champs_caches(page):
 
 def lire_portail(max_pages, duree_max=DUREE_MAX, horloge=time.monotonic):
     debut = horloge()
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    pot = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(pot))
     def get(data=None):
+        nonlocal op
         req = urllib.request.Request(URL, data=data, headers={"User-Agent": AGENT})
-        for essai in range(3):
+        for essai in range(4):
             try:
                 with op.open(req, timeout=30) as r:
                     return r.read().decode("utf-8", "ignore")
-            except Exception:
-                if essai == 2: raise
+            except Exception as e:
+                # § 98 (Ahmed, 20/12/2026) : certificat du portail EXPIRÉ depuis le 19/12 -> rien lu. Page PUBLIQUE de l'État, lecture
+                # seule : on relit sans vérifier le certificat (comme veille_ministeres.py) et on l'écrit dans le journal.
+                if "CERTIFICATE_VERIFY_FAILED" in str(e) and essai < 3:
+                    import ssl
+                    print("Certificat du portail invalide (expiré ?) : lecture publique sans vérification du certificat (§ 98)")
+                    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(pot), urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
+                    continue
+                if essai >= 2: raise
                 time.sleep(10 * (essai + 1))
     # 23/11/2026 (règles communes § 51 et § 55.6) : portail qui ne répond plus (22/11 19h47 : « read operation timed out »
     # après 3 essais, robot rouge pour une panne de quelques minutes). Une erreur réseau n'arrête plus le robot : aucune page

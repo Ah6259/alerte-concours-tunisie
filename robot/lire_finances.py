@@ -79,7 +79,13 @@ def lignes(page, metier=None):
 
 def lire(metier=None):
     req = urllib.request.Request(URL, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    try:
+        r = urllib.request.urlopen(req, timeout=60)
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" not in str(e): raise   # § 98 (20/12/2026) : page publique, lecture seule
+        import ssl
+        r = urllib.request.urlopen(req, timeout=60, context=ssl._create_unverified_context())
+    with r:
         return lignes(r.read().decode("utf-8", "ignore"), metier)
 
 
