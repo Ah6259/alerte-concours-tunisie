@@ -464,10 +464,10 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-18",
+   "dernier_jour": "2026-12-20",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-18",
+    "au": "2026-12-20",
     "debut": "2026-12-01",
     "ouverts": {
      "n": 59,
@@ -629,10 +629,10 @@
      ]
     ],
     "semaine": {
-     "n": 7,
-     "postes": 9,
+     "n": 16,
+     "postes": 29,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-24"
+     "jusqu_au": "2026-12-26"
     },
     "nouveaux": {
      "n": 35,
@@ -679,10 +679,10 @@
      "final": 0
     },
     "avis": {
-     "n": 15,
+     "n": 16,
      "types": {
+      "nouveau": 6,
       "candidatures": 2,
-      "nouveau": 5,
       "resultats": 7,
       "autre": 1
      }
@@ -1607,6 +1607,190 @@
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2027-01-21",
      "vu_le": "2026-12-17",
+     "publies": []
+    },
+    "580": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2019-12-20",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "581": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2019-12-20",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "582": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2019-12-20",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "584": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2019-12-20",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "585": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2019-12-20",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "658": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2020-03-18",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "659": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2020-03-18",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "660": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2020-03-18",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "661": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2020-03-18",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "662": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2020-03-18",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1070": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-05-31",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1071": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-05-31",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1072": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-05-31",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1073": {
+     "postes": 2,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-05-31",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1074": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-05-31",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1080": {
+     "postes": 1,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1081": {
+     "postes": 1,
+     "metier": "chauffeur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1082": {
+     "postes": 1,
+     "metier": "chauffeur",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1083": {
+     "postes": 2,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1084": {
+     "postes": 3,
+     "metier": "ouvrier",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1085": {
+     "postes": 4,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1086": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "1087": {
+     "postes": 2,
+     "metier": "autre",
+     "gouvernorat": "sousse",
+     "cloture_candidatures": "2021-06-07",
+     "vu_le": "2026-12-20",
      "publies": []
     }
    }

@@ -1,28 +1,70 @@
 {
- "maj": "2026-12-18",
+ "maj": "2026-12-20",
  "explication": "Éléments lus par le robot mais rangés dans aucune catégorie (gardés 120 jours) : une routine y cherche les thèmes qui reviennent (règle commune § 40).",
- "nombre": 40,
+ "nombre": 46,
  "elements": [
+  {
+   "cle": "portail-662",
+   "texte": "معماري أول",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
+  },
+  {
+   "cle": "portail-585",
+   "texte": "معماري أول",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
+  },
   {
    "cle": "portail-3421",
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-18"
+   "dernier_vu": "2026-12-20"
   },
   {
    "cle": "portail-3420",
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-18"
+   "dernier_vu": "2026-12-20"
   },
   {
    "cle": "portail-3399",
    "texte": "واضع برامج",
    "organisme": "بلدية المعمورة",
    "premier_vu": "2026-12-02",
-   "dernier_vu": "2026-12-18"
+   "dernier_vu": "2026-12-20"
+  },
+  {
+   "cle": "portail-1087",
+   "texte": "جنـــــــــــــــــــــــــــــان",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
+  },
+  {
+   "cle": "portail-1085",
+   "texte": "بنـــــــــــــــــــــــــــــــاء",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
+  },
+  {
+   "cle": "portail-1083",
+   "texte": "حـــــــــــــــــــــــداد",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
+  },
+  {
+   "cle": "portail-1080",
+   "texte": "مــطاطــي",
+   "organisme": "بلدية سوسة",
+   "premier_vu": "2026-12-20",
+   "dernier_vu": "2026-12-20"
   },
   {
    "cle": "portail-2543",
