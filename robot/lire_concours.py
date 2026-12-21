@@ -45,7 +45,7 @@ JOURS_PANNE = 2            # lecture suspecte avec une lecture réussie de moins
 
 # métiers : (slug, nom FR, nom AR, mots du grade). L'ordre compte : le premier qui correspond gagne.
 METIERS = [
-    ("ingenieur", "Ingénieurs", "المهندسون", r"مهندس"),
+    ("ingenieur", "Ingénieurs", "المهندسون", r"مهندس|معماري"),
     ("sante", "Santé", "الصحة", r"طبيب|ممرض|شبه طبي|صيدل|قابلة|تقني سام في الصحة|إسعاف"),
     ("enseignant", "Enseignement", "التعليم", r"أستاذ|استاذ|معلم|مدرس|منشط|مرب"),
     ("informatique", "Informatique", "الإعلامية", r"إعلامي|اعلامي|مبرمج|محلل|برمجي"),
