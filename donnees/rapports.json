@@ -464,10 +464,10 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-20",
+   "dernier_jour": "2026-12-21",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-20",
+    "au": "2026-12-21",
     "debut": "2026-12-01",
     "ouverts": {
      "n": 59,
@@ -632,7 +632,7 @@
      "n": 16,
      "postes": 29,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-26"
+     "jusqu_au": "2026-12-27"
     },
     "nouveaux": {
      "n": 35,
@@ -715,7 +715,7 @@
     },
     "2412": {
      "postes": 1,
-     "metier": "autre",
+     "metier": "ingenieur",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2025-10-17",
      "vu_le": "2026-11-21",
@@ -723,7 +723,7 @@
     },
     "2543": {
      "postes": 1,
-     "metier": "autre",
+     "metier": "ingenieur",
      "gouvernorat": "bizerte",
      "cloture_candidatures": "2025-11-07",
      "vu_le": "2026-11-21",
