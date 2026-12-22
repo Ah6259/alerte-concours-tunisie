@@ -1,12 +1,30 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "heure": "12:30",
  "pages": [
   {
    "nom": "concours-fr",
    "url": "https://www.emploi.nat.tn/fo/Fr/global.php?page=21",
    "code": 200,
-   "taille": 76445
+   "taille": 78678
+  },
+  {
+   "nom": "concours-fr-detail-3759",
+   "url": "https://www.emploi.nat.tn/fo/Fr/global.php?page=198&ref=3759",
+   "code": 200,
+   "taille": 76521
+  },
+  {
+   "nom": "concours-fr-detail-3758",
+   "url": "https://www.emploi.nat.tn/fo/Fr/global.php?page=198&ref=3758",
+   "code": 200,
+   "taille": 75089
+  },
+  {
+   "nom": "concours-fr-detail-3757",
+   "url": "https://www.emploi.nat.tn/fo/Fr/global.php?page=198&ref=3757",
+   "code": 200,
+   "taille": 72756
   },
   {
    "nom": "concours-fr-detail-3756",
@@ -33,16 +51,10 @@
    "taille": 72742
   },
   {
-   "nom": "concours-fr-detail-3752",
-   "url": "https://www.emploi.nat.tn/fo/Fr/global.php?page=198&ref=3752",
-   "code": 200,
-   "taille": 85864
-  },
-  {
    "nom": "accueil-fr",
    "url": "https://www.emploi.nat.tn/fo/Fr/global.php",
    "code": 200,
-   "taille": 106629
+   "taille": 108742
   }
  ]
 }
