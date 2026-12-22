@@ -870,7 +870,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   check(`plan du site : chaque adresse a sa date (${urls.length} adresses)`, urls.length > 10 && datesSm.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)));
   // LANGUES.LIENS (10/12/2026) : ce jour-là TOUTES les pages ont vraiment changé (lien vers l'autre langue, content-language) : une seule
   // date permise seulement si c'est un jour de changement général connu (le lendemain, les pages inchangées gardent cette date)
-  const CHANGEMENT_GENERAL = ["2026-12-10", "2026-12-17"];   // 17/12/2026 : clicvia-ds (§ 91) branché sur toutes les pages
+  const CHANGEMENT_GENERAL = ["2026-12-10", "2026-12-17", "2026-12-22"];   // 17/12 : clicvia-ds (§ 91) ; 22/12 : place de theme.js (§ 100) refaite par le robot sur toutes les pages
   check("plan du site : les dates ne sont pas toutes celles du jour, ni toutes identiques (date du dernier vrai changement)",
     (!datesSm.every(d => d === jour) && new Set(datesSm).size > 1) || (new Set(datesSm).size === 1 && CHANGEMENT_GENERAL.includes(datesSm[0])));
   const LMJ = existsSync(join(root, "donnees/lastmod.json")) ? JSON.parse(lire("donnees/lastmod.json")) : {};
