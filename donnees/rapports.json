@@ -464,28 +464,33 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-21",
+   "dernier_jour": "2026-12-22",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-21",
+    "au": "2026-12-22",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 59,
-     "postes": 191,
+     "n": 73,
+     "postes": 206,
      "sans_postes": 0
     },
     "national": {
-     "n": 18,
-     "postes": 21,
+     "n": 24,
+     "postes": 28,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 41,
-     "postes": 170,
+     "n": 49,
+     "postes": 178,
      "sans_postes": 0
     },
     "finances": 0,
     "gouvernorats": [
+     [
+      "tunis",
+      12,
+      12
+     ],
      [
       "nabeul",
       9,
@@ -498,8 +503,8 @@
      ],
      [
       "ben-arous",
-      8,
-      19
+      6,
+      17
      ],
      [
       "mahdia",
@@ -515,11 +520,6 @@
       "bizerte",
       2,
       3
-     ],
-     [
-      "tunis",
-      2,
-      2
      ],
      [
       "gabes",
@@ -539,24 +539,24 @@
     ],
     "metiers": [
      [
+      "technicien",
+      17,
+      26
+     ],
+     [
+      "ouvrier",
+      16,
+      37
+     ],
+     [
       "administratif",
       15,
       66
      ],
      [
-      "ouvrier",
-      12,
-      32
-     ],
-     [
       "ingenieur",
-      11,
-      13
-     ],
-     [
-      "technicien",
-      10,
-      19
+      13,
+      15
      ],
      [
       "chauffeur",
@@ -569,6 +569,11 @@
       3
      ],
      [
+      "finance",
+      2,
+      2
+     ],
+     [
       "sante",
       2,
       2
@@ -577,25 +582,20 @@
       "informatique",
       1,
       2
-     ],
-     [
-      "finance",
-      1,
-      1
      ]
     ],
     "organismes": [
+     [
+      "الاكاديمية الدبلوماسية الدولية بتونس",
+      10,
+      10,
+      "tunis"
+     ],
      [
       "بلدية صفاقس",
       8,
       57,
       "sfax"
-     ],
-     [
-      "بلدية بن عروس",
-      7,
-      18,
-      "ben-arous"
      ],
      [
       "الشركة الجهوية للنقل لولاية نابل",
@@ -604,10 +604,22 @@
       "nabeul"
      ],
      [
+      "المتحف الوطني للفن الحديث و المعاصر",
+      6,
+      7,
+      "national"
+     ],
+     [
       "الديوان الوطني للصناعات التقليدية",
       6,
       6,
       "national"
+     ],
+     [
+      "بلدية بن عروس",
+      5,
+      16,
+      "ben-arous"
      ],
      [
       "بلدية الجم",
@@ -629,28 +641,28 @@
      ]
     ],
     "semaine": {
-     "n": 16,
-     "postes": 29,
+     "n": 18,
+     "postes": 31,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-27"
+     "jusqu_au": "2026-12-28"
     },
     "nouveaux": {
-     "n": 35,
-     "postes": 103,
+     "n": 51,
+     "postes": 120,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
+      "technicien",
+      15
+     ],
+     [
       "ouvrier",
-      10
+      14
      ],
      [
       "administratif",
-      8
-     ],
-     [
-      "technicien",
-      8
+      10
      ],
      [
       "chauffeur",
@@ -661,17 +673,17 @@
       3
      ],
      [
-      "finance",
-      1
+      "ingenieur",
+      3
      ],
      [
-      "ingenieur",
-      1
+      "finance",
+      2
      ]
     ],
     "clos": {
-     "n": 35,
-     "postes": 110,
+     "n": 37,
+     "postes": 112,
      "sans_postes": 0
     },
     "resultats": {
@@ -679,11 +691,11 @@
      "final": 0
     },
     "avis": {
-     "n": 16,
+     "n": 18,
      "types": {
-      "nouveau": 6,
+      "nouveau": 7,
+      "resultats": 8,
       "candidatures": 2,
-      "resultats": 7,
       "autre": 1
      }
     }
@@ -1791,6 +1803,158 @@
      "gouvernorat": "sousse",
      "cloture_candidatures": "2021-06-07",
      "vu_le": "2026-12-20",
+     "publies": []
+    },
+    "161": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2017-11-30",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "168": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2017-12-12",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "319": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "sfax",
+     "cloture_candidatures": "2019-01-17",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3432": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3433": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3434": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3435": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3436": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3437": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3438": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3439": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3440": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3441": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-15",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3442": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3443": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3444": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3445": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3446": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
+     "publies": []
+    },
+    "3447": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-21",
+     "vu_le": "2026-12-22",
      "publies": []
     }
    }
