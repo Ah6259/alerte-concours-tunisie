@@ -691,10 +691,10 @@
      "final": 0
     },
     "avis": {
-     "n": 18,
+     "n": 19,
      "types": {
+      "resultats": 9,
       "nouveau": 7,
-      "resultats": 8,
       "candidatures": 2,
       "autre": 1
      }
