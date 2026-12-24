@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "explication": "Éléments lus par le robot mais rangés dans aucune catégorie (gardés 120 jours) : une routine y cherche les thèmes qui reviennent (règle commune § 40).",
  "nombre": 46,
  "elements": [
@@ -8,21 +8,21 @@
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-23"
+   "dernier_vu": "2026-12-24"
   },
   {
    "cle": "portail-3420",
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-23"
+   "dernier_vu": "2026-12-24"
   },
   {
    "cle": "portail-3399",
    "texte": "واضع برامج",
    "organisme": "بلدية المعمورة",
    "premier_vu": "2026-12-02",
-   "dernier_vu": "2026-12-23"
+   "dernier_vu": "2026-12-24"
   },
   {
    "cle": "portail-662",
