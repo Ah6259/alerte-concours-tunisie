@@ -666,7 +666,7 @@ def encadre_alertes(racine, texte_fr, texte_ar, params, clic, rappel=""):
     prix = L(f"Alertes + Suivi sur Telegram : {ABO['prix_3mois']}\u00a0DT / 3\u00a0mois ou {ABO['prix_an']}\u00a0DT / an.",
              f"التنبيهات + المتابعة على تيليغرام: {ISO(ABO['prix_3mois'])} دينار / {ISO(3)} أشهر أو {ISO(ABO['prix_an'])} دينار / سنة.")
     return (f'<!--encadre-alertes--><section class="carte encadre-alertes" id="encadre-alertes">'
-            f'<p class="encadre-texte">🔔 {L(texte_fr, texte_ar)}</p>'
+            f'<p class="encadre-texte"><span class="cloche-vibre" aria-hidden="true">🔔</span> {L(texte_fr, texte_ar)}</p>'
             f'<p class="encadre-boutons"><a class="btn" id="encadre-btn" href="{racine}{E(params)}" data-clic="{clic}">{L("Recevoir ces alertes", "تلقَّ هذه التنبيهات")}</a></p>'
             f'<p class="encadre-prix">{prix}</p>{rappel}</section><!--/encadre-alertes-->')
 

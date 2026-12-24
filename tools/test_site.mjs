@@ -1103,5 +1103,15 @@ for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   const mod = jn(root, "..", "..", "outils communs", "design-system", "clicvia-ds.css");
   if (ex(mod)) check("clicvia-ds (§ 91) : copie identique au module de projets-ahmed (sinon : python \"outils communs/design-system/synchroniser.py\")",
     rf(mod).equals(rf(jn(root, "assets/clicvia-ds/clicvia-ds.css")))); }
+// § 19 : toute cloche d'alerte BOUGE en continu (Ahmed, 16/10/2026, rappelé le 24/12), immobile seulement avec « réduire les animations »
+{
+  const css = lire("assets/style.css"), fixes = [];
+  const voir = (d) => { for (const e of readdirSync(join(root, d), { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!/^(\.git|node_modules|tools|robot|donnees|assets)$/.test(e.name)) voir(join(d, e.name)); }
+    else if (e.name === "index.html" && /(?<!<span class="cloche-vibre" aria-hidden="true">)🔔/u.test(lire(join(d, e.name)))) fixes.push(join(d, e.name)); } };
+  voir(".");
+  check(`cloche d'alerte : elle bouge sur toutes les pages (§ 19) ${fixes.slice(0, 3).join(" ")}`, !fixes.length && /\.cloche-vibre\{[^}]*animation:cloche-secoue[^}]*infinite/.test(css)
+    && /prefers-reduced-motion:reduce\)\{\.cloche-vibre\{animation:none/.test(css));
+}
 console.log(`\n${ok}/${ok + ko} vérifications réussies` + (ko ? ` — ${ko} ÉCHEC(S) : ne pas publier.` : " — tout est bon."));
 process.exit(ko ? 1 : 0);
