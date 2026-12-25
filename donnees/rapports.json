@@ -470,8 +470,8 @@
     "au": "2026-12-25",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 69,
-     "postes": 200,
+     "n": 70,
+     "postes": 201,
      "sans_postes": 0
     },
     "national": {
@@ -480,8 +480,8 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 50,
-     "postes": 179,
+     "n": 51,
+     "postes": 180,
      "sans_postes": 0
     },
     "finances": 0,
@@ -493,8 +493,8 @@
      ],
      [
       "nabeul",
-      10,
-      69
+      11,
+      70
      ],
      [
       "sfax",
@@ -545,8 +545,8 @@
      ],
      [
       "administratif",
-      15,
-      65
+      16,
+      66
      ],
      [
       "ouvrier",
@@ -632,6 +632,12 @@
       3,
       4,
       "national"
+     ],
+     [
+      "بلديــة الصمعة",
+      3,
+      3,
+      "nabeul"
      ]
     ],
     "semaine": {
@@ -641,8 +647,8 @@
      "jusqu_au": "2026-12-31"
     },
     "nouveaux": {
-     "n": 52,
-     "postes": 121,
+     "n": 53,
+     "postes": 122,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
@@ -656,7 +662,7 @@
      ],
      [
       "administratif",
-      11
+      12
      ],
      [
       "chauffeur",
@@ -1956,6 +1962,14 @@
      "metier": "administratif",
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2027-01-22",
+     "vu_le": "2026-12-25",
+     "publies": []
+    },
+    "3449": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2027-01-23",
      "vu_le": "2026-12-25",
      "publies": []
     }
