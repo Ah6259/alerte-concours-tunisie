@@ -464,37 +464,37 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-25",
+   "dernier_jour": "2026-12-26",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-25",
+    "au": "2026-12-26",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 70,
-     "postes": 201,
+     "n": 62,
+     "postes": 183,
      "sans_postes": 0
     },
     "national": {
-     "n": 19,
-     "postes": 21,
+     "n": 20,
+     "postes": 23,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 51,
-     "postes": 180,
+     "n": 42,
+     "postes": 160,
      "sans_postes": 0
     },
     "finances": 0,
     "gouvernorats": [
      [
-      "tunis",
-      12,
-      12
-     ],
-     [
       "nabeul",
       11,
       70
+     ],
+     [
+      "tunis",
+      10,
+      10
      ],
      [
       "sfax",
@@ -502,24 +502,24 @@
       57
      ],
      [
-      "ben-arous",
-      6,
-      17
-     ],
-     [
       "mahdia",
       5,
       11
      ],
      [
-      "sousse",
-      4,
-      5
-     ],
-     [
       "bizerte",
       2,
       3
+     ],
+     [
+      "sousse",
+      2,
+      3
+     ],
+     [
+      "ben-arous",
+      2,
+      2
      ],
      [
       "gabes",
@@ -530,11 +530,6 @@
       "gafsa",
       1,
       2
-     ],
-     [
-      "manouba",
-      1,
-      1
      ]
     ],
     "metiers": [
@@ -544,19 +539,19 @@
       26
      ],
      [
-      "administratif",
-      16,
-      66
-     ],
-     [
       "ouvrier",
-      14,
-      34
+      15,
+      36
      ],
      [
       "ingenieur",
-      12,
-      14
+      11,
+      13
+     ],
+     [
+      "administratif",
+      8,
+      47
      ],
      [
       "chauffeur",
@@ -616,12 +611,6 @@
       "national"
      ],
      [
-      "بلدية بن عروس",
-      5,
-      16,
-      "ben-arous"
-     ],
-     [
       "بلدية الجم",
       5,
       11,
@@ -641,24 +630,24 @@
      ]
     ],
     "semaine": {
-     "n": 36,
-     "postes": 107,
+     "n": 27,
+     "postes": 87,
      "sans_postes": 0,
-     "jusqu_au": "2026-12-31"
+     "jusqu_au": "2027-01-01"
     },
     "nouveaux": {
-     "n": 53,
-     "postes": 122,
+     "n": 54,
+     "postes": 124,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
-      "technicien",
+      "ouvrier",
       15
      ],
      [
-      "ouvrier",
-      14
+      "technicien",
+      15
      ],
      [
       "administratif",
@@ -682,8 +671,8 @@
      ]
     ],
     "clos": {
-     "n": 42,
-     "postes": 119,
+     "n": 51,
+     "postes": 139,
      "sans_postes": 0
     },
     "resultats": {
@@ -1971,6 +1960,14 @@
      "gouvernorat": "nabeul",
      "cloture_candidatures": "2027-01-23",
      "vu_le": "2026-12-25",
+     "publies": []
+    },
+    "3450": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-26",
      "publies": []
     }
    }
