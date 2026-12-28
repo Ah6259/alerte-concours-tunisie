@@ -470,8 +470,8 @@
     "au": "2026-12-28",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 62,
-     "postes": 183,
+     "n": 65,
+     "postes": 186,
      "sans_postes": 0
     },
     "national": {
@@ -480,21 +480,21 @@
      "sans_postes": 0
     },
     "locaux": {
-     "n": 42,
-     "postes": 160,
+     "n": 45,
+     "postes": 163,
      "sans_postes": 0
     },
     "finances": 0,
     "gouvernorats": [
      [
+      "tunis",
+      13,
+      13
+     ],
+     [
       "nabeul",
       11,
       70
-     ],
-     [
-      "tunis",
-      10,
-      10
      ],
      [
       "sfax",
@@ -540,8 +540,8 @@
      ],
      [
       "ouvrier",
-      15,
-      36
+      16,
+      37
      ],
      [
       "ingenieur",
@@ -550,8 +550,8 @@
      ],
      [
       "administratif",
-      8,
-      47
+      9,
+      48
      ],
      [
       "chauffeur",
@@ -565,8 +565,8 @@
      ],
      [
       "finance",
-      2,
-      2
+      3,
+      3
      ],
      [
       "sante",
@@ -627,6 +627,12 @@
       3,
       3,
       "nabeul"
+     ],
+     [
+      "مدينة العلوم بتونس",
+      3,
+      3,
+      "tunis"
      ]
     ],
     "semaine": {
@@ -636,14 +642,14 @@
      "jusqu_au": "2027-01-03"
     },
     "nouveaux": {
-     "n": 54,
-     "postes": 124,
+     "n": 57,
+     "postes": 127,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "ouvrier",
-      15
+      16
      ],
      [
       "technicien",
@@ -651,7 +657,7 @@
      ],
      [
       "administratif",
-      12
+      13
      ],
      [
       "chauffeur",
@@ -662,12 +668,12 @@
       3
      ],
      [
-      "ingenieur",
+      "finance",
       3
      ],
      [
-      "finance",
-      2
+      "ingenieur",
+      3
      ]
     ],
     "clos": {
@@ -1968,6 +1974,30 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2027-01-29",
      "vu_le": "2026-12-26",
+     "publies": []
+    },
+    "3451": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-28",
+     "publies": []
+    },
+    "3452": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-28",
+     "publies": []
+    },
+    "3453": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-28",
      "publies": []
     }
    }
