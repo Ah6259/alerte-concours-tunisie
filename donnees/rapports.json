@@ -464,32 +464,32 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-28",
+   "dernier_jour": "2026-12-29",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-28",
+    "au": "2026-12-29",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 65,
-     "postes": 186,
+     "n": 69,
+     "postes": 193,
      "sans_postes": 0
     },
     "national": {
-     "n": 20,
-     "postes": 23,
+     "n": 19,
+     "postes": 22,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 45,
-     "postes": 163,
+     "n": 50,
+     "postes": 171,
      "sans_postes": 0
     },
     "finances": 0,
     "gouvernorats": [
      [
       "tunis",
-      13,
-      13
+      19,
+      19
      ],
      [
       "nabeul",
@@ -508,18 +508,8 @@
      ],
      [
       "bizerte",
-      2,
-      3
-     ],
-     [
-      "sousse",
-      2,
-      3
-     ],
-     [
-      "ben-arous",
-      2,
-      2
+      4,
+      8
      ],
      [
       "gabes",
@@ -530,28 +520,38 @@
       "gafsa",
       1,
       2
+     ],
+     [
+      "sousse",
+      1,
+      2
      ]
     ],
     "metiers": [
      [
-      "technicien",
-      17,
-      26
-     ],
-     [
       "ouvrier",
-      16,
-      37
+      18,
+      40
      ],
      [
-      "ingenieur",
-      11,
-      13
+      "technicien",
+      16,
+      25
      ],
      [
       "administratif",
-      9,
-      48
+      11,
+      50
+     ],
+     [
+      "ingenieur",
+      10,
+      14
+     ],
+     [
+      "finance",
+      5,
+      5
      ],
      [
       "chauffeur",
@@ -564,19 +564,14 @@
       3
      ],
      [
-      "finance",
-      3,
+      "informatique",
+      2,
       3
      ],
      [
       "sante",
-      2,
-      2
-     ],
-     [
-      "informatique",
       1,
-      2
+      1
      ]
     ],
     "organismes": [
@@ -611,6 +606,12 @@
       "national"
      ],
      [
+      "مركز تونس الدولي للاقتصاد الثقافي الرقمي",
+      6,
+      6,
+      "tunis"
+     ],
+     [
       "بلدية الجم",
       5,
       11,
@@ -636,31 +637,39 @@
      ]
     ],
     "semaine": {
-     "n": 27,
-     "postes": 87,
+     "n": 23,
+     "postes": 83,
      "sans_postes": 0,
-     "jusqu_au": "2027-01-03"
+     "jusqu_au": "2027-01-04"
     },
     "nouveaux": {
-     "n": 57,
-     "postes": 127,
+     "n": 65,
+     "postes": 138,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "ouvrier",
-      16
+      18
+     ],
+     [
+      "administratif",
+      15
      ],
      [
       "technicien",
       15
      ],
      [
-      "administratif",
-      13
+      "finance",
+      5
      ],
      [
       "chauffeur",
+      4
+     ],
+     [
+      "ingenieur",
       4
      ],
      [
@@ -668,17 +677,13 @@
       3
      ],
      [
-      "finance",
-      3
-     ],
-     [
-      "ingenieur",
-      3
+      "informatique",
+      1
      ]
     ],
     "clos": {
-     "n": 51,
-     "postes": 139,
+     "n": 55,
+     "postes": 143,
      "sans_postes": 0
     },
     "resultats": {
@@ -686,11 +691,11 @@
      "final": 0
     },
     "avis": {
-     "n": 21,
+     "n": 22,
      "types": {
+      "candidatures": 3,
       "nouveau": 8,
       "resultats": 10,
-      "candidatures": 2,
       "autre": 1
      }
     }
@@ -1998,6 +2003,70 @@
      "gouvernorat": "tunis",
      "cloture_candidatures": "2027-01-28",
      "vu_le": "2026-12-28",
+     "publies": []
+    },
+    "3460": {
+     "postes": 3,
+     "metier": "ingenieur",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-19",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3461": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-19",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3454": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3455": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3456": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3457": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3458": {
+     "postes": 1,
+     "metier": "informatique",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3459": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "tunis",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-29",
      "publies": []
     }
    }
