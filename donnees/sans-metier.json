@@ -1,8 +1,15 @@
 {
  "maj": "2026-12-29",
  "explication": "Éléments lus par le robot mais rangés dans aucune catégorie (gardés 120 jours) : une routine y cherche les thèmes qui reviennent (règle commune § 40).",
- "nombre": 46,
+ "nombre": 49,
  "elements": [
+  {
+   "cle": "portail-3470",
+   "texte": "ممرّض",
+   "organisme": "الخطوط الجوية التونسية",
+   "premier_vu": "2026-12-29",
+   "dernier_vu": "2026-12-29"
+  },
   {
    "cle": "portail-3421",
    "texte": "محرر",
@@ -22,6 +29,20 @@
    "texte": "واضع برامج",
    "organisme": "بلدية المعمورة",
    "premier_vu": "2026-12-02",
+   "dernier_vu": "2026-12-29"
+  },
+  {
+   "cle": "portail-1754",
+   "texte": "ضباط إصلاح",
+   "organisme": "الهيئة العامة للسجون و الإصلاح",
+   "premier_vu": "2026-12-29",
+   "dernier_vu": "2026-12-29"
+  },
+  {
+   "cle": "portail-1630",
+   "texte": "إداري سامي",
+   "organisme": "الديوان الوطني للمناجم",
+   "premier_vu": "2026-12-29",
    "dernier_vu": "2026-12-29"
   },
   {
