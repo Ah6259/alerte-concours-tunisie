@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: python tools/test_moteur_commun.py   # 30/12/2026 : fichiers du moteur commun d'alertes = copies exactes du module (projets-ahmed)
       - run: python tools/test_robot.py
         env: { PYTHONIOENCODING: utf-8 }
       - uses: actions/setup-node@v4
