@@ -208,7 +208,7 @@ const man = JSON.parse(lire("manifest.webmanifest"));
 check("manifeste : id propre au site, icônes présentes", man.id === "/" && man.icons.every(i => existsSync(join(root, i.src))));
 check("image d'aperçu WhatsApp et icônes", existsSync(join(root, "assets/og-image-v2.jpg")) && statSync(join(root, "assets/og-image-v2.jpg")).size < 250 * 1024 && lire("index.html").includes("assets/og-image-v2.jpg") && lire("index.html").includes('og:image:type" content="image/jpeg"')
   && existsSync(join(root, "assets/apple-touch-icon.png")) && existsSync(join(root, "favicon.ico")) && existsSync(join(root, "assets/logo.svg")));
-check("service worker propre au site", /const PREFIXE = "alerte-concours-tunisie-"/.test(lire("sw.js")) && lire("assets/page.js").includes('register(BASE_SITE + "sw.js"'));
+check("service worker propre au site", /const PREFIXE = "alerte-concours-tunisie-"/.test(lire("sw.js")) && (lire("assets/page.js") + lire("assets/moteur-commun.js")).includes('register(BASE_SITE + "sw.js"'));
 // jamais le nom d'un site concurrent dans le dépôt public (noms écrits à l'envers ici)
 const interdits = ["moc.einisutsruocnoc", "nt.sruocnoceinisut"].map(x => [...x].reverse().join(""));
 const tous = []; (function parcourir(d) { for (const f of readdirSync(d)) { const c = join(d, f); if (f === "node_modules" || f === ".git") continue; statSync(c).isDirectory() ? parcourir(c) : /\.(html|js|mjs|py|md|json|txt|xml|css)$/.test(f) && tous.push(c); } })(root);
@@ -221,7 +221,7 @@ if (JSDOM) {
   const html = acc.replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, "");
   const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://concours.clicvia.com/?jour=" + D.lu_le, pretendToBeVisual: true });
   const w = dom.window; w.localStorage.setItem("langue", "fr");
-  for (const js of ["assets/page.js", "assets/son.js", "assets/app.js"]) w.eval(lire(js));
+  for (const js of ["assets/page.js", "assets/moteur-commun.js", "assets/son.js", "assets/app.js"]) w.eval(lire(js));
   w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
   await new Promise(r => setTimeout(r, 30));
   const d = w.document, ouvertes = () => [...d.querySelectorAll("#liste .ao")].filter(c => c.dataset.ok === "1");
@@ -369,7 +369,7 @@ if (JSDOM) {
   const w = dom.window, d = w.document;
   const emails = [];   // demandes au service d'e-mail automatique (A.17), gardées à part des envois Formspree
   w.fetch = (url, o) => { if (/api-email\.clicvia\.com/.test(url)) emails.push([url, o]); else envois.push([url, o.body]); return Promise.resolve({ ok: true }); };
-  w.eval(lire("assets/page.js")); w.eval(PASS_JS);
+  w.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); w.eval(PASS_JS);
   d.dispatchEvent(new w.Event("DOMContentLoaded"));
   const f = d.getElementById("abo-form"), caseG = v => d.querySelector(`#abo-gouv input[value="${v}"]`);
   const soumettre = async () => { f.dispatchEvent(new w.Event("submit", { cancelable: true })); await new Promise(r => setTimeout(r, 20)); };
@@ -440,7 +440,7 @@ if (JSDOM) {
   // retour sur la page (nouvelle fenêtre, même mémoire) : bandeau « commande en attente » à la place du formulaire
   const revenir = (page, url, valeur) => { const dd = new JSDOM(page, { runScripts: "outside-only", url, pretendToBeVisual: true });
     if (valeur) dd.window.localStorage.setItem("pass-commande", valeur); dd.window.fetch = () => Promise.resolve({ ok: true });
-    dd.window.eval(lire("assets/page.js")); dd.window.eval(PASS_JS); dd.window.document.dispatchEvent(new dd.window.Event("DOMContentLoaded")); return dd.window; };
+    dd.window.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); dd.window.eval(PASS_JS); dd.window.document.dispatchEvent(new dd.window.Event("DOMContentLoaded")); return dd.window; };
   { const w2 = revenir(al, "https://concours.clicvia.com/alertes/", memo), d2 = w2.document, at = d2.getElementById("abo-attente");
     check("retour sur la page (FR) : bandeau « Votre commande en attente : code … — 3 mois » + 3 étapes du paiement (motif = code) + WhatsApp avec le code + « Ouvrir Telegram » (même lien), formulaire caché",
       !at.hidden && d2.getElementById("abo-form").hidden && /Votre commande en attente :/.test(at.textContent) && at.querySelector("[data-code]").textContent === code
@@ -460,7 +460,7 @@ if (JSDOM) {
     const dA = new JSDOM(alAr, { runScripts: "outside-only", url: "https://concours.clicvia.com/ar/alertes/", pretendToBeVisual: true }), wA = dA.window, D2 = wA.document;
     const emAr = [];
     wA.fetch = (url, o) => { if (/api-email\.clicvia\.com/.test(url)) emAr.push(JSON.parse(o.body)); else envAr.push(o.body); return Promise.resolve({ ok: true }); };
-    wA.eval(lire("assets/page.js")); wA.eval(PASS_JS); D2.dispatchEvent(new wA.Event("DOMContentLoaded"));
+    wA.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); wA.eval(PASS_JS); D2.dispatchEvent(new wA.Event("DOMContentLoaded"));
     const fA = D2.getElementById("abo-form");
     { const cacheA = D2.querySelector('label[for="abo-email"] [data-email-auto]');
       fA.querySelector('[name="nom"]').value = "اختبار"; fA.querySelector('[name="telephone"]').value = "24321390";
@@ -505,7 +505,7 @@ check("Votre avis : e-mail obligatoire (required, « obligatoire ») et confirma
     && h.includes('"@type": "BreadcrumbList"') && h.includes('id="methode"') && h.includes('id="citer"'))(lire(`rapports/${m}/index.html`))));
   check("rapports : rapports/ et le DERNIER mois dans le plan du site (réduit, VIS.3) avec la date de leurs chiffres", sm.includes("<loc>https://concours.clicvia.com/rapports/</loc>")
     && sm.includes(`<loc>https://concours.clicvia.com/rapports/${mois[mois.length - 1]}/</loc><lastmod>${H[mois[mois.length - 1]].dernier_jour}</lastmod>`));   // VIS.3 : dernier mois seul
-  check("rapports : lien dans le pied de page (toutes les pages) et sur l'accueil", lire("assets/page.js").includes('href="${site}rapports/"') && acc.includes('href="rapports/"'));
+  check("rapports : lien dans le pied de page (toutes les pages) et sur l'accueil", (lire("assets/page.js") + lire("assets/moteur-commun.js")).includes('href="${site}rapports/"') && acc.includes('href="rapports/"'));
   check("rapports : 1er mois = « Premier rapport » sans évolution ; mois suivants = évolution", mois.every((m, i) => (h => i === 0 ? h.includes("Premier rapport") && !h.includes('id="evolution"')
     : h.includes('id="evolution"') && !h.includes("Premier rapport"))(lire(`rapports/${m}/index.html`))));
   check("rapports : un mois fini dit « figés » avec sa dernière date ; seul le dernier mois peut être en cours", mois.every((m, i) => (h => H[m].fini
@@ -564,7 +564,7 @@ check("Votre avis : e-mail obligatoire (required, « obligatoire ») et confirma
         && meta("og:type") === "article");
     }
   }
-  const pj = lire("assets/page.js"), css = lire("assets/style.css");
+  const pj = (lire("assets/page.js") + lire("assets/moteur-commun.js")), css = lire("assets/style.css");
   check("rapports : code du bouton dans page.js (écouteur, navigator.share, copie, message « Lien copié », window.prompt, GoatCounter)", pj.includes('closest("button[data-partage-rapport]")')
     && pj.includes("navigator.share({ title: titre, text: texte, url: url })") && pj.includes("navigator.clipboard.writeText(texte + \" \" + url)") && pj.includes("Lien copié ✓ — collez-le où vous voulez")
     && pj.includes("window.prompt(") && /goatcounter\.count\(\{ path: "partage"/.test(pj) && pj.indexOf("data-partage-rapport") < pj.indexOf(">>> vidéo de présentation"));
@@ -579,7 +579,7 @@ check("Votre avis : e-mail obligatoire (required, « obligatoire ») et confirma
       if (clip) Object.defineProperty(w.navigator, "clipboard", { value: { writeText: t => { journal.clip = t; return Promise.resolve(); } }, configurable: true });
       w.prompt = (a, b) => { journal.prompt = b; return null; };
       w.goatcounter = { count: o => { journal.compte = o; } };
-      w.eval(lire("assets/page.js")); w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+      w.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
       const b = w.document.querySelectorAll("button[data-partage-rapport]")[1];
       b.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
       await new Promise(r => setTimeout(r, 30));
@@ -659,7 +659,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
       const dom = new JSDOM(lire(f).replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://concours.clicvia.com/" + f.replace(/index\.html$/, "") + q, pretendToBeVisual: true });
       const w = dom.window; w.allerVers = () => {}; w.fetch = () => Promise.resolve({ ok: true });
       w.addEventListener("error", e => erreurs.push(e.message));
-      try { w.eval(lire("assets/page.js")); w.eval(PASS_JS); w.document.dispatchEvent(new w.Event("DOMContentLoaded")); } catch (e) { erreurs.push(String(e)); }
+      try { w.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); w.eval(PASS_JS); w.document.dispatchEvent(new w.Event("DOMContentLoaded")); } catch (e) { erreurs.push(String(e)); }
       const d = w.document, coches = n => [...d.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
       return { m: coches("metiers"), g: coches("gouvernorats"), s: d.querySelector('[name="suivis"]').value, info: !d.getElementById("abo-repris").hidden, erreurs };
     };
@@ -705,7 +705,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
       const dom = new JSDOM(lire(f).replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://concours.clicvia.com/" + f.replace(/index\.html$/, ""), pretendToBeVisual: true });
       const w = dom.window, comptes = [], erreurs = []; w.allerVers = () => {};
       w.addEventListener("error", e => erreurs.push(e.message));
-      w.eval(lire("assets/page.js"));
+      w.eval((lire("assets/page.js") + lire("assets/moteur-commun.js")));
       if (avecGc) w.goatcounter.count = o => comptes.push(o);
       w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
       const a = w.document.getElementById(ident);
@@ -724,7 +724,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
     // « Me rappeler la date limite » caché selon la date du VISITEUR (page vue plus tard que sa construction)
     const date = n => { const x = new Date(Date.now() + n * 864e5); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
     const vu = n => { const dom = new JSDOM(`<!doctype html><html lang="fr" data-langue-fixe="fr"><body><p class="encadre-rappel" data-rappel-limite="${date(n)}"><a href="#">x</a></p></body></html>`, { runScripts: "outside-only", url: "https://concours.clicvia.com/concours/1/", pretendToBeVisual: true });
-      dom.window.allerVers = () => {}; dom.window.eval(lire("assets/page.js")); dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
+      dom.window.allerVers = () => {}; dom.window.eval((lire("assets/page.js") + lire("assets/moteur-commun.js"))); dom.window.document.dispatchEvent(new dom.window.Event("DOMContentLoaded"));
       return !dom.window.document.querySelector(".encadre-rappel").hidden; };
     check("« Me rappeler la date limite » : caché chez le visiteur quand la date limite est à 3 jours ou moins, visible à 10 jours", !vu(2) && !vu(3) && vu(10));
   }
@@ -740,7 +740,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   let nLiens = 0;
   for (const f of htmls) for (const m of lire(f).matchAll(RE_LIEN)) { nLiens++; if (!/\bdata-clic=["'][a-z-]+["']/.test(m[0])) sansClic.push(f + " : " + m[0].slice(0, 90)); }
   check(`chaque lien vers alertes/ porte data-clic (${nLiens} liens dans ${htmls.length} pages, anciennes fiches comprises, FR + ar/)` + (sansClic.length ? " — " + sansClic.slice(0, 3).join(" | ") : ""), nLiens > 100 && !sansClic.length);
-  const pj = lire("assets/page.js"), lienJs = [...pj.matchAll(/<a\b[^>]*href="\$\{site\}alertes\/"[^>]*>/g)].map(m => m[0]);
+  const pj = (lire("assets/page.js") + lire("assets/moteur-commun.js")), lienJs = [...pj.matchAll(/<a\b[^>]*href="\$\{site\}alertes\/"[^>]*>/g)].map(m => m[0]);
   check("assets/page.js : bouton « Alertes » du haut et lien du pied de page comptés (alertes-barre, alertes-pied)",
     lienJs.length === 2 && lienJs.every(x => /data-clic="[a-z-]+"/.test(x)) && /data-clic="alertes-barre"/.test(pj) && /data-clic="alertes-pied"/.test(pj));
   const bouton = f => (lire(f).match(/id="btn-alertes"[^>]*data-clic="([a-z-]+)"/) || [])[1];
@@ -755,7 +755,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
       const dom = new JSDOM(lire(f).replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, ""), { runScripts: "outside-only", url: "https://concours.clicvia.com/" + f.replace(/index\.html$/, ""), pretendToBeVisual: true });
       const w = dom.window, comptes = [], erreurs = []; w.allerVers = () => {};
       w.addEventListener("error", e => erreurs.push(e.message));
-      w.eval(lire("assets/page.js"));
+      w.eval((lire("assets/page.js") + lire("assets/moteur-commun.js")));
       if (avecGc) w.goatcounter.count = o => comptes.push(o);
       w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
       const a = w.document.querySelector(sel);
@@ -776,7 +776,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
 }
 // 25/10/2026 (RÈGLE d'Ahmed : « la page Comment fonctionne le site doit être mise à jour chaque fois qu'on modifie le site », règle commune § 44) :
 // chaque fonction visible du site (repère dans les pages ou le code) doit être expliquée dans a-propos/ ; nouvelle fonction = une ligne ici + la page
-{ const ap = lire("a-propos/index.html"), acc2 = lire("index.html"), js = lire("assets/app.js") + lire("assets/page.js");
+{ const ap = lire("a-propos/index.html"), acc2 = lire("index.html"), js = lire("assets/app.js") + (lire("assets/page.js") + lire("assets/moteur-commun.js"));
   const FONCTIONS = [
     ["liste courte (5 concours, une actualité ; 30/12/2026)", /id="par-choix"/.test(acc2) && /data-court="1"/.test(acc2), /Liste courte<\/b>/],
     ["e-mail de confirmation automatique (A.17, 25/11/2026)", EMAIL_AUTO_OK, /E-mail de confirmation/],
@@ -795,9 +795,9 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
     ["guide d'inscription", existsSync(join(root, "guide-inscription/index.html")), /Guide d'inscription|Guide d&#x27;inscription|Guide d’inscription/],
     ["rapports du mois", existsSync(join(root, "rapports/index.html")), /Rapports du mois/],
     ["encadré « Ne ratez plus un concours » vers les alertes (fiches, métiers, gouvernorats)", /id="encadre-alertes"/.test(lire("metier/ouvrier/index.html") + lire("gouvernorat/sousse/index.html")), /« Ne ratez plus un concours »<\/b>[\s\S]*déjà cochés/],
-    ["bouton « Me rappeler la date limite » (suivi + rappel 3 jours avant, avec les alertes)", /data-rappel-limite/.test(lire("assets/page.js")), /« Me rappeler la date limite »<\/b>[\s\S]*concours à suivre[\s\S]*3.jours avant la date limite/],
-    ["clics vers les alertes comptés (GoatCounter, sans savoir qui)", /clic\//.test(lire("assets/page.js")), /clics sur les boutons qui mènent aux alertes/],
-    ["tous les liens vers les alertes comptés, avec leur endroit (28/11/2026, § 71.2)", /data-clic="alertes-pied"/.test(lire("assets/page.js")), /tous les liens vers la page Alertes[\s\S]*gros bouton doré[\s\S]*pied de page[\s\S]*avec l'endroit du clic/],
+    ["bouton « Me rappeler la date limite » (suivi + rappel 3 jours avant, avec les alertes)", /data-rappel-limite/.test((lire("assets/page.js") + lire("assets/moteur-commun.js"))), /« Me rappeler la date limite »<\/b>[\s\S]*concours à suivre[\s\S]*3.jours avant la date limite/],
+    ["clics vers les alertes comptés (GoatCounter, sans savoir qui)", /clic\//.test((lire("assets/page.js") + lire("assets/moteur-commun.js"))), /clics sur les boutons qui mènent aux alertes/],
+    ["tous les liens vers les alertes comptés, avec leur endroit (28/11/2026, § 71.2)", /data-clic="alertes-pied"/.test((lire("assets/page.js") + lire("assets/moteur-commun.js"))), /tous les liens vers la page Alertes[\s\S]*gros bouton doré[\s\S]*pied de page[\s\S]*avec l'endroit du clic/],
     ["alertes Telegram payantes (Alertes + Suivi)", existsSync(join(root, "alertes/index.html")), /Payant : Alertes \+ Suivi sur Telegram/],
     ["exemple des alertes du jour (3 derniers concours, freins b, 10/12/2026)", /id="exemples"/.test(lire("alertes/index.html")), /Exemple des alertes<\/b>[\s\S]*3.derniers concours publiés[\s\S]*pas un service gratuit/],
     ["paiement avec le code personnel, sans renouvellement automatique", /abo-code/.test(lire("alertes/index.html") + PASS_JS), /code personnel[\s\S]*Pas de renouvellement automatique/],
@@ -815,12 +815,12 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
     manque.length === 0);
   check("page « Comment fonctionne le site ? » : titre h1, lien dans le pied de page (page.js) et sur l'accueil",
     /<h1><span data-l="fr">Comment fonctionne le site \?<\/span><\/h1>/.test(ap) && /<h1><span data-l="ar">كيف يعمل الموقع؟<\/span><\/h1>/.test(lire("ar/a-propos/index.html"))
-    && /a-propos\/">\$\{T\("Comment fonctionne le site \?"/.test(lire("assets/page.js")) && /<a href="a-propos\/">[^<]*Comment fonctionne le site/.test(acc2.replace(/<span data-l="fr">/g, "")));
+    && /a-propos\/">\$\{T\("Comment fonctionne le site \?"/.test((lire("assets/page.js") + lire("assets/moteur-commun.js"))) && /<a href="a-propos\/">[^<]*Comment fonctionne le site/.test(acc2.replace(/<span data-l="fr">/g, "")));
   check("sitemap : a-propos/ présent", lire("sitemap.xml").includes("https://concours.clicvia.com/a-propos/")); }
 
 // ---- Vidéo de présentation (25/10/2026) : pas de page video/ = aucun lien vers video/ et le bouton « Partager » ne vise jamais
 //      une page absente (il partage la page en cours). Le jour où video/index.html existe, « "video": false » doit disparaître de page.js.
-{ const aVideo = existsSync(join(root, "video", "index.html")), pj = lire("assets/page.js");
+{ const aVideo = existsSync(join(root, "video", "index.html")), pj = (lire("assets/page.js") + lire("assets/moteur-commun.js"));
   check("vidéo : réglage de page.js cohérent avec la présence de video/index.html (\"video\": false si et seulement si la page manque)",
     aVideo === !/"video": false/.test(pj));
   if (!aVideo) {
@@ -856,7 +856,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
   check("liens « Confidentialité » / « Conditions d'utilisation » écrits dans le pied de chaque page refaite (FR + ar/)" + (sansStatique.length ? " — " + sansStatique.slice(0, 3).join(", ") : ""), !sansStatique.length);
   // pied fabriqué par assets/page.js (toutes les sortes de pages, anciennes pages de concours comprises)
   if (JSDOM) {
-    const pj = lire("assets/page.js"), dernierConcours = readdirSync(join(root, "concours")).filter(n => existsSync(join(root, "concours", n, "index.html")))[0];
+    const pj = (lire("assets/page.js") + lire("assets/moteur-commun.js")), dernierConcours = readdirSync(join(root, "concours")).filter(n => existsSync(join(root, "concours", n, "index.html")))[0];
     const sortes = ["index.html", "gouvernorat/tunis/index.html", "metier/" + readdirSync(join(root, "metier"))[0] + "/index.html", `concours/${dernierConcours}/index.html`,
       "actualites/index.html", "ministeres/index.html", "guide-inscription/index.html", "alertes/index.html", "a-propos/index.html", "rapports/index.html"];
     const ko = [];
@@ -1056,7 +1056,7 @@ for (const f of ["alertes/index.html", "ar/alertes/index.html"]) {
   check("T.concours-docs : 4 liens « Pour votre dossier » (FR : documents.clicvia.com/fr/…, AR : documents.clicvia.com/… et outils /ar/), data-lien « concours-… » non vides",
     lf.length === 4 && la.length === 4 && lf.every(m => /^https:\/\/(documents\.clicvia\.com\/fr\/|outils\.clicvia\.com\/(?!ar\/))/.test(m[1]) && /^concours-[a-z0-9-]+$/.test(m[2]))
     && la.every(m => /^https:\/\/(documents\.clicvia\.com\/(?!fr\/)|outils\.clicvia\.com\/ar\/)/.test(m[1]) && /^concours-[a-z0-9-]+$/.test(m[2]))
-    && /"lien-site\/" \+ nom/.test(readFileSync(join(root, "assets/page.js"), "utf8")));
+    && /"\/lien-site\/" \+ nom/.test(readFileSync(join(root, "assets/moteur-commun.js"), "utf8")));
 }
 // § 73 (16/12/2026, robot liens-sites de projets-ahmed) : un lien vers un AUTRE de nos sites = même langue que la page
 // (Documents : arabe à la racine, français sous /fr/ ; les autres : arabe sous /ar/ ; annuaires : accueil, gouvernorats, métiers seulement)

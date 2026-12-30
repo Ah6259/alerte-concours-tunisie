@@ -528,6 +528,7 @@ def page(chemin, racine, titre, description, hero, contenu, v, maj, jsonld="", s
 {tete_ds(racine, v)}
 <link rel="stylesheet" href="{racine}assets/style.css?v={v}">
 {jsonld}<script src="{racine}assets/page.js?v={v}"></script>
+<script src="{racine}assets/moteur-commun.js?v={v}"></script>
 <script src="{racine}assets/son.js?v={v}"></script>
 <script src="{racine}assets/app.js?v={v}"></script>
 <script src="{racine}assets/avis.js?v={v}"></script>
@@ -1221,7 +1222,7 @@ def construire(jour):
     d, ouverts = charger(jour)
     maj = d.get("lu_le", "")
     FICHES.clear(); FICHES.update(fiches_gardees(d, jour))     # § 72 : fiches en ligne après ce passage
-    v = hashlib.sha1("".join(open(os.path.join(RACINE, "assets", f), "rb").read().decode("utf-8", "ignore") for f in ("clicvia-ds/clicvia-ds.css", "style.css", "page.js", "son.js", "app.js", "avis.js", "pass-commun.js", "pass-reglages.js")).encode()).hexdigest()[:8]
+    v = hashlib.sha1("".join(open(os.path.join(RACINE, "assets", f), "rb").read().decode("utf-8", "ignore") for f in ("clicvia-ds/clicvia-ds.css", "style.css", "page.js", "moteur-commun.js", "son.js", "app.js", "avis.js", "pass-commun.js", "pass-reglages.js")).encode()).hexdigest()[:8]
     cm, cg = comptes(ouverts)
     urgents = sum(1 for c in ouverts if c.get("cloture_candidatures") and 0 <= (dt.date.fromisoformat(c["cloture_candidatures"]) - dt.date.fromisoformat(jour)).days < 7)
     postes = sum(c.get("postes") or 0 for c in ouverts)

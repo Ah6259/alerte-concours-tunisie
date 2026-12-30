@@ -286,20 +286,4 @@
     appliquer();
     if (location.hash) allerA();
   });
-  // 30/12/2026 : listes courtes génériques (actualités de l'accueil…) : <div data-court="N" data-choix="1,2,5,10"> montre N éléments,
-  // puis une petite rangée « Afficher : 1 · 2 · 5 · 10 » (seulement les choix utiles).
-  function plier(z) {
-    const items = Array.from(z.children), choix = (z.dataset.choix || "").split(",").map(Number).filter(n => n > 0 && n < items.length + 1);
-    if (items.length <= +z.dataset.court || z.dataset.plie) return;
-    z.dataset.plie = "1";
-    let n = +z.dataset.court;
-    const bar = document.createElement("p"); bar.className = "par-choix";
-    const montrer = () => { items.forEach((it, i) => { it.hidden = i >= n; }); bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.par === n))); };
-    bar.innerHTML = `<span>${T("Afficher :", "عرض:")}</span>` + choix.concat(choix.includes(items.length) ? [] : [items.length]).filter((v, i, t) => t.indexOf(v) === i)
-      .map(c => `<button type="button" data-par="${c}">${c === items.length && !(z.dataset.choix || "").split(",").map(Number).includes(c) ? T("Tout", "الكل") : c}</button>`).join("");
-    bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { n = +b.dataset.par; montrer(); }));
-    z.after(bar); montrer();
-  }
-  const plierTout = () => document.querySelectorAll("[data-court]").forEach(plier);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", plierTout); else plierTout();
 })();
