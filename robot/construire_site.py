@@ -964,6 +964,13 @@ def page_a_propos(v, maj):
 # du dépôt privé concours-abonnes + Worker email-clients (Resend). Tant qu'Ahmed n'a pas dit « oui » après l'essai (interrupteur
 # ALERTES_EMAIL.clients du Worker fermé), le choix reste CACHÉ : rien n'est écrit dans la page. True = le choix « Recevoir mes alertes par »
 # apparaît dans le formulaire (champ « canal »), à ouvrir EN MÊME TEMPS que l'interrupteur du Worker.
+# Petits logos du titre de la page des alertes (Ahmed, 30/12/2026), dessinés ici (aucun fichier, aucun texte caché).
+ICO_TG = ('<svg class="ta-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/>'
+          '<path fill="#fff" d="M5.4 11.6l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2 0-.3-.3-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"/></svg>')
+ICO_MAIL = ('<svg class="ta-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="3" fill="#EA4335"/>'
+            '<path d="M3 7l9 6.5L21 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 ALERTES_EMAIL = True   # OUVERT le 10/12/2026 (« alertes e-mail oui » d'Ahmed)
 
 
@@ -1020,9 +1027,8 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     accepte = L('J\'accepte les <a href="conditions/">conditions de l\'abonnement</a>.', 'أوافق على <a href="conditions/">شروط الاشتراك</a>.')
     hero = f"""{fil("../", "Alertes", "التنبيهات")}
     <p class="lien-inscrits"><a href="#paiement-ouvrir">🔑 {L("Déjà inscrit ? Payer avec votre code", "مسجّل من قبل؟ ادفع برمزك")}</a></p>
-    <h1>{L("Alertes concours sur Telegram", "تنبيهات المناظرات على تيليغرام")}</h1>
-    <p class="intro">{L("Chaque matin, seulement les nouveaux concours de VOTRE métier et de VOTRE gouvernorat, et le suivi des concours que vous passez. La liste complète reste gratuite sur ce site.",
-                        "كل صباح، المناظرات الجديدة في اختصاصك وولايتك فقط، مع متابعة المناظرات التي تشارك فيها. القائمة الكاملة تبقى مجانية في هذا الموقع.")}</p>"""
+    <h1 class="titre-alerte"><span class="ta-l1">{L("Alerte concours", "تنبيه المناظرات")}</span>
+      <span class="ta-l2">{L("sur", "على")} <span class="ta-mot">{ICO_TG}{L("Telegram", "تيليغرام")}</span> {L("et", "و")} <span class="ta-mot">{ICO_MAIL}{L("e-mail", "البريد الإلكتروني")}</span></span></h1>"""
     # A.VENTES.2 (Ahmed, 19/12/2026 : « oui pour l'idée du Pass Concours ») : la liste de l'offre REPLIÉE (« Ce qui est inclus ») pour que le
     # FORMULAIRE arrive plus haut sur un téléphone (17/12 : 84 clics -> 13 formulaires commencés -> 0 payé ; § 66 parties compactes).
     contenu = f"""<section class="offre-pro" id="offre">
