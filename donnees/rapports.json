@@ -464,24 +464,24 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-29",
+   "dernier_jour": "2026-12-30",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-29",
+    "au": "2026-12-30",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 83,
-     "postes": 290,
+     "n": 85,
+     "postes": 409,
      "sans_postes": 0
     },
     "national": {
-     "n": 33,
-     "postes": 119,
+     "n": 37,
+     "postes": 241,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 50,
-     "postes": 171,
+     "n": 48,
+     "postes": 168,
      "sans_postes": 0
     },
     "finances": 0,
@@ -493,8 +493,8 @@
      ],
      [
       "nabeul",
-      11,
-      70
+      10,
+      69
      ],
      [
       "sfax",
@@ -512,11 +512,6 @@
       8
      ],
      [
-      "gabes",
-      1,
-      2
-     ],
-     [
       "gafsa",
       1,
       2
@@ -529,9 +524,9 @@
     ],
     "metiers": [
      [
-      "ouvrier",
-      18,
-      40
+      "administratif",
+      19,
+      118
      ],
      [
       "ingenieur",
@@ -539,9 +534,9 @@
       46
      ],
      [
-      "administratif",
-      16,
-      107
+      "ouvrier",
+      17,
+      38
      ],
      [
       "technicien",
@@ -556,7 +551,7 @@
      [
       "autre",
       4,
-      10
+      120
      ],
      [
       "chauffeur",
@@ -577,8 +572,8 @@
     "organismes": [
      [
       "الخطوط الجوية التونسية",
-      14,
-      97,
+      18,
+      219,
       "national"
      ],
      [
@@ -643,20 +638,20 @@
      ]
     ],
     "semaine": {
-     "n": 23,
-     "postes": 83,
+     "n": 22,
+     "postes": 81,
      "sans_postes": 0,
-     "jusqu_au": "2027-01-04"
+     "jusqu_au": "2027-01-05"
     },
     "nouveaux": {
-     "n": 79,
-     "postes": 235,
+     "n": 83,
+     "postes": 357,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "administratif",
-      20
+      23
      ],
      [
       "ouvrier",
@@ -671,12 +666,12 @@
       11
      ],
      [
-      "finance",
+      "autre",
       5
      ],
      [
-      "autre",
-      4
+      "finance",
+      5
      ],
      [
       "chauffeur",
@@ -692,8 +687,8 @@
      ]
     ],
     "clos": {
-     "n": 55,
-     "postes": 143,
+     "n": 57,
+     "postes": 146,
      "sans_postes": 0
     },
     "resultats": {
@@ -701,10 +696,10 @@
      "final": 0
     },
     "avis": {
-     "n": 22,
+     "n": 24,
      "types": {
+      "nouveau": 10,
       "candidatures": 3,
-      "nouveau": 8,
       "resultats": 10,
       "autre": 1
      }
@@ -2565,6 +2560,38 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2027-01-29",
      "vu_le": "2026-12-29",
+     "publies": []
+    },
+    "3476": {
+     "postes": 3,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-30",
+     "publies": []
+    },
+    "3477": {
+     "postes": 6,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-30",
+     "publies": []
+    },
+    "3478": {
+     "postes": 2,
+     "metier": "administratif",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-30",
+     "publies": []
+    },
+    "3479": {
+     "postes": 111,
+     "metier": "autre",
+     "gouvernorat": "national",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-30",
      "publies": []
     }
    }
