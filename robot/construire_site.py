@@ -1032,7 +1032,6 @@ def pages_alertes(v, maj, ouverts=(), jour=""):
     # A.VENTES.2 (Ahmed, 19/12/2026 : « oui pour l'idée du Pass Concours ») : la liste de l'offre REPLIÉE (« Ce qui est inclus ») pour que le
     # FORMULAIRE arrive plus haut sur un téléphone (17/12 : 84 clics -> 13 formulaires commencés -> 0 payé ; § 66 parties compactes).
     contenu = f"""<section class="offre-pro" id="offre">
-  <h2>{L("Alertes + Suivi", "التنبيهات + المتابعة")}</h2>
   <p class="prix" id="abo-prix">{prix_abo()}</p>
   <ul class="avantages compacts masque-si-paiement" id="inclus">
     <li>📩 {L("Chaque matin sur Telegram : les nouveaux concours pour vous", "كل صباح على تيليغرام: المناظرات الجديدة التي تهمّك")}</li>
