@@ -106,7 +106,7 @@ if (AC.length) {
   check(`actualités : page avec les ${AC.length} avis, chacun avec son lien officiel https vers SON avis`, (pa.match(/<article class="actu /g) || []).length === AC.length
     && AC.every(x => pa.includes(`href="${x.lien}"`) && /^https:\/\/www\.concours\.gov\.tn\/P1\/index31\.aspx\?id=\d+$/.test(x.lien)));
   check("actualités : résumés courts seulement (300 caractères au plus)", AC.every(x => x.resume.length <= 301));
-  check("accueil : les 4 dernières actualités + lien vers la page", (acc.match(/<article class="actu /g) || []).length === Math.min(4, AC.length) && acc.includes('href="actualites/"'));
+  check("accueil : les 10 dernières actualités (1 seule montrée au départ, choix 1 · 2 · 5 · 10) + lien vers la page", (acc.match(/<article class="actu /g) || []).length === Math.min(10, AC.length) && /class="actus" data-court="1" data-choix="1,2,5,10"/.test(acc) && acc.includes('href="actualites/"'));
 }
 const sm = lire("sitemap.xml");
 // VIS.3 (27/11/2026) : plan RÉDUIT — pages principales, métiers, gouvernorats d'au moins 3 concours ouverts (+ national), les 40 fiches
@@ -227,6 +227,16 @@ if (JSDOM) {
   const d = w.document, ouvertes = () => [...d.querySelectorAll("#liste .ao")].filter(c => c.dataset.ok === "1");
   check("navigateur : en-tête fabriqué (nom du site, bouton langue)", d.getElementById("entete").textContent.includes("Alerte Concours") && !!d.querySelector(".langue"));
   const total = ouvertes().length;
+  // Listes courtes (30/12/2026, Ahmed) : 5 concours au départ, choix 5 · 10 · 20 ; actualités : 1 au départ, puis 2 · 5 · 10
+  { const vus = () => [...d.querySelectorAll("#liste .ao")].filter(c => !c.hidden).length, pc = d.getElementById("par-choix");
+    const v5 = vus(); d.querySelector('#par-choix [data-par="10"]').click(); const v10 = vus();
+    d.getElementById("plus").click(); const v20 = vus(); d.querySelector('#par-choix [data-par="5"]').click(); const vRet = vus();
+    check(`listes courtes : ${Math.min(5, total)} concours au départ, « 10 » en montre 10, « Afficher plus » 10 de plus, « 5 » revient à 5`, total <= 5 || (!!pc && !pc.hidden
+      && v5 === 5 && v10 === Math.min(10, total) && v20 === Math.min(20, total) && vRet === 5));
+    const ac = d.querySelector(".actus[data-court]"), arts = ac ? [...ac.children] : [];
+    const avis = () => arts.filter(x => !x.hidden).length, barre = ac && ac.nextElementSibling;
+    const v1 = avis(); if (barre && barre.querySelector('[data-par="5"]')) barre.querySelector('[data-par="5"]').click();
+    check("listes courtes : actualités de l'accueil, 1 au départ, le choix « 5 » en montre 5", !ac || arts.length <= 1 || (v1 === 1 && barre.classList.contains("par-choix") && avis() === Math.min(5, arts.length))); }
   const g = (loc || {}).gouvernorat || "tunis";
   const fg = d.getElementById("f-gouv"); fg.value = g; fg.dispatchEvent(new w.Event("change"));
   const vis = ouvertes();
@@ -768,6 +778,7 @@ check("paiement : le motif est le code personnel, jamais « nom … (motif du pa
 // chaque fonction visible du site (repère dans les pages ou le code) doit être expliquée dans a-propos/ ; nouvelle fonction = une ligne ici + la page
 { const ap = lire("a-propos/index.html"), acc2 = lire("index.html"), js = lire("assets/app.js") + lire("assets/page.js");
   const FONCTIONS = [
+    ["liste courte (5 concours, une actualité ; 30/12/2026)", /id="par-choix"/.test(acc2) && /data-court="1"/.test(acc2), /Liste courte<\/b>/],
     ["e-mail de confirmation automatique (A.17, 25/11/2026)", EMAIL_AUTO_OK, /E-mail de confirmation/],
     ["résumé du jour (ouverts, nouveaux, bientôt)", /id="r-nouveaux"/.test(acc2), /Résumé du jour/],
     ["carte de la Tunisie", /class="carte-tn"/.test(acc2), /Carte de la Tunisie/],

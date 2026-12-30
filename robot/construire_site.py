@@ -374,6 +374,7 @@ def liste_html(cs, racine, jour, vide_fr, vide_ar):
 {chr(10).join(carte(c, racine, jour) for c in cs)}
 </div>
 <button type="button" class="plus" id="plus" hidden>Afficher plus</button>
+<p class="par-choix" id="par-choix" hidden><span>{L("Afficher par page :", "عدد المناظرات في الصفحة:")}</span><button type="button" data-par="5" aria-pressed="true">5</button><button type="button" data-par="10" aria-pressed="false">10</button><button type="button" data-par="20" aria-pressed="false">20</button></p>
 <p class="carte vide" id="vide"{' hidden' if cs else ''}>{L(vide_fr, vide_ar)}</p>"""
 
 
@@ -870,6 +871,8 @@ def page_a_propos(v, maj):
          "<b>ترشحات تنتهي قريبًا</b>: آخر الآجال في الأيام الـ" + ISO(7) + " القادمة، مع عدد الأيام المتبقية."),
         ("<b>Rechercher</b> un grade, un organisme ou une ville : la recherche comprend aussi les écritures proches (Jerba = Djerba).",
          "<b>البحث</b> عن خطة أو هيكل أو مدينة: البحث يفهم أيضًا الكتابات القريبة."),
+        ("<b>Liste courte</b> : 5 concours au départ (choix 5, 10 ou 20 par page, « Afficher plus » pour la suite) et une seule actualité sur l'accueil (choix 1, 2, 5 ou 10), pour arriver vite aux gouvernorats et aux métiers.",
+         "<b>قائمة قصيرة</b>: ⁦5⁩ مناظرات في البداية (اختيار ⁦5⁩ أو ⁦10⁩ أو ⁦20⁩ في الصفحة، و«عرض المزيد» للبقية) وخبر واحد في الصفحة الرئيسية (اختيار ⁦1⁩ أو ⁦2⁩ أو ⁦5⁩ أو ⁦10⁩)، للوصول بسرعة إلى الولايات والاختصاصات."),
         ("<b>Filtres</b> par métier et par gouvernorat, et <b>tri</b> par date limite.",
          "<b>تصفية</b> حسب الاختصاص والولاية، و<b>ترتيب</b> حسب آخر أجل."),
         ("<b>Mon diplôme</b> : choisissez votre niveau d'études (sans diplôme, secondaire, baccalauréat, bac + 2, licence, mastère / ingénieur) pour voir "
@@ -1259,7 +1262,7 @@ def construire(jour):
 <p class="note">{L("Les concours nationaux (ministères, offices nationaux) sont ouverts à toute la Tunisie : ils sont comptés dans chaque gouvernorat.", "المناظرات الوطنية (الوزارات والدواوين الوطنية) مفتوحة لكل الجمهورية: تُحتسب في كل ولاية.")}</p></section>
 <h2 class="titre-section" id="metiers">{L("Par métier", "حسب الاختصاص")}</h2>
 <section class="carte">{grille(METIERS, "", "metier", cm, "grille-metiers")}</section>
-{f'<h2 class="titre-section" id="actualites">{L("Dernières actualités des concours", "آخر أخبار المناظرات")}</h2><div class="actus">{"".join(actu_html(x, "") for x in actus[:4])}</div><p><a class="btn" href="actualites/">{L("Toutes les actualités (résultats, convocations…)", "كل الأخبار (النتائج، الاستدعاءات…)")}</a></p>' if actus else ""}
+{f'<h2 class="titre-section" id="actualites">{L("Dernières actualités des concours", "آخر أخبار المناظرات")}</h2><div class="actus" data-court="1" data-choix="1,2,5,10">{"".join(actu_html(x, "") for x in actus[:10])}</div><p><a class="btn" href="actualites/">{L("Toutes les actualités (résultats, convocations…)", "كل الأخبار (النتائج، الاستدعاءات…)")}</a></p>' if actus else ""}
 <p><a class="btn" href="ministeres/">{L("Concours annoncés sur les sites des ministères", "المناظرات المعلنة في مواقع الوزارات")}</a> <a class="btn" href="rapports/">{L("Rapports du mois : les concours en chiffres", "التقارير الشهرية: المناظرات بالأرقام")}</a></p>
 <section class="carte"><h2>{L("Comment s'inscrire ?", "كيف تترشح؟")}</h2><p>{L("L'inscription se fait toujours sur le portail officiel. Notre guide explique les étapes une par une.", "الترشح يتم دائمًا في البوابة الرسمية. دليلنا يشرح المراحل واحدة بواحدة.")}</p>
 <a class="btn" href="guide-inscription/">{L("Lire le guide d'inscription", "اقرأ دليل الترشح")}</a>

@@ -1,8 +1,8 @@
 {
  "_version": 2,
  "a-propos/index.html": {
-  "empreinte": "a6bcd2c2269a1e09",
-  "date": "2026-12-22"
+  "empreinte": "2a5b50890b6c36d3",
+  "date": "2026-12-30"
  },
  "actualites/index.html": {
   "empreinte": "f2b76021ad1260a5",
@@ -17,8 +17,8 @@
   "date": "2026-12-30"
  },
  "ar/a-propos/index.html": {
-  "empreinte": "e00d755d3a2a62b8",
-  "date": "2026-12-22"
+  "empreinte": "3c72b8406b4c7043",
+  "date": "2026-12-30"
  },
  "ar/actualites/index.html": {
   "empreinte": "e8203c9415135492",
@@ -193,27 +193,27 @@
   "date": "2026-12-30"
  },
  "ar/gouvernorat/bizerte/index.html": {
-  "empreinte": "671b04ee3a4d4a24",
+  "empreinte": "e4286e45e882783c",
   "date": "2026-12-30"
  },
  "ar/gouvernorat/mahdia/index.html": {
-  "empreinte": "c3f6b024a963f575",
+  "empreinte": "4c8d1519ea1009d6",
   "date": "2026-12-30"
  },
  "ar/gouvernorat/nabeul/index.html": {
-  "empreinte": "e27a1b3e1d415b1c",
+  "empreinte": "66ab288d99c053f4",
   "date": "2026-12-30"
  },
  "ar/gouvernorat/national/index.html": {
-  "empreinte": "552bac92ffd35ac6",
+  "empreinte": "9fd91d84bc8dc297",
   "date": "2026-12-30"
  },
  "ar/gouvernorat/sfax/index.html": {
-  "empreinte": "5b1f22cc304cf334",
+  "empreinte": "ba89d63c7d249946",
   "date": "2026-12-30"
  },
  "ar/gouvernorat/tunis/index.html": {
-  "empreinte": "09e0b8bf8073eea9",
+  "empreinte": "6f1c2ada3f982080",
   "date": "2026-12-30"
  },
  "ar/guide-inscription/index.html": {
@@ -221,43 +221,43 @@
   "date": "2026-12-22"
  },
  "ar/index.html": {
-  "empreinte": "2d1bfa7899e50375",
+  "empreinte": "ae214a68c1c1ec0f",
   "date": "2026-12-30"
  },
  "ar/metier/administratif/index.html": {
-  "empreinte": "b7cf4d4e8c4eb8a4",
+  "empreinte": "20898cea35ed8669",
   "date": "2026-12-30"
  },
  "ar/metier/autre/index.html": {
-  "empreinte": "5dfae930e4b264cd",
+  "empreinte": "28857e109cc3391f",
   "date": "2026-12-30"
  },
  "ar/metier/chauffeur/index.html": {
-  "empreinte": "a6c4a942fb9d16cf",
+  "empreinte": "8085e664cc9f8555",
   "date": "2026-12-30"
  },
  "ar/metier/finance/index.html": {
-  "empreinte": "6bf420b9caca9d51",
+  "empreinte": "89e353b7914224b3",
   "date": "2026-12-30"
  },
  "ar/metier/informatique/index.html": {
-  "empreinte": "3d0a5c984ad7d231",
+  "empreinte": "00e397126ee87fb2",
   "date": "2026-12-30"
  },
  "ar/metier/ingenieur/index.html": {
-  "empreinte": "6c152cd0a4321c4c",
+  "empreinte": "3601ac4068cb4ccf",
   "date": "2026-12-30"
  },
  "ar/metier/ouvrier/index.html": {
-  "empreinte": "e2a406a9fa891d9b",
+  "empreinte": "dd8fba796dfdda3d",
   "date": "2026-12-30"
  },
  "ar/metier/sante/index.html": {
-  "empreinte": "a477ff67df10edf3",
+  "empreinte": "a27d3aca07aa7191",
   "date": "2026-12-30"
  },
  "ar/metier/technicien/index.html": {
-  "empreinte": "517d092f98ad532e",
+  "empreinte": "cf3f3b940519f6c6",
   "date": "2026-12-30"
  },
  "ar/ministeres/index.html": {
@@ -433,27 +433,27 @@
   "date": "2026-12-30"
  },
  "gouvernorat/bizerte/index.html": {
-  "empreinte": "34e12e148e000695",
+  "empreinte": "a6dee61df3d2bc70",
   "date": "2026-12-30"
  },
  "gouvernorat/mahdia/index.html": {
-  "empreinte": "dd27b6ff7990f9ac",
+  "empreinte": "c1b5108622123f39",
   "date": "2026-12-30"
  },
  "gouvernorat/nabeul/index.html": {
-  "empreinte": "65bfa5ff926d82a1",
+  "empreinte": "8731bc7f2be6e622",
   "date": "2026-12-30"
  },
  "gouvernorat/national/index.html": {
-  "empreinte": "c8959f7b59ff46e1",
+  "empreinte": "3a15173ff93cfbe1",
   "date": "2026-12-30"
  },
  "gouvernorat/sfax/index.html": {
-  "empreinte": "b3f88f69b41c807d",
+  "empreinte": "ea980bebc0474538",
   "date": "2026-12-30"
  },
  "gouvernorat/tunis/index.html": {
-  "empreinte": "fb7fc3bba411a691",
+  "empreinte": "0e33c589139aad00",
   "date": "2026-12-30"
  },
  "guide-inscription/index.html": {
@@ -461,43 +461,43 @@
   "date": "2026-12-22"
  },
  "index.html": {
-  "empreinte": "1d6beab28bae2333",
+  "empreinte": "996209302826e4dd",
   "date": "2026-12-30"
  },
  "metier/administratif/index.html": {
-  "empreinte": "5bf2be84216df7a0",
+  "empreinte": "011eb34d9eef256f",
   "date": "2026-12-30"
  },
  "metier/autre/index.html": {
-  "empreinte": "91a3a4c13d7e7d45",
+  "empreinte": "1f0498f6f4062cd9",
   "date": "2026-12-30"
  },
  "metier/chauffeur/index.html": {
-  "empreinte": "4cd77a79f5edc6a4",
+  "empreinte": "f0b0dcbf3310c1b9",
   "date": "2026-12-30"
  },
  "metier/finance/index.html": {
-  "empreinte": "6ac201f3dd564cc5",
+  "empreinte": "43a032f9598d0d37",
   "date": "2026-12-30"
  },
  "metier/informatique/index.html": {
-  "empreinte": "5762b117192a17a0",
+  "empreinte": "52dd1c89f82ad45c",
   "date": "2026-12-30"
  },
  "metier/ingenieur/index.html": {
-  "empreinte": "6d01123716a2ef6f",
+  "empreinte": "71d61a3838a589a5",
   "date": "2026-12-30"
  },
  "metier/ouvrier/index.html": {
-  "empreinte": "de7a24170eba77c3",
+  "empreinte": "9188b47f4d448cf5",
   "date": "2026-12-30"
  },
  "metier/sante/index.html": {
-  "empreinte": "83a5a5c3863fe96b",
+  "empreinte": "a6b54f6cb5201c7b",
   "date": "2026-12-30"
  },
  "metier/technicien/index.html": {
-  "empreinte": "a843f3c8ec1be56a",
+  "empreinte": "c327dd7c1cb64091",
   "date": "2026-12-30"
  },
  "ministeres/index.html": {

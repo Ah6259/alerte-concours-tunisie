@@ -25,7 +25,9 @@
   const SON = window.sonRecherche;
   const cherche = (c, mots, tape) => !mots.length || (texteCarte(c), mots.every(x => c._q.includes(x)) || (!!SON && SON.trouve(c._s, tape)));
 
-  const PAR_PAGE = 15;          // cartes montrées d'abord (téléphone) ; « Afficher plus » pour la suite
+  // 30/12/2026 (Ahmed : « on liste beaucoup de concours, il faut passer par tous pour arriver aux gouvernorats ») : 5 cartes au départ,
+  // le visiteur choisit 5, 10 ou 20 par page (#par-choix) ; « Afficher plus » ajoute ce nombre. Règle commune des moteurs d'alertes.
+  let PAR_PAGE = 5;
   const RAPPEL = 7;             // étiquette « J-N » jusqu'à 7 jours avant la date limite
   let pret = false, cartes = [], prives = [], liste = null, montrees = PAR_PAGE, cible = "";
 
@@ -130,6 +132,11 @@
       const reste = visibles - Math.min(visibles, montrees);
       plus.hidden = reste <= 0;
       plus.textContent = T(`Afficher plus (${reste} autre${reste > 1 ? "s" : ""})`, `عرض المزيد (${iso(reste)})`);
+    }
+    const pc = document.getElementById("par-choix");
+    if (pc) {
+      pc.hidden = visibles <= 5;
+      pc.querySelectorAll("button[data-par]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.par === PAR_PAGE)));
     }
     // Entreprises privées : mêmes filtres, pas de pagination
     let nPrives = 0;
@@ -259,6 +266,9 @@
       }
       const plus = document.getElementById("plus");
       if (plus) plus.addEventListener("click", () => { montrees += PAR_PAGE; appliquer(); });
+      document.querySelectorAll("#par-choix button[data-par]").forEach(b => b.addEventListener("click", () => {
+        PAR_PAGE = +b.dataset.par; montrees = Math.max(PAR_PAGE, Math.min(montrees, PAR_PAGE)); appliquer();
+      }));
       document.addEventListener("click", e => {
         if (e.target.id !== "effacer") return;
         ["f-metier", "f-gouv", "f-niveau", "f-q"].forEach(id => { const s = document.getElementById(id); if (s) s.value = ""; });
@@ -276,4 +286,20 @@
     appliquer();
     if (location.hash) allerA();
   });
+  // 30/12/2026 : listes courtes génériques (actualités de l'accueil…) : <div data-court="N" data-choix="1,2,5,10"> montre N éléments,
+  // puis une petite rangée « Afficher : 1 · 2 · 5 · 10 » (seulement les choix utiles).
+  function plier(z) {
+    const items = Array.from(z.children), choix = (z.dataset.choix || "").split(",").map(Number).filter(n => n > 0 && n < items.length + 1);
+    if (items.length <= +z.dataset.court || z.dataset.plie) return;
+    z.dataset.plie = "1";
+    let n = +z.dataset.court;
+    const bar = document.createElement("p"); bar.className = "par-choix";
+    const montrer = () => { items.forEach((it, i) => { it.hidden = i >= n; }); bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.par === n))); };
+    bar.innerHTML = `<span>${T("Afficher :", "عرض:")}</span>` + choix.concat(choix.includes(items.length) ? [] : [items.length]).filter((v, i, t) => t.indexOf(v) === i)
+      .map(c => `<button type="button" data-par="${c}">${c === items.length && !(z.dataset.choix || "").split(",").map(Number).includes(c) ? T("Tout", "الكل") : c}</button>`).join("");
+    bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { n = +b.dataset.par; montrer(); }));
+    z.after(bar); montrer();
+  }
+  const plierTout = () => document.querySelectorAll("[data-court]").forEach(plier);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", plierTout); else plierTout();
 })();
