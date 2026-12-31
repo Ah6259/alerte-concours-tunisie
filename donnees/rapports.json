@@ -464,24 +464,24 @@
   },
   "2026-12": {
    "premier_jour": "2026-12-01",
-   "dernier_jour": "2026-12-30",
+   "dernier_jour": "2026-12-31",
    "fini": false,
    "chiffres": {
-    "au": "2026-12-30",
+    "au": "2026-12-31",
     "debut": "2026-12-01",
     "ouverts": {
-     "n": 85,
-     "postes": 409,
+     "n": 95,
+     "postes": 493,
      "sans_postes": 0
     },
     "national": {
-     "n": 37,
-     "postes": 241,
+     "n": 34,
+     "postes": 237,
      "sans_postes": 0
     },
     "locaux": {
-     "n": 48,
-     "postes": 168,
+     "n": 61,
+     "postes": 256,
      "sans_postes": 0
     },
     "finances": 0,
@@ -502,46 +502,56 @@
       57
      ],
      [
+      "bizerte",
+      8,
+      18
+     ],
+     [
+      "jendouba",
+      7,
+      49
+     ],
+     [
       "mahdia",
       5,
       11
      ],
      [
-      "bizerte",
-      4,
-      8
+      "le-kef",
+      3,
+      31
      ],
      [
       "gafsa",
-      1,
-      2
-     ],
-     [
-      "sousse",
       1,
       2
      ]
     ],
     "metiers": [
      [
-      "administratif",
-      19,
-      118
-     ],
-     [
-      "ingenieur",
-      17,
-      46
-     ],
-     [
       "ouvrier",
-      17,
-      38
+      23,
+      53
+     ],
+     [
+      "administratif",
+      21,
+      120
      ],
      [
       "technicien",
-      16,
-      25
+      19,
+      33
+     ],
+     [
+      "ingenieur",
+      15,
+      44
+     ],
+     [
+      "chauffeur",
+      5,
+      115
      ],
      [
       "finance",
@@ -554,19 +564,14 @@
       120
      ],
      [
-      "chauffeur",
-      3,
-      52
-     ],
-     [
-      "informatique",
-      2,
-      3
-     ],
-     [
       "sante",
       2,
       2
+     ],
+     [
+      "informatique",
+      1,
+      1
      ]
     ],
     "organismes": [
@@ -587,6 +592,18 @@
       8,
       57,
       "sfax"
+     ],
+     [
+      "الشركة الجهوية للنقل ببنزرت",
+      8,
+      18,
+      "bizerte"
+     ],
+     [
+      "الشركة الجهوية للنقل بجندوبة",
+      7,
+      49,
+      "jendouba"
      ],
      [
       "الشركة الجهوية للنقل لولاية نابل",
@@ -619,10 +636,10 @@
       "mahdia"
      ],
      [
-      "المركز الوطني لسجل المؤسسات",
+      "الشركة الجهوية للنقل بالكاف",
       3,
-      4,
-      "national"
+      31,
+      "le-kef"
      ],
      [
       "بلديــة الصمعة",
@@ -638,32 +655,36 @@
      ]
     ],
     "semaine": {
-     "n": 22,
-     "postes": 81,
+     "n": 16,
+     "postes": 72,
      "sans_postes": 0,
-     "jusqu_au": "2027-01-05"
+     "jusqu_au": "2027-01-06"
     },
     "nouveaux": {
-     "n": 83,
-     "postes": 357,
+     "n": 99,
+     "postes": 450,
      "sans_postes": 0
     },
     "nouveaux_metiers": [
      [
       "administratif",
-      23
+      25
      ],
      [
       "ouvrier",
-      18
+      25
      ],
      [
       "technicien",
-      15
+      19
      ],
      [
       "ingenieur",
       11
+     ],
+     [
+      "chauffeur",
+      7
      ],
      [
       "autre",
@@ -672,10 +693,6 @@
      [
       "finance",
       5
-     ],
-     [
-      "chauffeur",
-      4
      ],
      [
       "informatique",
@@ -687,8 +704,8 @@
      ]
     ],
     "clos": {
-     "n": 57,
-     "postes": 146,
+     "n": 63,
+     "postes": 155,
      "sans_postes": 0
     },
     "resultats": {
@@ -696,9 +713,9 @@
      "final": 0
     },
     "avis": {
-     "n": 24,
+     "n": 25,
      "types": {
-      "nouveau": 10,
+      "nouveau": 11,
       "candidatures": 3,
       "resultats": 10,
       "autre": 1
@@ -2592,6 +2609,254 @@
      "gouvernorat": "national",
      "cloture_candidatures": "2027-01-29",
      "vu_le": "2026-12-30",
+     "publies": []
+    },
+    "731": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-07-30",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "749": {
+     "postes": 8,
+     "metier": "administratif",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-08-26",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "750": {
+     "postes": 1,
+     "metier": "finance",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-08-26",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "861": {
+     "postes": 10,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-11-08",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "862": {
+     "postes": 2,
+     "metier": "chauffeur",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-11-08",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "863": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2020-11-08",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1841": {
+     "postes": 8,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-08-18",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1842": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-08-18",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1933": {
+     "postes": 6,
+     "metier": "administratif",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-11-03",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1934": {
+     "postes": 3,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-11-04",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1937": {
+     "postes": 1,
+     "metier": "ingenieur",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-11-05",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1935": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-11-10",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "1936": {
+     "postes": 1,
+     "metier": "informatique",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2024-11-11",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "2440": {
+     "postes": 2,
+     "metier": "chauffeur",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2025-10-23",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "2441": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "nabeul",
+     "cloture_candidatures": "2025-10-23",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3487": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-22",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3480": {
+     "postes": 37,
+     "metier": "chauffeur",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3481": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3482": {
+     "postes": 1,
+     "metier": "administratif",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3483": {
+     "postes": 1,
+     "metier": "ouvrier",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3484": {
+     "postes": 4,
+     "metier": "ouvrier",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3485": {
+     "postes": 3,
+     "metier": "ouvrier",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3486": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "jendouba",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3488": {
+     "postes": 4,
+     "metier": "technicien",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-25",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3489": {
+     "postes": 2,
+     "metier": "technicien",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-26",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3490": {
+     "postes": 3,
+     "metier": "technicien",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-27",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3494": {
+     "postes": 2,
+     "metier": "ouvrier",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-28",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3495": {
+     "postes": 1,
+     "metier": "technicien",
+     "gouvernorat": "bizerte",
+     "cloture_candidatures": "2027-01-29",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3491": {
+     "postes": 14,
+     "metier": "chauffeur",
+     "gouvernorat": "le-kef",
+     "cloture_candidatures": "2027-03-31",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3492": {
+     "postes": 14,
+     "metier": "chauffeur",
+     "gouvernorat": "le-kef",
+     "cloture_candidatures": "2027-03-31",
+     "vu_le": "2026-12-31",
+     "publies": []
+    },
+    "3493": {
+     "postes": 3,
+     "metier": "ouvrier",
+     "gouvernorat": "le-kef",
+     "cloture_candidatures": "2027-03-31",
+     "vu_le": "2026-12-31",
      "publies": []
     }
    }

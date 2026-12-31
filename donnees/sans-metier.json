@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30",
+ "maj": "2026-12-31",
  "explication": "Éléments lus par le robot mais rangés dans aucune catégorie (gardés 120 jours) : une routine y cherche les thèmes qui reviennent (règle commune § 40).",
  "nombre": 50,
  "elements": [
@@ -8,28 +8,28 @@
    "texte": "ملاّح إضافي (مضيف طيران)",
    "organisme": "الخطوط الجوية التونسية",
    "premier_vu": "2026-12-30",
-   "dernier_vu": "2026-12-30"
+   "dernier_vu": "2026-12-31"
   },
   {
    "cle": "portail-3470",
    "texte": "ممرّض",
    "organisme": "الخطوط الجوية التونسية",
    "premier_vu": "2026-12-29",
-   "dernier_vu": "2026-12-30"
+   "dernier_vu": "2026-12-31"
   },
   {
    "cle": "portail-3421",
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-30"
+   "dernier_vu": "2026-12-31"
   },
   {
    "cle": "portail-3420",
    "texte": "محرر",
    "organisme": "الديوان الوطني للصناعات التقليدية",
    "premier_vu": "2026-12-17",
-   "dernier_vu": "2026-12-30"
+   "dernier_vu": "2026-12-31"
   },
   {
    "cle": "portail-3399",

@@ -1,10 +1,231 @@
 {
  "source": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
- "lu_le": "2026-12-30",
+ "lu_le": "2026-12-31",
  "finances_ok": "2026-10-21",
  "finances_raison": "<urlopen error timed out>",
- "pages": 20,
+ "pages": 22,
  "concours": [
+  {
+   "id": "731",
+   "decision": "قرار مؤرخ في 01 جويلية 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عون متعاقد صنف \"أ1\" يشغل خطة مهندس أول اختصاص هندسة مدنية",
+   "postes": 1,
+   "cloture_candidatures": "2020-07-30",
+   "cloture_concours": "2020-07-31",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "ingenieur",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "749",
+   "decision": "قرار مؤرخ في 27 جويلية 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عون متعاقد صنف \"ج\" يشغل خطة مستكتب إدارة",
+   "postes": 8,
+   "cloture_candidatures": "2020-08-26",
+   "cloture_concours": "2020-08-27",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "administratif",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "750",
+   "decision": "قرار مؤرخ في 27 جويلية 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عون متعاقد صنف \"أ3\" يشغل خطة متصرف مساعد اختصاص محاسبة",
+   "postes": 1,
+   "cloture_candidatures": "2020-08-26",
+   "cloture_concours": "2020-08-27",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "finance",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "861",
+   "decision": "قرار مؤرخ في 05 اكتوبر 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عامل متعاقد صنف 3اختصاص رافع فضلات",
+   "postes": 10,
+   "cloture_candidatures": "2020-11-08",
+   "cloture_concours": "2020-11-09",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "862",
+   "decision": "قرار مؤرخ في 05 اكتوبر 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عامل متعاقد صنف 3 اختصاص سائق جرار",
+   "postes": 2,
+   "cloture_candidatures": "2020-11-08",
+   "cloture_concours": "2020-11-09",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "chauffeur",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "863",
+   "decision": "قرار مؤرخ في 05 اكتوبر 2020",
+   "organisme": "بلدية الحمامات",
+   "grade": "عامل متعاقد صنف 5 اختصاص كهربائي سيارات",
+   "postes": 1,
+   "cloture_candidatures": "2020-11-08",
+   "cloture_concours": "2020-11-09",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1841",
+   "decision": "قرار مؤرخ في 24 ماي 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "عامل متعاقد صنف 3",
+   "postes": 8,
+   "cloture_candidatures": "2024-08-18",
+   "cloture_concours": "2024-08-19",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1842",
+   "decision": "قرار مؤرخ في 24 ماي 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "عامل متعاقد صنف 3",
+   "postes": 2,
+   "cloture_candidatures": "2024-08-18",
+   "cloture_concours": "2024-08-19",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1933",
+   "decision": "قرار عدد 6037 لسنة 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "عون متعاقد صنف \"ج\" يشغل خطة مستكتب إدارة",
+   "postes": 6,
+   "cloture_candidatures": "2024-11-03",
+   "cloture_concours": "2024-11-04",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "administratif",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1934",
+   "decision": "قرار عدد 6038 لسنة 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "عون استقبال",
+   "postes": 3,
+   "cloture_candidatures": "2024-11-04",
+   "cloture_concours": "2024-11-05",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1937",
+   "decision": "6039",
+   "organisme": "بلدية الحمامات",
+   "grade": "مهندس أول",
+   "postes": 1,
+   "cloture_candidatures": "2024-11-05",
+   "cloture_concours": "2024-11-06",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ingenieur",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1935",
+   "decision": "قرار عدد 6040 لسنة 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "مساعد تقني",
+   "postes": 1,
+   "cloture_candidatures": "2024-11-10",
+   "cloture_concours": "2024-11-11",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "technicien",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "1936",
+   "decision": "قرار عدد 6041 لسنة 2024",
+   "organisme": "بلدية الحمامات",
+   "grade": "تقني مخبر إعلامية",
+   "postes": 1,
+   "cloture_candidatures": "2024-11-11",
+   "cloture_concours": "2024-11-12",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "informatique",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
   {
    "id": "2390",
    "decision": "108/2025",
@@ -20,7 +241,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "2391",
@@ -37,7 +258,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "2392",
@@ -54,7 +275,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "2412",
@@ -71,7 +292,41 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "2440",
+   "decision": "6682",
+   "organisme": "بلدية الحمامات",
+   "grade": "سائق في الوزن الثقيل",
+   "postes": 2,
+   "cloture_candidatures": "2025-10-23",
+   "cloture_concours": "2025-10-24",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "chauffeur",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "2441",
+   "decision": "6682",
+   "organisme": "بلدية الحمامات",
+   "grade": "كهربائي تنوير عمومي",
+   "postes": 1,
+   "cloture_candidatures": "2025-10-23",
+   "cloture_concours": "2025-10-24",
+   "resultat_initial": "اطلاع",
+   "resultat_final": "اطلاع",
+   "metier": "ouvrier",
+   "gouvernorat": "nabeul",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
   },
   {
    "id": "2543",
@@ -88,7 +343,7 @@
    "vu_le": "2026-12-23",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "2749",
@@ -105,7 +360,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "900800",
@@ -124,7 +379,7 @@
    "lien": "https://concours.finances.gov.tn/theme/documents/concours/8/avis-concours.pdf",
    "vu_le": "2026-10-08",
    "historique": [],
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "900900",
@@ -143,7 +398,7 @@
    "lien": "https://concours.finances.gov.tn/theme/documents/concours/9/avis-concours.pdf",
    "vu_le": "2026-10-08",
    "historique": [],
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3233",
@@ -160,7 +415,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3290",
@@ -177,7 +432,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3315",
@@ -194,7 +449,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3316",
@@ -211,7 +466,7 @@
    "vu_le": "2026-12-21",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3415",
@@ -228,109 +483,7 @@
    "vu_le": "2026-12-08",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3382",
-   "decision": "مناظرة خارجية لإنتداب إطارات قارين بالمركز الوطني لسجلّ المؤسسات بعنوان سنتي 2025-2026",
-   "organisme": "المركز الوطني لسجل المؤسسات",
-   "grade": "مهندس أوّل",
-   "postes": 1,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "لم تنشر",
-   "resultat_final": "لم تنشر",
-   "metier": "ingenieur",
-   "gouvernorat": "national",
-   "vu_le": "2026-11-27",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3383",
-   "decision": "C02/2025",
-   "organisme": "المركز الوطني لسجل المؤسسات",
-   "grade": "مهندس أوّل",
-   "postes": 1,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "لم تنشر",
-   "resultat_final": "لم تنشر",
-   "metier": "ingenieur",
-   "gouvernorat": "national",
-   "vu_le": "2026-11-27",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3384",
-   "decision": "C03/2025",
-   "organisme": "المركز الوطني لسجل المؤسسات",
-   "grade": "محلل أوّل",
-   "postes": 2,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "لم تنشر",
-   "resultat_final": "لم تنشر",
-   "metier": "informatique",
-   "gouvernorat": "national",
-   "vu_le": "2026-11-27",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3394",
-   "decision": "قرار السيد الكاتب العام المكلف بتسيير شؤون بلدية سوسة المؤرخ في 08 أكتوبر 2026 المتعلق بفتح مناظرة خارجية بالملفات لانتداب عـ02ـدد فني سام أول للصحة العمومية في السلك المشترك للفنيين السامين للصحة العمومية بصفة عون وقتي بعنوان سنة 2026",
-   "organisme": "بلدية سوسة",
-   "grade": "فني سام أول للصحة العمومية بصفة عون وقتي صنف أ2",
-   "postes": 2,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "لم تنشر",
-   "resultat_final": "لم تنشر",
-   "metier": "technicien",
-   "gouvernorat": "sousse",
-   "vu_le": "2026-11-30",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3397",
-   "decision": "قرار فتح المناظرة باريخ 18 نوفمبر 2026",
-   "organisme": "بلدية سجنان",
-   "grade": "سائق في الوزن الثقيل",
-   "postes": 2,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "--",
-   "resultat_final": "--",
-   "metier": "chauffeur",
-   "gouvernorat": "bizerte",
-   "vu_le": "2026-12-02",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
-  },
-  {
-   "id": "3398",
-   "decision": "قرار فتح المناظرة باريخ 18 نوفمبر 2026",
-   "organisme": "بلدية سجنان",
-   "grade": "كهربائي بناء",
-   "postes": 1,
-   "cloture_candidatures": "2026-12-30",
-   "cloture_concours": "2026-12-30",
-   "resultat_initial": "--",
-   "resultat_final": "--",
-   "metier": "ouvrier",
-   "gouvernorat": "bizerte",
-   "vu_le": "2026-12-02",
-   "historique": [],
-   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3348",
@@ -347,7 +500,7 @@
    "vu_le": "2026-11-05",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3388",
@@ -364,7 +517,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3389",
@@ -381,7 +534,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3390",
@@ -398,7 +551,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3391",
@@ -415,7 +568,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3392",
@@ -432,7 +585,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3393",
@@ -449,7 +602,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3395",
@@ -466,7 +619,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3396",
@@ -483,7 +636,7 @@
    "vu_le": "2026-11-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3409",
@@ -500,7 +653,7 @@
    "vu_le": "2026-12-04",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3410",
@@ -517,7 +670,7 @@
    "vu_le": "2026-12-04",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3411",
@@ -534,7 +687,7 @@
    "vu_le": "2026-12-04",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3412",
@@ -551,7 +704,7 @@
    "vu_le": "2026-12-04",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3413",
@@ -568,7 +721,7 @@
    "vu_le": "2026-12-04",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3417",
@@ -585,7 +738,7 @@
    "vu_le": "2026-12-10",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3414",
@@ -602,7 +755,7 @@
    "vu_le": "2026-12-07",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3416",
@@ -619,7 +772,7 @@
    "vu_le": "2026-12-09",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3418",
@@ -636,7 +789,7 @@
    "vu_le": "2026-12-14",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3419",
@@ -653,7 +806,7 @@
    "vu_le": "2026-12-14",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3432",
@@ -670,7 +823,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3433",
@@ -687,7 +840,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3434",
@@ -704,7 +857,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3435",
@@ -721,7 +874,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3436",
@@ -738,7 +891,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3437",
@@ -755,7 +908,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3438",
@@ -772,7 +925,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3439",
@@ -789,7 +942,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3440",
@@ -806,7 +959,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3441",
@@ -823,7 +976,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3460",
@@ -840,7 +993,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3461",
@@ -857,7 +1010,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3420",
@@ -874,7 +1027,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3421",
@@ -891,7 +1044,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3422",
@@ -908,7 +1061,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3423",
@@ -925,7 +1078,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3424",
@@ -942,7 +1095,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3425",
@@ -959,7 +1112,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3426",
@@ -976,7 +1129,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3427",
@@ -993,7 +1146,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3428",
@@ -1010,7 +1163,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3429",
@@ -1027,7 +1180,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3430",
@@ -1044,7 +1197,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3431",
@@ -1061,7 +1214,7 @@
    "vu_le": "2026-12-17",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3442",
@@ -1078,7 +1231,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3443",
@@ -1095,7 +1248,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3444",
@@ -1112,7 +1265,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3445",
@@ -1129,7 +1282,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3446",
@@ -1146,7 +1299,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3447",
@@ -1163,7 +1316,7 @@
    "vu_le": "2026-12-22",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3448",
@@ -1180,7 +1333,24 @@
    "vu_le": "2026-12-25",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3487",
+   "decision": "AP-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "عامل مؤهل",
+   "postes": 1,
+   "cloture_candidatures": "2027-01-22",
+   "cloture_concours": "2027-01-22",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3449",
@@ -1197,7 +1367,177 @@
    "vu_le": "2026-12-25",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3480",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "سائق حافلة",
+   "postes": 37,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "chauffeur",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3481",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "متصرف",
+   "postes": 1,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "administratif",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3482",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "ملحق ادارة",
+   "postes": 1,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "administratif",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3483",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "عامل P04",
+   "postes": 1,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3484",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "عامل يدوي P05",
+   "postes": 4,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3485",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "حارس درجة أولى P06",
+   "postes": 3,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3486",
+   "decision": "2026/01",
+   "organisme": "الشركة الجهوية للنقل بجندوبة",
+   "grade": "عامل P07",
+   "postes": 2,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "jendouba",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3488",
+   "decision": "ATM-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "عون تقني",
+   "postes": 4,
+   "cloture_candidatures": "2027-01-25",
+   "cloture_concours": "2027-01-25",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "technicien",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3489",
+   "decision": "ATE-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "عون تقني",
+   "postes": 2,
+   "cloture_candidatures": "2027-01-26",
+   "cloture_concours": "2027-01-26",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "technicien",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3490",
+   "decision": "BTS-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "مساعد تقني في اختصاص ميكانيك الشاحنات الثقيلة / ميكانيك معدات الحضائر / ميكانيك معدات الصيد البحري / ميكانيك و كهرباء السيارات",
+   "postes": 3,
+   "cloture_candidatures": "2027-01-27",
+   "cloture_concours": "2027-01-27",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "technicien",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3451",
@@ -1214,7 +1554,7 @@
    "vu_le": "2026-12-28",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3452",
@@ -1231,7 +1571,7 @@
    "vu_le": "2026-12-28",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3453",
@@ -1248,7 +1588,7 @@
    "vu_le": "2026-12-28",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3454",
@@ -1265,7 +1605,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3455",
@@ -1282,7 +1622,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3456",
@@ -1299,7 +1639,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3457",
@@ -1316,7 +1656,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3458",
@@ -1353,6 +1693,23 @@
    "lu_le": "2026-12-30"
   },
   {
+   "id": "3494",
+   "decision": "AM-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "عامل مؤهل في اختصاص ميكانيك الشاحنات الثقيلة / ميكانيك معدات الحضائر / ميكانيك معدات الصيد البحري / ميكانيك و كهرباء السيارات",
+   "postes": 2,
+   "cloture_candidatures": "2027-01-28",
+   "cloture_concours": "2027-01-28",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
    "id": "3450",
    "decision": "عدد 03/ 2026/م.و.ر.خ.إ.عن بعد",
    "organisme": "المركز الوطني لرسم الخرائط والاستشعار عن بعد",
@@ -1367,7 +1724,7 @@
    "vu_le": "2026-12-26",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3462",
@@ -1605,7 +1962,7 @@
    "vu_le": "2026-12-29",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3476",
@@ -1622,7 +1979,7 @@
    "vu_le": "2026-12-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3477",
@@ -1639,7 +1996,7 @@
    "vu_le": "2026-12-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3478",
@@ -1656,7 +2013,7 @@
    "vu_le": "2026-12-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
   },
   {
    "id": "3479",
@@ -1673,7 +2030,75 @@
    "vu_le": "2026-12-30",
    "historique": [],
    "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
-   "lu_le": "2026-12-30"
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3495",
+   "decision": "ATTS-2026",
+   "organisme": "الشركة الجهوية للنقل ببنزرت",
+   "grade": "عون تقني في اختصاص اللحام و المطالة",
+   "postes": 1,
+   "cloture_candidatures": "2027-01-29",
+   "cloture_concours": "2027-01-29",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "technicien",
+   "gouvernorat": "bizerte",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3491",
+   "decision": "3310/2026/749",
+   "organisme": "الشركة الجهوية للنقل بالكاف",
+   "grade": "سائق حافلة",
+   "postes": 14,
+   "cloture_candidatures": "2027-03-31",
+   "cloture_concours": "2027-03-31",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "chauffeur",
+   "gouvernorat": "le-kef",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3492",
+   "decision": "3310/2026/749",
+   "organisme": "الشركة الجهوية للنقل بالكاف",
+   "grade": "سائق حافلة",
+   "postes": 14,
+   "cloture_candidatures": "2027-03-31",
+   "cloture_concours": "2027-03-31",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "chauffeur",
+   "gouvernorat": "le-kef",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
+  },
+  {
+   "id": "3493",
+   "decision": "3310/2026/750",
+   "organisme": "الشركة الجهوية للنقل بالكاف",
+   "grade": "عامل اختصاص ميكانيك عام",
+   "postes": 3,
+   "cloture_candidatures": "2027-03-31",
+   "cloture_concours": "2027-03-31",
+   "resultat_initial": "لم تنشر",
+   "resultat_final": "لم تنشر",
+   "metier": "ouvrier",
+   "gouvernorat": "le-kef",
+   "vu_le": "2026-12-31",
+   "historique": [],
+   "lien": "https://www.concours.gov.tn/P1/index5.aspx?id=5",
+   "lu_le": "2026-12-31"
   }
  ]
 }
